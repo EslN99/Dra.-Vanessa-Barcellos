@@ -1,0 +1,605 @@
+# -*- coding: utf-8 -*-
+"""Gera as páginas do site (home, Linear Z, Fotona) a partir de blocos compartilhados.
+Uso:  python tools/build.py     (na raiz do projeto)
+"""
+import os, io
+
+ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'novo')
+
+SPRITE = """<svg class="sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 16v4M17 18h4"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+<symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></symbol>
+<symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 3s6 6.2 6 10.5a6 6 0 01-12 0C6 9.2 12 3 12 3z"/></symbol>
+<symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.6-7 10-7 10z"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.2 7.8-8 9-4.8-1.2-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></symbol>
+<symbol id="i-leaf" viewBox="0 0 24 24"><path d="M5 19c0-8 5-14 14-14 0 9-6 14-14 14z"/><path d="M5 19c3-5 6-8 10-10"/></symbol>
+<symbol id="i-wave" viewBox="0 0 24 24"><path d="M2 12c2-6 4-6 6 0s4 6 6 0 4-6 6 0"/><path d="M2 18h20M2 6h20" opacity=".35"/></symbol>
+<symbol id="i-face" viewBox="0 0 24 24"><path d="M12 3c-4 0-6 3-6 7 0 5 3 9 6 11 3-2 6-6 6-11 0-4-2-7-6-7z"/><path d="M9.5 10h.01M14.5 10h.01"/><path d="M9.7 15c1.4 1 3.2 1 4.6 0"/></symbol>
+<symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 12.5l9 5 9-5"/><path d="M3 17l9 5 9-5" opacity=".5"/></symbol>
+<symbol id="i-flask" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5 9a2 2 0 002 3h10a2 2 0 002-3l-5-9V3"/><path d="M7.5 15h9"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 4-7 8-7s7 2 8 7"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 00-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/></symbol>
+<symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></symbol>
+<symbol id="i-wa" viewBox="0 0 24 24"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2z" fill="currentColor" stroke="none"/><path d="M8.6 8.2c.2-.3.5-.3.7-.3l.5.1.9 2c.1.2 0 .4-.1.5l-.5.6c-.1.2-.2.3 0 .6a6 6 0 002.7 2.3c.3.1.4.1.6-.1l.7-.8c.2-.2.4-.2.6-.1l1.8.9c.2.1.3.2.3.4 0 .5-.4 1.2-1 1.5-.5.3-1.4.4-3 0a9 9 0 01-4.3-3.5c-.8-1.1-1.3-2.2-1-3.3.1-.6.4-1.3.6-1.4z" fill="#fff" stroke="none"/></symbol>
+</defs></svg>"""
+
+def ic(name, cls=""):
+    return f'<svg class="ic {cls}" aria-hidden="true"><use href="#i-{name}"/></svg>'
+
+WA_MSG = "Olá! Gostaria de agendar uma avaliação com a Dra. Vanessa Barcellos."
+
+def head(P, title, desc, og, extra=""):
+    return f"""<!DOCTYPE html>
+<html lang="pt-BR" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title}</title>
+<meta name="description" content="{desc}">
+<meta name="theme-color" content="#5b4543">
+<meta property="og:type" content="website">
+<meta property="og:title" content="{title}">
+<meta property="og:description" content="{desc}">
+<meta property="og:image" content="{P}assets/img/{og}.webp">
+<link rel="icon" href="{P}assets/logo/favicon.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,500;1,600&family=Figtree:ital,wght@0,300;0,400;0,500;0,600;1,400;1,500&family=Pinyon+Script&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{P}assets/css/style.css">
+{extra}</head>
+<body>
+{SPRITE}
+<a class="skip" href="#conteudo">Ir para o conteúdo</a>
+"""
+
+def header(P, links, msg, home_href):
+    nav = "\n      ".join(f'<a href="{h}">{t}</a>' for h, t in links)
+    return f"""<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="{home_href}" aria-label="Dra. Vanessa Barcellos — início"><img src="{P}assets/logo/logo.webp" width="146" height="56" alt="Vanessa Barcellos — Clínica de Dermatologia"></a>
+    <button class="menu-toggle" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu"><span></span></button>
+    <nav class="nav" id="menu" aria-label="Principal">
+      {nav}
+      <a class="btn btn--rose" data-wa data-msg="{msg}" href="#agendar">Agendar</a>
+    </nav>
+  </div>
+</header>
+"""
+
+def footer(P, home_href, links, msg):
+    li = "".join(f'<li><a href="{h}">{t}</a></li>' for h, t in links)
+    return f"""</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="top">
+      <div><a class="brand" href="{home_href}"><img src="{P}assets/logo/logo-branca.webp" width="193" height="74" alt="Vanessa Barcellos — Clínica de Dermatologia" loading="lazy"></a></div>
+      <div><h4>Navegue</h4><ul>{li}</ul></div>
+      <div><h4>Contato</h4><ul><li>Rua Dr. Emílio Ribas, 1187<br>Cambuí · Campinas/SP</li><li><a href="https://www.instagram.com/dravanessabarcellos/" target="_blank" rel="noopener">Instagram @dravanessabarcellos</a></li></ul></div>
+    </div>
+    <p class="legal">Responsável técnica: Dra. Vanessa Barcellos · Dermatologista · CRM-SP 89154 <!-- TODO: incluir número do RQE (exigido pelo CFM na divulgação de especialidade) -->. As informações deste site têm caráter educativo e não substituem consulta médica. Indicações, protocolos e resultados variam de pessoa para pessoa e dependem de avaliação individual. © <span data-year>2026</span> Dra. Vanessa Barcellos. Todos os direitos reservados.</p>
+  </div>
+</footer>
+
+<div class="fab"><a class="btn btn--rose" data-wa data-msg="{msg}" href="#agendar">{ic('wa')} Agendar</a></div>
+<script src="{P}assets/js/main.js" defer></script>
+</body>
+</html>
+"""
+
+def btn_wa(msg, label="Agendar avaliação", cls="btn--rose", icon=True):
+    i = ic('wa') if icon else ''
+    return f'<a class="btn {cls}" data-wa data-msg="{msg}" href="#agendar">{i}{label}</a>'
+
+def steps(items):
+    out = ""
+    for n, (t, d) in enumerate(items, 1):
+        out += f'<div class="step reveal"><span class="n">0{n}</span><h3>{t}</h3><p>{d}</p></div>'
+    return f'<div class="steps">{out}</div>'
+
+def faq(items):
+    return '<div class="faq reveal">' + "".join(
+        f'<details><summary>{q}</summary><div class="answer"><p>{a}</p></div></details>' for q, a in items) + '</div>'
+
+def strip(P, imgs):
+    return '<div class="strip reveal">' + "".join(
+        f'<figure><img src="{P}assets/img/{f}.webp" width="{w}" height="{h}" loading="lazy" alt="{alt}"></figure>'
+        for f, w, h, alt in imgs) + '</div>'
+
+CLINIC_STRIP = [
+    ("clinica-02", 1086, 1448, "Recepção da clínica com painel dos serviços"),
+    ("clinica-03", 1086, 1448, "Sofá rosé e balcão em madeira ripada"),
+    ("clinica-08-detalhe", 1080, 1350, "Detalhe da recepção com flores e livros"),
+    ("clinica-04", 1086, 1448, "Equipamentos de tecnologia na recepção"),
+    ("dra-07-recepcao-corpo", 1054, 1492, "Dra. Vanessa Barcellos na recepção da clínica"),
+]
+
+def cta(msg, h2, lead):
+    return f"""<section class="section cta" id="agendar">
+  <div class="wrap reveal">
+    <span class="eyebrow" style="color:var(--rose-300)">Agende sua avaliação</span>
+    <h2>{h2}</h2>
+    <p class="lead">{lead}</p>
+    <div class="btn-row">{btn_wa(msg, 'Agendar pelo WhatsApp', 'btn--light')}</div>
+    <p class="small" style="margin-top:1.8rem;margin-bottom:0;opacity:.75">Rua Dr. Emílio Ribas, 1187 · Cambuí · Campinas/SP</p>
+  </div>
+</section>"""
+
+def pill(icon, b, s):
+    return f'<div class="pill reveal"><span class="ic-wrap">{ic(icon)}</span><div><b>{b}</b><span>{s}</span></div></div>'
+
+def icard(icon, t, d):
+    return f'<article class="icard reveal"><span class="ic-wrap">{ic(icon)}</span><h3>{t}</h3><p>{d}</p></article>'
+
+def tick(t):
+    return f'<li>{ic("check")}<span>{t}</span></li>'
+
+def write(path, html):
+    full = os.path.normpath(os.path.join(ROOT, path))
+    os.makedirs(os.path.dirname(full), exist_ok=True)
+    with io.open(full, 'w', encoding='utf8', newline='\n') as f:
+        f.write(html)
+    print('ok', path, len(html))
+
+# =====================================================================
+# HOME
+# =====================================================================
+def home():
+    P = ""
+    msg = WA_MSG
+    links = [("#tecnologias", "Tecnologias"), ("#tratamentos", "Tratamentos"), ("#dra", "A Dra."), ("#clinica", "Clínica"), ("#duvidas", "Dúvidas")]
+    h = head(P, "Dra. Vanessa Barcellos | Dermatologista em Campinas — Dermatologia &amp; Longevidade",
+             "Dermatologia, estética regenerativa e longevidade em Campinas (Cambuí). Avaliação médica individual, tecnologias como Fotona e Linear Z e resultados naturais. Dra. Vanessa Barcellos, CRM-SP 89154.",
+             "dra-01-branco", extra="""<script type="application/ld+json">
+{"@context":"https://schema.org","@type":["Physician","MedicalBusiness"],"name":"Dra. Vanessa Barcellos — Dermatologia","medicalSpecialty":"Dermatology","address":{"@type":"PostalAddress","streetAddress":"Rua Dr. Emílio Ribas, 1187","addressLocality":"Campinas","addressRegion":"SP","addressCountry":"BR"},"sameAs":["https://www.instagram.com/dravanessabarcellos/"]}
+</script>
+""")
+    h += header(P, links, msg, "#topo")
+    h += f"""
+<main id="conteudo">
+
+<section class="hero" id="topo">
+  <div class="mark" aria-hidden="true">Dermatologia</div>
+  <div class="wrap">
+    <div class="reveal">
+      <span class="eyebrow">Dermatologia &amp; Longevidade</span>
+      <h1>O futuro da beleza é <em>regenerativo.</em></h1>
+      <p class="lead">Estética regenerativa em Campinas, com avaliação médica individual e resultados que respeitam a sua identidade.</p>
+      <div class="btn-row">{btn_wa(msg)}<a class="btn btn--ghost" href="#tecnologias">Conhecer as tecnologias</a></div>
+      <p class="hero-note">{ic('pin')} Cambuí · Campinas/SP</p>
+    </div>
+    <div class="hero-media reveal">
+      <div class="arch"><img src="assets/img/dra-01-branco.webp" srcset="assets/img/dra-01-branco-sm.webp 640w, assets/img/dra-01-branco.webp 1080w" sizes="(max-width: 900px) 82vw, 470px" width="1080" height="1350" alt="Dra. Vanessa Barcellos, dermatologista" fetchpriority="high"></div>
+      <div class="float f1"><span class="ic-wrap">{ic('star')}</span><div><b>28 anos</b>de experiência</div></div>
+      <div class="float f2"><span class="ic-wrap">{ic('shield')}</span><div><b>SBD · AMB</b>título de especialista</div></div>
+      <div class="float f3"><span class="ic-wrap">{ic('user')}</span><div><b>CRM-SP 89154</b>Dermatologista</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+  <div class="pills">
+    {pill('layers', 'Estética regenerativa', 'foco da clínica')}
+    {pill('target', 'Avaliação individual', 'antes de qualquer protocolo')}
+    {pill('star', 'Fellow AAD', 'American Academy of Dermatology')}
+    {pill('heart', 'Naturalidade', 'respeito à sua identidade')}
+  </div>
+</div>
+
+<section class="section">
+  <div class="wrap split">
+    <div class="collage reveal">
+      <div class="rounded a"><img src="assets/img/dra-06-recepcao.webp" srcset="assets/img/dra-06-recepcao-sm.webp 640w, assets/img/dra-06-recepcao.webp 1131w" sizes="(max-width: 860px) 70vw, 380px" width="1131" height="1600" loading="lazy" alt="Dra. Vanessa Barcellos na recepção da clínica" style="object-position:center 30%"></div>
+      <div class="rounded b"><img src="assets/img/clinica-08-detalhe-sm.webp" width="640" height="800" loading="lazy" alt="Detalhe da recepção da clínica"></div>
+      <div class="seal" aria-hidden="true">Ciência &amp; cuidado</div>
+    </div>
+    <div class="reveal">
+      <span class="eyebrow no-line">Nossa abordagem</span>
+      <h2>Resultado bonito é o que <em>ninguém percebe</em> que foi feito.</h2>
+      <p class="lead">Dermatologia integrativa, tratamentos internos e tecnologias avançadas para prevenir o envelhecimento precoce de forma global.</p>
+      <ul class="ticks">
+        {tick('<b>Humanizado:</b> a pessoa no centro de cada conduta')}
+        {tick('<b>Natural:</b> respeito à harmonia de cada rosto')}
+        {tick('<b>Seguro:</b> indicações criteriosas, baseadas na ciência')}
+      </ul>
+      <a class="btn btn--ghost" href="#dra">Conheça a Dra. Vanessa</a>
+    </div>
+  </div>
+</section>
+
+<section class="section section--cream" id="tecnologias">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="eyebrow">Tecnologias</span>
+      <h2>Tecnologia a serviço da <em>naturalidade</em></h2>
+      <p class="lead">Duas tecnologias em destaque — e outras que fazem parte do cuidado na clínica.</p>
+    </div>
+    <div class="dev-grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr))">
+      <a class="dev reveal" href="linear-z/">
+        <div class="ph" style="aspect-ratio:4/3.6"><img src="assets/img/dra-04-rosa.webp" width="1080" height="1350" loading="lazy" alt="Dra. Vanessa Barcellos em seu consultório" style="object-position:center 30%"><span class="tag">Ultrassom microfocado</span></div>
+        <div class="tx"><h3>Linear Z</h3><p>Firmeza com precisão e conforto, pensada para preservar o volume natural do rosto.</p><span class="go">Ver a página {ic('arrow')}</span></div>
+      </a>
+      <a class="dev reveal" href="fotona/">
+        <div class="ph" style="aspect-ratio:4/3.6"><img src="assets/img/clinica-05.webp" width="1536" height="1024" loading="lazy" alt="Equipamento Fotona SP Dynamis na clínica" style="object-position:20% 50%;"><span class="tag">Laser de alta performance</span></div>
+        <div class="tx"><h3>Fotona</h3><p>Qualidade da pele, colágeno e contorno, em protocolos personalizados.</p><span class="go">Ver a página {ic('arrow')}</span></div>
+      </a>
+    </div>
+    <p class="eyebrow no-line" style="margin:clamp(40px,5vw,64px) 0 20px;display:flex;justify-content:center">Também na clínica</p>
+    <div class="dev-grid">
+      <div class="dev dev--static reveal"><div class="ph"><img src="assets/img/eq-virtue.webp" width="273" height="750" loading="lazy" alt="Equipamento Virtue RF" style="object-fit:contain;padding-top:8px"><span class="tag">Radiofrequência</span></div><div class="tx"><h3>Virtue RF</h3><p>Radiofrequência para firmeza da pele.</p></div></div>
+      <div class="dev dev--static reveal"><div class="ph"><img src="assets/img/eq-bodyhealth.webp" width="350" height="580" loading="lazy" alt="Equipamento Body Health" style="object-fit:contain"><span class="tag">Corpo</span></div><div class="tx"><h3>Body Health</h3><p>Tecnologia para cuidados corporais.</p></div></div>
+      <div class="dev dev--static reveal"><div class="ph"><img src="assets/img/clinica-04-sm.webp" width="640" height="853" loading="lazy" alt="Equipamentos de tecnologia da clínica" style="object-position:center 60%"><span class="tag">Mais tecnologias</span></div><div class="tx"><h3>Laser CO₂, Luz Pulsada e mais</h3><p>Indicadas após a avaliação médica.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--rose" id="tratamentos">
+  <div class="wrap split">
+    <div class="reveal">
+      <span class="eyebrow no-line">Tratamentos</span>
+      <h2>Cuidado completo para a sua <em>pele e longevidade</em></h2>
+      <div class="acc" style="margin-top:2rem">
+        <details open><summary>{ic('sparkle')} Rejuvenescimento e firmeza</summary><div class="body"><span>Linear Z</span><span>Fotona</span><span>Ultraformer</span><span>Radiofrequência</span><span>Fios de sustentação</span><span>Bioestimuladores de colágeno</span></div></details>
+        <details><summary>{ic('drop')} Manchas e qualidade da pele</summary><div class="body"><span>Laser CO₂ fracionado</span><span>Luz Intensa Pulsada</span><span>Peeling químico</span><span>Microagulhamento</span><span>Melasma</span><span>Cicatrizes de acne</span></div></details>
+        <details><summary>{ic('face')} Injetáveis</summary><div class="body"><span>Toxina botulínica</span><span>Preenchimento</span><span>Harmonização facial</span><span>Ácido poli-L-láctico</span></div></details>
+        <details><summary>{ic('flask')} Longevidade</summary><div class="body"><span>Soroterapia</span><span>Dermatologia integrativa</span><span>Prevenção do envelhecimento</span></div></details>
+        <details><summary>{ic('shield')} Dermatologia clínica</summary><div class="body"><span>Acne</span><span>Rosácea</span><span>Queda de cabelo</span><span>Dermatites</span><span>Prevenção do câncer de pele</span></div></details>
+      </div>
+    </div>
+    <div class="reveal"><div class="arch" style="aspect-ratio:4/5.2;max-width:460px;margin-inline:auto"><img src="assets/img/dra-09-atendimento.webp" srcset="assets/img/dra-09-atendimento-sm.webp 640w, assets/img/dra-09-atendimento.webp 1080w" sizes="(max-width: 860px) 80vw, 460px" width="1080" height="1350" loading="lazy" alt="Dra. Vanessa Barcellos em atendimento"></div></div>
+  </div>
+</section>
+
+<section class="section section--dark" id="dra">
+  <div class="wrap split split--rev">
+    <div class="reveal"><div class="arch" style="aspect-ratio:4/5.2;max-width:460px;margin-inline:auto"><img src="assets/img/dra-11-madeira.webp" srcset="assets/img/dra-11-madeira-sm.webp 452w, assets/img/dra-11-madeira.webp 1131w" sizes="(max-width: 860px) 80vw, 460px" width="1131" height="1600" loading="lazy" alt="Dra. Vanessa Barcellos em pé, apoiada em painel de madeira" style="object-position:center 28%"></div></div>
+    <div class="reveal">
+      <span class="eyebrow no-line">Sua médica</span>
+      <h2>Dra. Vanessa <em>Barcellos</em></h2>
+      <p class="lead">Dermatologista em Campinas, com foco em estética regenerativa e rejuvenescimento natural.</p>
+      <ul class="ticks">
+        {tick('Graduada em Medicina pela PUC Campinas')}
+        {tick('Residência em Clínica Médica e em Dermatologia')}
+        {tick('Título de especialista pela SBD e pela AMB (2001)')}
+        {tick('Fellow da American Academy of Dermatology')}
+      </ul>
+      {btn_wa(msg, 'Agendar avaliação', 'btn--light')}
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="head reveal"><span class="eyebrow">Como funciona</span><h2>Primeiro entender. <em>Depois indicar.</em></h2></div>
+    {steps([("Conversa", "Você conta o que quer melhorar. Não precisa chegar com um tratamento em mente."), ("Avaliação", "Análise da pele, da estrutura facial e do histórico."), ("Plano", "Indicação das tecnologias, com cada etapa explicada."), ("Acompanhamento", "Orientações e reavaliação para ajustar o plano.")])}
+  </div>
+</section>
+
+<section class="section section--rose" id="clinica">
+  <div class="wrap">
+    <div class="head reveal"><span class="eyebrow">A clínica</span><h2>Um espaço pensado para o seu <em>conforto</em></h2></div>
+    {strip(P, CLINIC_STRIP)}
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="head reveal"><span class="eyebrow">Equipe</span><h2>Cuidado <em>multidisciplinar</em></h2></div>
+    <div class="team reveal">
+      <div><span class="ic-wrap">{ic('user')}</span><p style="margin:0"><b>Dra. Vanessa Barcellos</b><span>Dermatologista · CRM 89154</span></p></div>
+      <div><span class="ic-wrap">{ic('sparkle')}</span><p style="margin:0"><b>Ingrid Baptistella</b><span>Dermatologia avançada · CRM-SP 229486</span></p></div>
+      <div><span class="ic-wrap">{ic('heart')}</span><p style="margin:0"><b>Marys Freschi</b><span>Fisioterapia · Crefito 133809-F</span></p></div>
+      <div><span class="ic-wrap">{ic('leaf')}</span><p style="margin:0"><b>Dra. Stella Herrmann</b><span>Nutricionista · CRN3 19597</span></p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--cream" id="duvidas">
+  <div class="wrap">
+    <div class="head reveal"><span class="eyebrow">Perguntas frequentes</span><h2>Dúvidas antes da <em>primeira consulta</em></h2></div>
+    {faq([("Preciso saber qual tratamento quero?", "Não. Na avaliação, a Dra. Vanessa analisa suas queixas e monta um plano personalizado."),
+          ("Os procedimentos doem?", "A sensibilidade varia de pessoa para pessoa e conforme a tecnologia. Quando indicado, usamos anestesia tópica e outras medidas de conforto."),
+          ("Quando vejo resultado?", "Depende do protocolo e da resposta de cada organismo. Alguns efeitos são rápidos, outros evoluem ao longo de semanas. Os resultados variam de pessoa para pessoa."),
+          ("Posso tratar mais de uma queixa no mesmo dia?", "Em muitos casos, sim. A combinação é avaliada na consulta, respeitando os limites do seu corpo."),
+          ("A clínica atende homens?", "Sim. Homens e mulheres são bem-vindos.")])}
+  </div>
+</section>
+
+{cta(msg, 'Vamos conversar sobre o <em>seu momento?</em>', 'Fale com a equipe pelo WhatsApp e agende a sua avaliação.')}
+
+<section class="section" id="contato">
+  <div class="wrap">
+    <div class="loc reveal">
+      <div class="tx">
+        <span class="eyebrow no-line">Onde estamos</span>
+        <h2 style="font-size:clamp(1.9rem,3.4vw,2.6rem)">No coração do <em>Cambuí</em></h2>
+        <div class="row">{ic('pin')}<span>Rua Dr. Emílio Ribas, 1187<br>Cambuí · Campinas/SP</span></div>
+        <div class="row">{ic('sparkle')}<span><a href="https://www.instagram.com/dravanessabarcellos/" target="_blank" rel="noopener">@dravanessabarcellos</a></span></div>
+        <div style="margin-top:10px">{btn_wa(msg, 'Agendar')}</div>
+      </div>
+      <iframe title="Mapa: Clínica Dra. Vanessa Barcellos, Cambuí, Campinas" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Rua+Dr.+Em%C3%ADlio+Ribas,+1187,+Cambu%C3%AD,+Campinas&amp;output=embed"></iframe>
+    </div>
+  </div>
+</section>
+"""
+    h += footer(P, "#topo", [("linear-z/", "Linear Z"), ("fotona/", "Fotona"), ("#tratamentos", "Tratamentos"), ("#dra", "A Dra."), ("#clinica", "Clínica")], msg)
+    write("index.html", h)
+
+# =====================================================================
+# LINEAR Z
+# =====================================================================
+DIAGRAM = """<svg viewBox="0 0 520 400" role="img" aria-label="Ilustração esquemática de camadas da pele e foco do ultrassom microfocado">
+  <rect x="150" y="0" width="220" height="30" rx="15" fill="#5b4543"/>
+  <text x="260" y="20" text-anchor="middle" font-family="Figtree,sans-serif" font-size="13" letter-spacing="3" fill="#f3e5e1">PONTEIRA</text>
+  <rect x="40" y="46" width="440" height="34" fill="#f3d9cc"/>
+  <rect x="40" y="80" width="440" height="86" fill="#ecc5b9"/>
+  <rect x="40" y="166" width="440" height="96" fill="#f7e6d3"/>
+  <rect x="40" y="262" width="440" height="70" fill="#cfa5a5"/>
+  <g fill="none" stroke="#8a5a5e" stroke-width="1.2" stroke-dasharray="4 5" opacity=".8">
+    <path d="M200 30L255 126M320 30L265 126"/>
+    <path d="M170 30L240 206M350 30L280 206"/>
+    <path d="M140 30L228 296M380 30L292 296"/>
+  </g>
+  <g fill="#8a5a5e"><rect x="238" y="122" width="44" height="6" rx="3"/><rect x="222" y="202" width="76" height="6" rx="3"/><rect x="208" y="292" width="104" height="6" rx="3"/></g>
+  <g font-family="Figtree,sans-serif" font-size="16" font-weight="500" fill="#5b4543">
+    <text x="54" y="69">Epiderme</text>
+    <text x="54" y="112">Derme e colágeno</text>
+    <text x="54" y="200">Camada de gordura</text>
+    <text x="54" y="300">Sustentação (SMAS)</text>
+  </g>
+</svg>"""
+
+def linearz():
+    P = "../"
+    msg = "Olá! Tenho interesse no Linear Z e gostaria de agendar uma avaliação com a Dra. Vanessa Barcellos."
+    links = [("#como-atua", "Como atua"), ("#para-quem", "Para quem"), ("#consulta", "A consulta"), ("#duvidas", "Dúvidas"), ("../", "Site principal")]
+    h = head(P, "Linear Z em Campinas | Ultrassom microfocado — Dra. Vanessa Barcellos",
+             "Linear Z: ultrassom microfocado para flacidez facial, com precisão, rapidez e preservação do volume natural do rosto. Avaliação com a Dra. Vanessa Barcellos, dermatologista em Campinas.",
+             "dra-04-rosa")
+    h += header(P, links, msg, "../")
+    h += f"""
+<main id="conteudo">
+
+<section class="hero">
+  <div class="mark" aria-hidden="true">Firmeza</div>
+  <div class="wrap">
+    <div class="reveal">
+      <span class="eyebrow">Linear Z · Ultrassom microfocado</span>
+      <h1>Firmeza com <em>precisão</em> e naturalidade.</h1>
+      <p class="lead">Ultrassom microfocado de última geração, pensado para tratar a flacidez facial com rapidez e respeito ao volume do rosto.</p>
+      <div class="btn-row">{btn_wa(msg)}<a class="btn btn--ghost" href="#como-atua">Como funciona</a></div>
+      <p class="hero-note">{ic('shield')} Indicação sujeita à avaliação médica individual</p>
+    </div>
+    <div class="hero-media reveal">
+      <div class="arch"><img src="{P}assets/img/dra-04-rosa.webp" srcset="{P}assets/img/dra-04-rosa-sm.webp 640w, {P}assets/img/dra-04-rosa.webp 1080w" sizes="(max-width: 900px) 82vw, 470px" width="1080" height="1350" alt="Dra. Vanessa Barcellos em seu consultório" fetchpriority="high" style="object-position:center 25%"></div>
+      <div class="float f1"><span class="ic-wrap">{ic('heart')}</span><div><b>Conforto</b>durante a sessão</div></div>
+      <div class="float f2"><span class="ic-wrap">{ic('target')}</span><div><b>Precisão</b>aplicação controlada</div></div>
+      <div class="float f3"><span class="ic-wrap">{ic('layers')}</span><div><b>Volume</b>preservado</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+  <div class="pills">
+    {pill('heart', 'Conforto', 'experiência mais confortável')}
+    {pill('clock', 'Rapidez', 'protocolos ágeis')}
+    {pill('target', 'Precisão', 'ação por região')}
+    {pill('layers', 'Volume', 'colágeno e gordura modulados')}
+  </div>
+</div>
+
+<section class="section" id="como-atua">
+  <div class="wrap split">
+    <div class="reveal">
+      <span class="eyebrow no-line">O diferencial</span>
+      <h2>Tratar a flacidez sem <em>perder volume.</em></h2>
+      <p class="lead">O Linear Z permite modular a ação sobre colágeno e gordura, com mais controle durante o tratamento.</p>
+      <ul class="ticks">
+        {tick('Ação em camadas profundas, sem cortes')}
+        {tick('Personalizado para rostos mais finos')}
+        {tick('Direcionado a cada região e necessidade')}
+      </ul>
+      {btn_wa(msg, 'Quero uma avaliação')}
+    </div>
+    <figure class="diagram reveal" style="margin:0">
+      {DIAGRAM}
+      <figcaption>Ilustração esquemática. A profundidade e a aplicação são definidas pela médica.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="section section--dark">
+  <div class="wrap split split--rev">
+    <div class="reveal"><div class="arch" style="aspect-ratio:4/5.2;max-width:460px;margin-inline:auto"><img src="{P}assets/img/dra-09-atendimento.webp" srcset="{P}assets/img/dra-09-atendimento-sm.webp 640w, {P}assets/img/dra-09-atendimento.webp 1080w" sizes="(max-width: 860px) 80vw, 460px" width="1080" height="1350" loading="lazy" alt="Dra. Vanessa Barcellos em atendimento"></div></div>
+    <div class="reveal">
+      <span class="eyebrow no-line">Como a Dra. Vanessa trata</span>
+      <h2>Um cuidado que começa <em>antes do procedimento.</em></h2>
+      <div class="grid" style="margin-top:1.8rem">
+        {icard('user', 'Avaliação', 'Grau de flacidez, estrutura facial e expectativas.')}
+        {icard('sparkle', 'Personalização', 'Estratégia ajustada ao seu rosto.')}
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="para-quem">
+  <div class="wrap">
+    <div class="head reveal"><span class="eyebrow">Para quem pode ser indicado</span><h2>Um plano desenhado para <em>o seu rosto</em></h2></div>
+    <div class="grid grid--4">
+      {icard('face', 'Perda de firmeza', 'Para quem percebe o rosto menos sustentado.')}
+      {icard('layers', 'Rosto mais fino', 'Quando preservar o volume é prioridade.')}
+      {icard('clock', 'Rotina corrida', 'Protocolos ágeis, que cabem na agenda.')}
+      {icard('heart', 'Receio de desconforto', 'A sessão é pensada para ser confortável.')}
+    </div>
+    <p class="aviso reveal">Nem toda pessoa tem indicação para o procedimento. Contraindicações e alternativas são discutidas na avaliação.</p>
+  </div>
+</section>
+
+<section class="section section--cream" id="consulta">
+  <div class="wrap">
+    <div class="head reveal"><span class="eyebrow">Passo a passo</span><h2>Do primeiro contato ao <em>acompanhamento</em></h2></div>
+    {steps([("Avaliação", "Grau de flacidez, estrutura facial e necessidades."), ("Planejamento", "Expectativas alinhadas e regiões definidas."), ("Procedimento", "Ultrassom aplicado conforme o plano."), ("Pós-tratamento", "Orientações de cuidados e acompanhamento.")])}
+  </div>
+</section>
+
+<section class="section section--rose">
+  <div class="wrap">
+    <div class="head reveal"><span class="eyebrow">Onde acontece</span><h2>Um espaço criado para o seu <em>bem-estar</em></h2></div>
+    {strip(P, CLINIC_STRIP)}
+  </div>
+</section>
+
+<section class="section" id="duvidas">
+  <div class="wrap">
+    <div class="head reveal"><span class="eyebrow">Perguntas frequentes</span><h2>Dúvidas sobre o <em>Linear Z</em></h2></div>
+    {faq([("O que é o ultrassom microfocado?", "É uma tecnologia que emite energia de ultrassom de forma focalizada em camadas profundas da pele, com o objetivo de estimular o colágeno e melhorar a firmeza. A indicação e a profundidade são definidas pela médica."),
+          ("O Linear Z dói?", "A tecnologia foi desenvolvida para oferecer mais conforto, mas a sensibilidade é individual. Na consulta, a Dra. Vanessa explica o que esperar e as medidas de conforto disponíveis."),
+          ("Quanto tempo dura a sessão?", "Os protocolos são pensados para serem ágeis. O tempo exato depende das regiões tratadas e é informado na avaliação."),
+          ("Quando vejo os resultados?", "A resposta do colágeno é gradual e varia de pessoa para pessoa. Não há garantia de resultado — as expectativas são alinhadas desde a avaliação."),
+          ("Serve para quem tem o rosto mais fino?", "O Linear Z permite modular a ação sobre colágeno e gordura, um ponto importante para quem quer preservar o volume. A indicação é sempre definida após avaliação médica.")])}
+  </div>
+</section>
+
+{cta(msg, 'Recupere a firmeza <em>sem perder a naturalidade.</em>', 'Converse com a equipe pelo WhatsApp e escolha o melhor horário para a sua avaliação.')}
+"""
+    h += footer(P, "../", [("../", "Site principal"), ("../fotona/", "Fotona"), ("#duvidas", "Dúvidas")], msg)
+    write("linear-z/index.html", h)
+
+# =====================================================================
+# FOTONA
+# =====================================================================
+def fotona():
+    P = "../"
+    msg = "Olá! Tenho interesse no laser Fotona e gostaria de agendar uma avaliação com a Dra. Vanessa Barcellos."
+    links = [("#equipamento", "O laser"), ("#frentes", "Tratamentos"), ("#consulta", "A consulta"), ("#duvidas", "Dúvidas"), ("../", "Site principal")]
+    h = head(P, "Laser Fotona em Campinas | Firmeza e qualidade da pele — Dra. Vanessa Barcellos",
+             "Laser Fotona em Campinas: protocolos personalizados para firmeza, qualidade da pele e Fotona ginecológico. Avaliação com a Dra. Vanessa Barcellos, dermatologista no Cambuí.",
+             "dra-02-vinho")
+    h += header(P, links, msg, "../")
+    h += f"""
+<main id="conteudo">
+
+<section class="hero">
+  <div class="mark" aria-hidden="true">Fotona</div>
+  <div class="wrap">
+    <div class="reveal">
+      <span class="eyebrow">Fotona · Laser de alta performance</span>
+      <h1>Uma pele mais firme, com <em>naturalidade.</em></h1>
+      <p class="lead">Laser que estimula o colágeno e melhora a qualidade da pele, em protocolos personalizados para você.</p>
+      <div class="btn-row">{btn_wa(msg)}<a class="btn btn--ghost" href="#frentes">Ver tratamentos</a></div>
+      <p class="hero-note">{ic('shield')} Indicação sujeita à avaliação médica individual</p>
+    </div>
+    <div class="hero-media reveal">
+      <div class="arch"><img src="{P}assets/img/dra-02-vinho.webp" srcset="{P}assets/img/dra-02-vinho-sm.webp 640w, {P}assets/img/dra-02-vinho.webp 1080w" sizes="(max-width: 900px) 82vw, 470px" width="1080" height="1350" alt="Retrato da Dra. Vanessa Barcellos" fetchpriority="high" style="object-position:center 20%"></div>
+      <div class="float f1"><span class="ic-wrap">{ic('wave')}</span><div><b>Laser</b>alta performance</div></div>
+      <div class="float f2"><span class="ic-wrap">{ic('target')}</span><div><b>Protocolo</b>individual</div></div>
+      <div class="float f3"><span class="ic-wrap">{ic('shield')}</span><div><b>Avaliação</b>médica</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+  <div class="pills">
+    {pill('layers', 'Firmeza e contorno', 'colágeno em foco')}
+    {pill('sparkle', 'Qualidade da pele', 'textura, poros e viço')}
+    {pill('drop', 'Renovação', 'estímulo à regeneração')}
+    {pill('heart', 'Fotona ginecológico', 'saúde e estética íntima')}
+  </div>
+</div>
+
+<section class="section" id="equipamento">
+  <div class="wrap split">
+    <div class="reveal" style="position:relative">
+      <div class="collage" style="padding:0;max-width:440px;margin-inline:auto">
+        <div class="arch" style="aspect-ratio:362/795;max-width:300px;margin-left:12%;position:relative;z-index:1;background:linear-gradient(180deg,#f3e5e1,#e8cfca)"><img src="{P}assets/img/eq-fotona.webp" width="362" height="795" loading="lazy" alt="Equipamento Fotona SP Dynamis da clínica" style="object-fit:cover;object-position:center 60%"></div>
+      </div>
+    </div>
+    <div class="reveal">
+      <span class="eyebrow no-line">Na clínica</span>
+      <h2>Fotona SP Dynamis, a serviço do <em>seu plano</em></h2>
+      <p class="lead">Uma plataforma de laser de alta performance, conduzida pela Dra. Vanessa em cada etapa.</p>
+      <ul class="ticks">
+        {tick('Protocolo ajustado ao tipo de pele e à queixa')}
+        {tick('Combinável com outras tecnologias, quando indicado')}
+        {tick('Orientações claras antes e depois de cada sessão')}
+      </ul>
+      {btn_wa(msg, 'Quero uma avaliação')}
+    </div>
+  </div>
+</section>
+
+<section class="section section--cream" id="frentes">
+  <div class="wrap">
+    <div class="head reveal"><span class="eyebrow">Frentes de tratamento</span><h2>Um laser, <em>protocolos diferentes</em></h2><p class="lead">O ideal depende do seu tipo de pele, da sua queixa e do seu momento.</p></div>
+    <div class="dev-grid">
+      <div class="dev dev--static reveal"><div class="ph"><img src="{P}assets/img/dra-03-creme.webp" width="1080" height="1350" loading="lazy" alt="Retrato da Dra. Vanessa Barcellos" style="object-position:center 20%"><span class="tag">Rosto e pescoço</span></div><div class="tx"><h3>Firmeza e contorno</h3><p>Estímulo de colágeno para sustentação, com foco em preservar os traços.</p></div></div>
+      <div class="dev dev--static reveal"><div class="ph"><img src="{P}assets/img/dra-12-cortina.webp" width="1131" height="1600" loading="lazy" alt="Dra. Vanessa Barcellos sentada" style="object-position:center 25%"><span class="tag">Pele</span></div><div class="tx"><h3>Qualidade da pele</h3><p>Abordagem para textura, poros e viço, ao longo do tempo.</p></div></div>
+      <div class="dev dev--static reveal"><div class="ph"><img src="{P}assets/img/clinica-03.webp" width="1086" height="1448" loading="lazy" alt="Recepção acolhedora da clínica" style="object-position:center 55%"><span class="tag">Sigilo e acolhimento</span></div><div class="tx"><h3>Fotona ginecológico</h3><p>Tecnologia aplicada à saúde e à estética íntima, com indicação em consulta.</p></div></div>
+    </div>
+    <p class="aviso reveal">Cada frente tem indicações e contraindicações próprias. A Dra. Vanessa explica, na avaliação, o que é adequado ao seu caso.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="head reveal"><span class="eyebrow">Entenda a flacidez</span><h2>Não é só a superfície. É a <em>estrutura</em> da pele.</h2><p class="lead">Com o tempo, a pele tende a perder alguns elementos importantes de sustentação.</p></div>
+    <div class="grid grid--4">
+      {icard('layers', 'Colágeno', 'A base da firmeza da pele.')}
+      {icard('wave', 'Elastina', 'Responsável pela elasticidade.')}
+      {icard('face', 'Sustentação', 'Estrutura que mantém o contorno.')}
+      {icard('drop', 'Hidratação', 'Viço e maciez da superfície.')}
+    </div>
+  </div>
+</section>
+
+<section class="section section--dark" id="consulta">
+  <div class="wrap split split--rev">
+    <div class="reveal"><div class="arch" style="aspect-ratio:4/5.2;max-width:460px;margin-inline:auto"><img src="{P}assets/img/dra-05-bege.webp" srcset="{P}assets/img/dra-05-bege-sm.webp 640w, {P}assets/img/dra-05-bege.webp 1122w" sizes="(max-width: 860px) 80vw, 460px" width="1122" height="1402" loading="lazy" alt="Dra. Vanessa Barcellos no consultório"></div></div>
+    <div class="reveal">
+      <span class="eyebrow no-line">Tratamento personalizado</span>
+      <h2>Não é protocolo de prateleira. É <em>o seu plano.</em></h2>
+      <ul class="ticks">
+        {tick('Avaliação do tipo de pele, da queixa e do histórico')}
+        {tick('Escolha do modo e da intensidade conforme a sua necessidade')}
+        {tick('Acompanhamento após cada etapa')}
+      </ul>
+      {btn_wa(msg, 'Agendar avaliação', 'btn--light')}
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="head reveal"><span class="eyebrow">Passo a passo</span><h2>Primeiro entender. <em>Depois indicar.</em></h2></div>
+    {steps([("Agende", "Fale com a equipe pelo WhatsApp e escolha o horário."), ("Avaliação", "A Dra. Vanessa analisa sua pele e ouve sua queixa."), ("Plano", "Protocolo, número de sessões e cuidados definidos."), ("Acompanhamento", "Reavaliação para ajustar o plano.")])}
+  </div>
+</section>
+
+<section class="section section--rose">
+  <div class="wrap">
+    <div class="head reveal"><span class="eyebrow">Onde acontece</span><h2>Tecnologia em um espaço <em>acolhedor</em></h2></div>
+    {strip(P, CLINIC_STRIP)}
+  </div>
+</section>
+
+<section class="section" id="duvidas">
+  <div class="wrap">
+    <div class="head reveal"><span class="eyebrow">Perguntas frequentes</span><h2>Dúvidas sobre a <em>Fotona</em></h2></div>
+    {faq([("O que é a Fotona?", "É uma plataforma de laser de alta performance usada em dermatologia e estética. Conforme o modo e o protocolo, pode ser aplicada para melhorar a qualidade da pele e estimular o colágeno."),
+          ("Para quem é indicada?", "Para quem busca melhorar firmeza, textura e viço, entre outras indicações. Só a avaliação médica confirma se a Fotona é adequada para você."),
+          ("Dói? Tem recuperação?", "A sensibilidade e o tempo de recuperação variam conforme o protocolo e a pessoa. Na consulta, a Dra. Vanessa explica o que esperar."),
+          ("Quantas sessões são necessárias?", "O número de sessões e o intervalo são definidos no plano individual, conforme sua queixa e a resposta da sua pele."),
+          ("O que é o Fotona ginecológico?", "É a aplicação da tecnologia na região íntima, com indicações específicas. O atendimento é sigiloso e a indicação é definida em consulta.")])}
+  </div>
+</section>
+
+{cta(msg, 'Você não precisa mudar quem é. Só <em>cuidar do que sente.</em>', 'Converse com a equipe pelo WhatsApp e agende a sua avaliação com a Dra. Vanessa.')}
+"""
+    h += footer(P, "../", [("../", "Site principal"), ("../linear-z/", "Linear Z"), ("#duvidas", "Dúvidas")], msg)
+    write("fotona/index.html", h)
+
+if __name__ == "__main__":
+    home(); linearz(); fotona()

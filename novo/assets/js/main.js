@@ -1,0 +1,60 @@
+/* Dra. Vanessa Barcellos — scripts mínimos (sem dependências) */
+(function () {
+  'use strict';
+
+  // WhatsApp: número único para todo o site. Confirmar com a clínica antes de publicar.
+  var WHATSAPP = '5519999740400';
+
+  document.documentElement.classList.remove('no-js');
+
+  // Links de agendamento: usam a mensagem definida em data-msg (ou uma padrão)
+  document.querySelectorAll('[data-wa]').forEach(function (a) {
+    var msg = a.getAttribute('data-msg') || 'Olá! Gostaria de agendar uma avaliação com a Dra. Vanessa Barcellos.';
+    a.href = 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(msg);
+    a.target = '_blank';
+    a.rel = 'noopener';
+  });
+
+  // Menu mobile
+  var toggle = document.querySelector('.menu-toggle');
+  var nav = document.querySelector('.nav');
+  if (toggle && nav) {
+    toggle.addEventListener('click', function () {
+      var open = nav.classList.toggle('open');
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    nav.addEventListener('click', function (e) {
+      if (e.target.tagName === 'A') {
+        nav.classList.remove('open');
+        toggle.setAttribute('aria-expanded', 'false');
+      }
+    });
+  }
+
+  // Revelar elementos ao rolar
+  var items = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    items.forEach(function (el) { io.observe(el); });
+  } else {
+    items.forEach(function (el) { el.classList.add('in'); });
+  }
+
+  // Ano no rodapé
+  document.querySelectorAll('[data-year]').forEach(function (el) { el.textContent = new Date().getFullYear(); });
+})();
+
+/* Sem palavras viúvas: as duas últimas palavras de cada texto ficam juntas
+   (reforço para parágrafos longos, onde a quebra balanceada do CSS não alcança). */
+(function () {
+  document.querySelectorAll('p, li, h1, h2, h3, h4, summary, figcaption, .pill span, .team span').forEach(function (el) {
+    if (el.children.length || el.closest('svg')) return;
+    var t = el.textContent.trim();
+    var i = t.lastIndexOf(' ');
+    if (i > 0 && t.split(' ').length > 2) el.textContent = t.slice(0, i) + '\u00a0' + t.slice(i + 1);
+  });
+})();
