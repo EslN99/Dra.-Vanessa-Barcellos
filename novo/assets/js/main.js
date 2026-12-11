@@ -58,3 +58,11 @@
     if (i > 0 && t.split(' ').length > 2) el.textContent = t.slice(0, i) + '\u00a0' + t.slice(i + 1);
   });
 })();
+
+/* Botão flutuante do celular: só aparece depois de passar do topo, para não cobrir os botões do hero */
+(function () {
+  var fab = document.querySelector('.fab');
+  if (!fab) return;
+  function t() { fab.classList.toggle('is-on', window.scrollY > 520); }
+  window.addEventListener('scroll', t, { passive: true }); t();
+})();
