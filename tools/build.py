@@ -76,6 +76,28 @@ def header(P, links, msg, home_href):
 </header>
 """
 
+IG_POSTS = [("p/DgxlWCxjfGD", "GHK-Cu e ácido hialurônico"), ("reel/DgvXH3ySy5U", "Glow Celebration"), ("reel/Dgs60vyNAMG", "Ruim, bom e ótimo para cada tipo de pele"),
+            ("p/DgqOfYtku7B", "Dermato, me indica?"), ("reel/DgkgRPBNSYn", "Equipe da clínica"), ("p/DgiVbVhkQhB", "Tecnologia para o resultado corporal")]
+
+def instagram(P):
+    tiles = "".join(
+        f'<a class="ig-tile reveal" href="https://www.instagram.com/dravanessabarcellos/{u}/" target="_blank" rel="noopener" aria-label="Post no Instagram: {t}">'
+        f'<img src="{P}assets/img/ig-{i}.webp" loading="lazy" alt="{t}"><span class="ig-ov">{IG_ICON}</span></a>'
+        for i, (u, t) in enumerate(IG_POSTS, 1))
+    return f"""
+<section class="section section--ig" id="instagram">
+  <div class="wrap">
+    <div class="ig-head reveal">
+      <div><span class="eyebrow">Instagram</span><h2>Acompanhe <em>nas redes</em></h2></div>
+      <a class="ig-handle" href="https://www.instagram.com/dravanessabarcellos/" target="_blank" rel="noopener">@dravanessabarcellos</a>
+    </div>
+    <div class="ig-grid">{tiles}</div>
+  </div>
+</section>
+"""
+
+IG_ICON = '<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>'
+
 def footer(P, home_href, links, msg):
     li = "".join(f'<li><a href="{h}">{t}</a></li>' for h, t in links)
     return f"""</main>
@@ -410,6 +432,7 @@ def home():
   </div>
 </section>
 """
+    h += instagram(P)
     h += footer(P, "#topo", [("linear-z/", "Linear Z"), ("fotona/", "Fotona"), ("#tratamentos", "Tratamentos"), ("#dra", "A Dra."), ("#clinica", "Clínica")], msg)
     write("index.html", h)
 
@@ -568,6 +591,7 @@ def linearz():
 
 {cta(msg, 'Recupere a firmeza <em>sem perder a naturalidade.</em>', 'Converse com a equipe pelo WhatsApp e escolha o melhor horário para a sua avaliação.')}
 """
+    h += instagram(P)
     h += footer(P, "../", [("../", "Site principal"), ("../fotona/", "Fotona"), ("#duvidas", "Dúvidas")], msg)
     write("linear-z/index.html", h)
 
@@ -698,6 +722,7 @@ def fotona():
 
 {cta(msg, 'Você não precisa mudar quem é. Só <em>cuidar do que sente.</em>', 'Converse com a equipe pelo WhatsApp e agende a sua avaliação com a Dra. Vanessa.')}
 """
+    h += instagram(P)
     h += footer(P, "../", [("../", "Site principal"), ("../linear-z/", "Linear Z"), ("#duvidas", "Dúvidas")], msg)
     write("fotona/index.html", h)
 
