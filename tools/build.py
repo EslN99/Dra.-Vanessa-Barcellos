@@ -162,10 +162,7 @@ def home():
 <main id="conteudo">
 
 <section class="hero hero--photo" id="topo">
-  <picture class="hero-bg" aria-hidden="false">
-    <source media="(max-width: 1100px)" srcset="assets/img/hero-home-sm.webp">
-    <img src="assets/img/hero-home.webp" width="2000" height="938" alt="Dra. Vanessa Barcellos, dermatologista" fetchpriority="high">
-  </picture>
+  <div class="hero-photo"><img src="assets/img/hero-dra.webp" srcset="assets/img/hero-dra-sm.webp 800w, assets/img/hero-dra.webp 1414w" sizes="(max-width: 1100px) 100vw, 56vw" width="1414" height="2000" alt="Dra. Vanessa Barcellos, dermatologista" fetchpriority="high"></div>
   <div class="wrap">
     <div class="reveal">
       <span class="eyebrow">Dermatologia &amp; Longevidade</span>
