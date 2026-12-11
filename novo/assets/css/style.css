@@ -443,3 +443,40 @@ a.tcard:hover .go .ic { transform: translateX(5px); }
 /* nunca ampliar a foto além do tamanho original (evita imagem borrada) */
 .tc-ph { padding: 16px; }
 .tc-ph img { position: absolute; inset: 16px; margin: auto; width: auto; height: auto; max-width: calc(100% - 32px); max-height: calc(100% - 32px); }
+
+/* ==========================================================================
+   Moldura de tecnologia (páginas Linear Z e Fotona)
+   Painel colorido com o nome na vertical; o aparelho "sai" do quadro.
+   ========================================================================== */
+.tframe { position: relative; margin: 0 auto; width: min(100%, 440px); aspect-ratio: 4 / 5; display: flex; justify-content: center; }
+.tframe-bg { position: absolute; inset: 13% 0 4% 0; border-radius: 16px; overflow: hidden;
+  background: linear-gradient(160deg, #eadbd5 0%, #d8bfb8 100%); }
+.tframe-word { position: absolute; right: 7%; top: 50%; transform: translateY(-50%) rotate(180deg); writing-mode: vertical-rl;
+  font-family: var(--font-body); font-weight: 600; font-size: clamp(2.6rem, 5.4vw, 4.4rem); letter-spacing: .1em; line-height: 1;
+  text-transform: uppercase; white-space: nowrap; color: rgba(255,255,255,.6); }
+.tframe img { position: relative; z-index: 1; height: 100%; width: auto; max-width: 74%; object-fit: contain; margin-right: 16%;
+  filter: drop-shadow(0 26px 30px rgba(59,42,41,.28)); }
+/* variante: foto do aparelho com fundo (preenche o painel) */
+.tframe--fill img { position: absolute; inset: 13% auto 4% 0; height: 87%; width: 66%; max-width: none; margin: 0;
+  object-fit: cover; object-position: center 60%; border-radius: 16px 0 0 16px; filter: none; }
+
+/* ==========================================================================
+   Depoimentos
+   ========================================================================== */
+.quotes { grid-auto-rows: 1fr; }
+.quote { margin: 0; background: #fff; border: 1px solid rgba(176,134,131,.25); border-radius: 6px; padding: 30px 28px 26px; display: flex; flex-direction: column; position: relative; }
+.quote::before { content: "“"; position: absolute; right: 22px; top: 2px; font-family: var(--font-display); font-size: 5.5rem; line-height: 1; color: var(--rose-200); }
+.quote .stars { color: var(--rose-500); letter-spacing: .18em; font-size: .9rem; margin-bottom: 14px; }
+.quote blockquote { margin: 0 0 22px; font-family: var(--font-display); font-style: italic; font-size: 1.12rem; line-height: 1.55; color: var(--ameixa-900); }
+.quote figcaption { margin-top: auto; padding-top: 16px; border-top: 1px solid rgba(176,134,131,.25); font-size: .86rem; color: var(--ink-soft); }
+.quote figcaption b { display: block; font-family: var(--font-body); font-weight: 600; color: var(--ameixa-900); }
+@media (max-width: 900px) { .quotes { grid-auto-rows: auto; } }
+/* Depoimentos em fundo escuro */
+.section--dark .quote { background: rgba(255,255,255,.06); border-color: rgba(211,170,165,.3); }
+.section--dark .quote::before { color: rgba(211,170,165,.35); }
+.section--dark .quote blockquote { color: var(--cream); }
+.section--dark .quote figcaption { color: rgba(250,244,240,.7); border-top-color: rgba(211,170,165,.25); }
+.section--dark .quote figcaption b { color: var(--cream); }
+.section--dark .quote .stars { color: var(--rose-300); }
+.section--dark .micro { color: rgba(250,244,240,.65); }
+.collage-img img { filter: drop-shadow(0 30px 40px rgba(59,42,41,.18)); }

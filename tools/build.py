@@ -152,6 +152,38 @@ def tcard(icon, tag, name, desc, href=None, img=None):
         return f'<a class="tcard reveal" href="{href}">{ph}{body}<span class="go">Ver a página {ic("arrow")}</span></div></a>'
     return f'<article class="tcard reveal">{ph}{body}</div></article>'
 
+def tframe(img, w, h, word, alt, fill=False):
+    """Moldura de tecnologia: painel colorido com o nome na vertical e o aparelho saindo do quadro."""
+    cls = "tframe tframe--fill" if fill else "tframe"
+    return (f'<figure class="{cls} reveal"><div class="tframe-bg"><span class="tframe-word" aria-hidden="true">{word}</span></div>'
+            f'<img src="{img}" width="{w}" height="{h}" loading="lazy" alt="{alt}"></figure>')
+
+def depoimentos(items, titulo, nota="Relatos individuais. A experiência e os resultados variam de pessoa para pessoa."):
+    cards = "".join(
+        f'<figure class="quote reveal"><span class="stars" aria-label="5 estrelas">★★★★★</span>'
+        f'<blockquote>{t}</blockquote><figcaption><b>{n}</b>{f"<span>{d}</span>" if d else ""}</figcaption></figure>'
+        for t, n, d in items)
+    return f"""
+<section class="section section--dark" id="depoimentos">
+  <div class="wrap">
+    <div class="head reveal"><span class="eyebrow">Depoimentos</span><h2>{titulo}</h2></div>
+    <div class="grid grid--3 quotes">{cards}</div>
+    <p class="micro reveal" style="text-align:center;margin-top:24px">{nota}</p>
+  </div>
+</section>
+"""
+
+DEP_CLINICA = [
+    ("Espaço maravilhoso, atendimento de qualidade. Fiquei totalmente satisfeita com a Dra. e a clínica.", "Bianca O.", "Paciente"),
+    ("Atendimento sempre com muita atenção e educação. A Dra. Vanessa é muito atenciosa, explica com clareza e transmite segurança nos diagnósticos e procedimentos.", "Ricardo S.", "Paciente"),
+    ("Atendimento excelente, solucionou meu desafio. Estou muito feliz.", "Taniê C.", "Paciente"),
+]
+DEP_LINEARZ = [
+    ("O que me chamou atenção foi justamente a rapidez. Tenho uma rotina corrida e não queria passar horas fazendo um procedimento. Foi muito rápido e ainda consegui seguir meu dia normalmente.", "Larissa G., 46 anos", "Tratamento: Linear Z"),
+    ("Meu rosto já é naturalmente mais fino e eu tinha muito receio de fazer um tratamento que pudesse deixar essa característica ainda mais evidente. Gostei muito da avaliação porque o protocolo foi pensado justamente para preservar meu volume.", "Beatriz M., 41 anos", "Tratamento: Linear Z"),
+    ("Eu sempre tive muito medo de fazer ultrassom microfocado por causa do desconforto. Foi uma experiência muito mais confortável do que eu imaginava.", "Isabela N., 34 anos", "Tratamento: Linear Z"),
+]
+
 def tick(t):
     return f'<li>{ic("check")}<span>{t}</span></li>'
 
@@ -259,7 +291,7 @@ def home():
   </div>
 </section>
 
-<section class="section section--dark" id="dra">
+<section class="section section--cream" id="dra">
   <div class="wrap split split--rev">
     <div class="reveal"><div class="collage-img"><img src="assets/img/dra-colagem.webp" srcset="assets/img/dra-colagem-sm.webp 700w, assets/img/dra-colagem.webp 1400w" sizes="(max-width: 860px) 90vw, 520px" width="1400" height="1960" loading="lazy" alt="Dra. Vanessa Barcellos"></div></div>
     <div class="reveal">
@@ -272,7 +304,7 @@ def home():
         {tick('Título de especialista pela SBD e pela AMB (2001)')}
         {tick('Fellow da American Academy of Dermatology')}
       </ul>
-      {btn_wa(msg, 'Agendar avaliação', 'btn--light')}
+      {btn_wa(msg, 'Agendar avaliação')}
     </div>
   </div>
 </section>
@@ -303,6 +335,7 @@ def home():
   </div>
 </section>
 
+{depoimentos(DEP_CLINICA, "O que dizem sobre o <em>atendimento</em>")}
 <section class="section section--cream" id="duvidas">
   <div class="wrap">
     <div class="head reveal"><span class="eyebrow">Perguntas frequentes</span><h2>Dúvidas antes da <em>primeira consulta</em></h2></div>
@@ -369,21 +402,14 @@ def linearz():
     h += f"""
 <main id="conteudo">
 
-<section class="hero">
-  <div class="mark" aria-hidden="true">Firmeza</div>
+<section class="hero hero--photo">
+  <div class="hero-photo"><img src="{P}assets/img/dra-04-rosa.webp" srcset="{P}assets/img/dra-04-rosa-sm.webp 640w, {P}assets/img/dra-04-rosa.webp 1080w" sizes="(max-width: 1100px) 100vw, 56vw" width="1080" height="1350" alt="Dra. Vanessa Barcellos em seu consultório" fetchpriority="high"></div>
   <div class="wrap">
     <div class="reveal">
       <span class="eyebrow">Linear Z · Ultrassom microfocado</span>
       <h1>Firmeza com <em>precisão</em> e naturalidade.</h1>
-      <p class="lead">Ultrassom microfocado de última geração, pensado para tratar a flacidez facial com rapidez e respeito ao volume do rosto.</p>
-      <div class="btn-row">{btn_wa(msg)}<a class="btn btn--ghost" href="#como-atua">Como funciona</a></div>
-      <p class="hero-note">{ic('shield')} Indicação sujeita à avaliação médica individual</p>
-    </div>
-    <div class="hero-media reveal">
-      <div class="arch"><img src="{P}assets/img/dra-04-rosa.webp" srcset="{P}assets/img/dra-04-rosa-sm.webp 640w, {P}assets/img/dra-04-rosa.webp 1080w" sizes="(max-width: 900px) 82vw, 470px" width="1080" height="1350" alt="Dra. Vanessa Barcellos em seu consultório" fetchpriority="high" style="object-position:center 25%"></div>
-      <div class="float f1"><span class="ic-wrap">{ic('heart')}</span><div><b>Conforto</b>durante a sessão</div></div>
-      <div class="float f2"><span class="ic-wrap">{ic('target')}</span><div><b>Precisão</b>aplicação controlada</div></div>
-      <div class="float f3"><span class="ic-wrap">{ic('layers')}</span><div><b>Volume</b>preservado</div></div>
+      <p class="lead">Ultrassom microfocado para tratar a flacidez facial com rapidez e respeito ao volume do rosto.</p>
+      <div class="btn-row">{btn_wa(msg)}<a class="btn btn--ghost" href="#aparelho">Conhecer o aparelho</a></div>
     </div>
   </div>
 </section>
@@ -397,7 +423,24 @@ def linearz():
   </div>
 </div>
 
-<section class="section" id="como-atua">
+<section class="section" id="aparelho">
+  <div class="wrap split">
+    {tframe(P + "assets/img/tech-linearz.webp", 309, 676, "Linear Z", "Aparelho Linear Z, da Jeisys")}
+    <div class="reveal">
+      <span class="eyebrow no-line">Linear Z</span>
+      <h2>Conheça o <em>Linear Z</em></h2>
+      <p class="lead">Ultrassom microfocado de nova geração, desenvolvido pela Jeisys.</p>
+      <ul class="ticks">
+        {tick('Energia focada em diferentes profundidades da pele')}
+        {tick('Estímulo de colágeno para mais firmeza')}
+        {tick('Ação modulada para preservar o volume do rosto')}
+      </ul>
+      {btn_wa(msg, 'Quero uma avaliação')}
+    </div>
+  </div>
+</section>
+
+<section class="section section--cream" id="como-atua">
   <div class="wrap split">
     <div class="reveal">
       <span class="eyebrow no-line">O diferencial</span>
@@ -419,7 +462,7 @@ def linearz():
 
 <section class="section section--dark">
   <div class="wrap split split--rev">
-    <div class="reveal"><div class="arch" style="aspect-ratio:4/5.2;max-width:460px;margin-inline:auto"><img src="{P}assets/img/dra-09-atendimento.webp" srcset="{P}assets/img/dra-09-atendimento-sm.webp 640w, {P}assets/img/dra-09-atendimento.webp 1080w" sizes="(max-width: 860px) 80vw, 460px" width="1080" height="1350" loading="lazy" alt="Dra. Vanessa Barcellos em atendimento"></div></div>
+    <div class="reveal"><div class="frame" style="max-width:460px;margin-inline:auto"><div class="frame-in" style="aspect-ratio:4/5.2"><img src="{P}assets/img/dra-09-atendimento.webp" srcset="{P}assets/img/dra-09-atendimento-sm.webp 640w, {P}assets/img/dra-09-atendimento.webp 1080w" sizes="(max-width: 860px) 80vw, 460px" width="1080" height="1350" loading="lazy" alt="Dra. Vanessa Barcellos em atendimento"></div></div></div>
     <div class="reveal">
       <span class="eyebrow no-line">Como a Dra. Vanessa trata</span>
       <h2>Um cuidado que começa <em>antes do procedimento.</em></h2>
@@ -458,6 +501,7 @@ def linearz():
   </div>
 </section>
 
+{depoimentos(DEP_LINEARZ, "Quem já fez o Linear Z <em>conta como foi</em>")}
 <section class="section" id="duvidas">
   <div class="wrap">
     <div class="head reveal"><span class="eyebrow">Perguntas frequentes</span><h2>Dúvidas sobre o <em>Linear Z</em></h2></div>
@@ -488,21 +532,14 @@ def fotona():
     h += f"""
 <main id="conteudo">
 
-<section class="hero">
-  <div class="mark" aria-hidden="true">Fotona</div>
+<section class="hero hero--photo">
+  <div class="hero-photo"><img src="{P}assets/img/dra-02-vinho.webp" srcset="{P}assets/img/dra-02-vinho-sm.webp 640w, {P}assets/img/dra-02-vinho.webp 1080w" sizes="(max-width: 1100px) 100vw, 56vw" width="1080" height="1350" alt="Retrato da Dra. Vanessa Barcellos" fetchpriority="high"></div>
   <div class="wrap">
     <div class="reveal">
       <span class="eyebrow">Fotona · Laser de alta performance</span>
       <h1>Uma pele mais firme, com <em>naturalidade.</em></h1>
-      <p class="lead">Laser que estimula o colágeno e melhora a qualidade da pele, em protocolos personalizados para você.</p>
+      <p class="lead">Laser que estimula o colágeno e melhora a qualidade da pele, em protocolos personalizados.</p>
       <div class="btn-row">{btn_wa(msg)}<a class="btn btn--ghost" href="#frentes">Ver tratamentos</a></div>
-      <p class="hero-note">{ic('shield')} Indicação sujeita à avaliação médica individual</p>
-    </div>
-    <div class="hero-media reveal">
-      <div class="arch"><img src="{P}assets/img/dra-02-vinho.webp" srcset="{P}assets/img/dra-02-vinho-sm.webp 640w, {P}assets/img/dra-02-vinho.webp 1080w" sizes="(max-width: 900px) 82vw, 470px" width="1080" height="1350" alt="Retrato da Dra. Vanessa Barcellos" fetchpriority="high" style="object-position:center 20%"></div>
-      <div class="float f1"><span class="ic-wrap">{ic('wave')}</span><div><b>Laser</b>alta performance</div></div>
-      <div class="float f2"><span class="ic-wrap">{ic('target')}</span><div><b>Protocolo</b>individual</div></div>
-      <div class="float f3"><span class="ic-wrap">{ic('shield')}</span><div><b>Avaliação</b>médica</div></div>
     </div>
   </div>
 </section>
@@ -518,14 +555,10 @@ def fotona():
 
 <section class="section" id="equipamento">
   <div class="wrap split">
-    <div class="reveal" style="position:relative">
-      <div class="collage" style="padding:0;max-width:440px;margin-inline:auto">
-        <div class="arch" style="aspect-ratio:362/795;max-width:300px;margin-left:12%;position:relative;z-index:1;background:linear-gradient(180deg,#f3e5e1,#e8cfca)"><img src="{P}assets/img/eq-fotona.webp" width="362" height="795" loading="lazy" alt="Equipamento Fotona SP Dynamis da clínica" style="object-fit:cover;object-position:center 60%"></div>
-      </div>
-    </div>
+    {tframe(P + "assets/img/eq-fotona.webp", 362, 795, "Fotona", "Equipamento Fotona SP Dynamis da clínica", fill=True)}
     <div class="reveal">
       <span class="eyebrow no-line">Na clínica</span>
-      <h2>Fotona SP Dynamis, a serviço do <em>seu plano</em></h2>
+      <h2>Conheça a <em>Fotona SP Dynamis</em></h2>
       <p class="lead">Uma plataforma de laser de alta performance, conduzida pela Dra. Vanessa em cada etapa.</p>
       <ul class="ticks">
         {tick('Protocolo ajustado ao tipo de pele e à queixa')}
@@ -563,7 +596,7 @@ def fotona():
 
 <section class="section section--dark" id="consulta">
   <div class="wrap split split--rev">
-    <div class="reveal"><div class="arch" style="aspect-ratio:4/5.2;max-width:460px;margin-inline:auto"><img src="{P}assets/img/dra-05-bege.webp" srcset="{P}assets/img/dra-05-bege-sm.webp 640w, {P}assets/img/dra-05-bege.webp 1122w" sizes="(max-width: 860px) 80vw, 460px" width="1122" height="1402" loading="lazy" alt="Dra. Vanessa Barcellos no consultório"></div></div>
+    <div class="reveal"><div class="frame" style="max-width:460px;margin-inline:auto"><div class="frame-in" style="aspect-ratio:4/5.2"><img src="{P}assets/img/dra-05-bege.webp" srcset="{P}assets/img/dra-05-bege-sm.webp 640w, {P}assets/img/dra-05-bege.webp 1122w" sizes="(max-width: 860px) 80vw, 460px" width="1122" height="1402" loading="lazy" alt="Dra. Vanessa Barcellos no consultório"></div></div></div>
     <div class="reveal">
       <span class="eyebrow no-line">Tratamento personalizado</span>
       <h2>Não é protocolo de prateleira. É <em>o seu plano.</em></h2>
@@ -591,6 +624,7 @@ def fotona():
   </div>
 </section>
 
+{depoimentos(DEP_CLINICA, "O que dizem sobre o <em>atendimento</em>")}
 <section class="section" id="duvidas">
   <div class="wrap">
     <div class="head reveal"><span class="eyebrow">Perguntas frequentes</span><h2>Dúvidas sobre a <em>Fotona</em></h2></div>
