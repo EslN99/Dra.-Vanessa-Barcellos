@@ -344,3 +344,14 @@ h1, h2, h3, h4 { overflow-wrap: normal; }
   .hero--photo .lead { max-width: 30ch; }
   .hero--photo .wrap { grid-template-columns: minmax(0, 36%); }
 }
+
+/* Hero da home conforme o rascunho: tag, título, uma linha de apoio e dois botões lado a lado */
+.hero--photo .lead { max-width: none; margin-bottom: 1.8rem; text-wrap: nowrap; }
+.hero--photo .btn-row { flex-wrap: nowrap; }
+@media (min-width: 1101px) {
+  .hero--photo .wrap { grid-template-columns: minmax(0, 46%); }
+  .hero--photo h1 { font-size: clamp(2.8rem, 4.3vw, 4.6rem); }
+  .hero--photo .btn { padding-inline: clamp(18px, 1.7vw, 30px); white-space: nowrap; }
+}
+@media (max-width: 1100px) { .hero--photo .lead { text-wrap: balance; } }
+@media (max-width: 560px) { .hero--photo .btn-row { flex-wrap: wrap; } }

@@ -170,14 +170,8 @@ def home():
     <div class="reveal">
       <span class="eyebrow">Dermatologia &amp; Longevidade</span>
       <h1>O futuro da beleza é <em>regenerativo.</em></h1>
-      <p class="lead">Estética regenerativa em Campinas, com avaliação médica individual e resultados que respeitam a sua identidade.</p>
+      <p class="lead">Estética regenerativa em Campinas, com avaliação médica individual.</p>
       <div class="btn-row">{btn_wa(msg)}<a class="btn btn--ghost" href="#tecnologias">Conhecer as tecnologias</a></div>
-      <ul class="hero-badges">
-        <li>{ic('star')}<span><b>28 anos</b>de experiência</span></li>
-        <li>{ic('shield')}<span><b>SBD · AMB</b>título de especialista</span></li>
-        <li>{ic('user')}<span><b>CRM-SP 89154</b>Dermatologista</span></li>
-      </ul>
-      <p class="hero-note">{ic('pin')} Cambuí · Campinas/SP</p>
     </div>
   </div>
 </section>
