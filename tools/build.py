@@ -161,21 +161,23 @@ def home():
     h += f"""
 <main id="conteudo">
 
-<section class="hero" id="topo">
-  <div class="mark" aria-hidden="true">Dermatologia</div>
+<section class="hero hero--photo" id="topo">
+  <picture class="hero-bg" aria-hidden="false">
+    <source media="(max-width: 1100px)" srcset="assets/img/hero-home-sm.webp">
+    <img src="assets/img/hero-home.webp" width="1920" height="900" alt="Dra. Vanessa Barcellos, dermatologista" fetchpriority="high">
+  </picture>
   <div class="wrap">
     <div class="reveal">
       <span class="eyebrow">Dermatologia &amp; Longevidade</span>
       <h1>O futuro da beleza é <em>regenerativo.</em></h1>
       <p class="lead">Estética regenerativa em Campinas, com avaliação médica individual e resultados que respeitam a sua identidade.</p>
       <div class="btn-row">{btn_wa(msg)}<a class="btn btn--ghost" href="#tecnologias">Conhecer as tecnologias</a></div>
+      <ul class="hero-badges">
+        <li>{ic('star')}<span><b>28 anos</b>de experiência</span></li>
+        <li>{ic('shield')}<span><b>SBD · AMB</b>título de especialista</span></li>
+        <li>{ic('user')}<span><b>CRM-SP 89154</b>Dermatologista</span></li>
+      </ul>
       <p class="hero-note">{ic('pin')} Cambuí · Campinas/SP</p>
-    </div>
-    <div class="hero-media reveal">
-      <div class="arch"><img src="assets/img/dra-01-branco.webp" srcset="assets/img/dra-01-branco-sm.webp 640w, assets/img/dra-01-branco.webp 1080w" sizes="(max-width: 900px) 82vw, 470px" width="1080" height="1350" alt="Dra. Vanessa Barcellos, dermatologista" fetchpriority="high"></div>
-      <div class="float f1"><span class="ic-wrap">{ic('star')}</span><div><b>28 anos</b>de experiência</div></div>
-      <div class="float f2"><span class="ic-wrap">{ic('shield')}</span><div><b>SBD · AMB</b>título de especialista</div></div>
-      <div class="float f3"><span class="ic-wrap">{ic('user')}</span><div><b>CRM-SP 89154</b>Dermatologista</div></div>
     </div>
   </div>
 </section>
