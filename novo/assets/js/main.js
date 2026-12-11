@@ -45,7 +45,7 @@
   }
 
   // Entrada em cascata: itens de uma mesma grade aparecem em sequência
-  document.querySelectorAll('.grid, .tech-grid, .dev-grid, .pills, .steps, .strip').forEach(function (g) {
+  document.querySelectorAll('.grid, .tech-grid, .dev-grid, .pills, .steps, .strip, .pains, .turn').forEach(function (g) {
     var n = 0;
     Array.prototype.forEach.call(g.children, function (c) {
       if (c.classList.contains('reveal') || g.classList.contains('reveal')) { c.style.setProperty('--d', (n++ % 4) * 0.09 + 's'); }

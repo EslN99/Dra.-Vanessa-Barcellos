@@ -188,6 +188,41 @@ DEP_LINEARZ = [
 
 DEP_TODOS = DEP_CLINICA + DEP_LINEARZ
 
+def dores(P, img, w, h, alt, eyebrow, titulo, frases, ponte, msg):
+    """Identificação: a paciente se reconhece nas próprias palavras."""
+    lis = "".join(f'<li class="reveal"><span class="q">“</span>{f}</li>' for f in frases)
+    return f"""
+<section class="section section--pain" id="voce">
+  <div class="wrap split">
+    <div class="reveal"><div class="frame" style="max-width:440px;margin-inline:auto"><div class="frame-in" style="aspect-ratio:4/5.2"><img src="{P}assets/img/{img}.webp" width="{w}" height="{h}" loading="lazy" alt="{alt}"></div></div></div>
+    <div>
+      <div class="reveal"><span class="eyebrow no-line">{eyebrow}</span><h2>{titulo}</h2></div>
+      <ul class="pains">{lis}</ul>
+      <p class="bridge reveal">{ponte}</p>
+      <div class="reveal">{btn_wa(msg, 'Quero ser avaliada')}</div>
+    </div>
+  </div>
+</section>
+"""
+
+def virada(titulo, hoje, plano, nota="Objetivos definidos em conjunto na avaliação. Os resultados variam de pessoa para pessoa."):
+    """Do incômodo de hoje ao que buscamos no plano."""
+    a = "".join(f'<li>{ic("arrow")}<span>{t}</span></li>' for t in hoje)
+    b = "".join(f'<li>{ic("check")}<span>{t}</span></li>' for t in plano)
+    return f"""
+<section class="section section--cream">
+  <div class="wrap">
+    <div class="head reveal"><span class="eyebrow">O caminho</span><h2>{titulo}</h2></div>
+    <div class="turn">
+      <div class="turn-col turn-col--now reveal"><span class="turn-tag">Hoje</span><ul>{a}</ul></div>
+      <div class="turn-arrow reveal" aria-hidden="true">{ic("arrow")}</div>
+      <div class="turn-col turn-col--plan reveal"><span class="turn-tag">O que buscamos no seu plano</span><ul>{b}</ul></div>
+    </div>
+    <p class="micro reveal" style="text-align:center;margin-top:24px">{nota}</p>
+  </div>
+</section>
+"""
+
 def tick(t):
     return f'<li>{ic("check")}<span>{t}</span></li>'
 
@@ -235,6 +270,13 @@ def home():
     {pill('heart', 'Naturalidade', 'respeito à sua identidade')}
   </div>
 </div>
+{dores("", "dra-01-branco", 1080, 1350, "Retrato da Dra. Vanessa Barcellos", "Você se reconhece?", "Você cuida da pele, mas o espelho <em>não acompanha.</em>",
+  ["Me olho no espelho e pareço mais cansada do que me sinto.", "Já tentei vários cremes e nada muda de verdade.", "Tenho medo de ficar artificial, com cara de procedimento.", "Não sei por onde começar, nem em quem confiar."],
+  "Não é só impressão. A pele muda com o tempo e merece um cuidado que <em>entenda você.</em>", msg)}
+{virada("Do incômodo de hoje a uma pele <em>que se parece com você</em>",
+  ["Manchas e textura irregular", "Firmeza que já não é a mesma", "Cuidados sem direção clara", "Receio de procedimentos"],
+  ["Pele com mais viço e uniformidade", "Estímulo do colágeno, com naturalidade", "Um plano claro, feito para você", "A segurança de uma avaliação médica"])}
+
 
 <section class="section">
   <div class="wrap split">
@@ -426,6 +468,13 @@ def linearz():
     {pill('layers', 'Volume', 'colágeno e gordura modulados')}
   </div>
 </div>
+{dores(P, "dra-11-madeira", 1131, 1600, "Dra. Vanessa Barcellos sentada", "Você se reconhece?", "A flacidez chega <em>em silêncio.</em>",
+  ["Meu rosto perdeu definição, principalmente no contorno.", "Tenho receio de sentir dor no ultrassom.", "Meu rosto já é fino e não quero perder volume.", "Minha rotina não tem espaço para longas recuperações."],
+  "Cada uma dessas preocupações é levada em conta <em>no seu plano.</em>", msg)}
+{virada("Firmeza de volta, <em>sem abrir mão de você</em>",
+  ["Contorno menos definido", "Medo de desconforto", "Receio de afinar o rosto", "Pouco tempo na agenda"],
+  ["Estímulo de colágeno para mais firmeza", "Uma sessão pensada para o conforto", "Ação modulada para preservar o volume", "Protocolos ágeis, que cabem na rotina"])}
+
 
 <section class="section" id="aparelho">
   <div class="wrap split">
@@ -556,6 +605,13 @@ def fotona():
     {pill('heart', 'Fotona íntimo', 'saúde e estética íntima')}
   </div>
 </div>
+{dores(P, "dra-07-recepcao-corpo", 1054, 1492, "Dra. Vanessa Barcellos na recepção da clínica", "Você se reconhece?", "“Não era pra estar <em>assim ainda.</em>”",
+  ["Algo mudou, e já não me sinto tão jovem quanto antes.", "Mesmo com cuidados diários, não vejo diferença.", "Minha pele perdeu viço, textura e firmeza.", "Me olho no espelho e não me reconheço."],
+  "Existe um caminho, com a avaliação e o <em>protocolo certos.</em>", msg)}
+{virada("Uma pele que volta a <em>refletir como você se sente</em>",
+  ["Pele com menos firmeza", "Textura e poros aparentes", "Viço que se perdeu", "Cuidados sem resposta clara"],
+  ["Estímulo de colágeno em camadas profundas", "Foco na textura e na qualidade da pele", "Protocolo individual, sem receita pronta", "Acompanhamento a cada etapa"])}
+
 
 <section class="section" id="equipamento">
   <div class="wrap split">
