@@ -242,13 +242,13 @@ def home():
         <details><summary>{ic('shield')} Dermatologia clínica</summary><div class="body"><span>Acne</span><span>Rosácea</span><span>Queda de cabelo</span><span>Dermatites</span><span>Prevenção do câncer de pele</span></div></details>
       </div>
     </div>
-    <div class="reveal"><div class="arch" style="aspect-ratio:4/5.2;max-width:460px;margin-inline:auto"><img src="assets/img/dra-09-atendimento.webp" srcset="assets/img/dra-09-atendimento-sm.webp 640w, assets/img/dra-09-atendimento.webp 1080w" sizes="(max-width: 860px) 80vw, 460px" width="1080" height="1350" loading="lazy" alt="Dra. Vanessa Barcellos em atendimento"></div></div>
+    <div class="reveal"><div class="frame" style="max-width:460px;margin-inline:auto"><div class="frame-in" style="aspect-ratio:4/5.2"><img src="assets/img/dra-09-atendimento.webp" srcset="assets/img/dra-09-atendimento-sm.webp 640w, assets/img/dra-09-atendimento.webp 1080w" sizes="(max-width: 860px) 80vw, 460px" width="1080" height="1350" loading="lazy" alt="Dra. Vanessa Barcellos em atendimento"></div></div></div>
   </div>
 </section>
 
 <section class="section section--dark" id="dra">
   <div class="wrap split split--rev">
-    <div class="reveal"><div class="arch" style="aspect-ratio:4/5.2;max-width:460px;margin-inline:auto"><img src="assets/img/dra-11-madeira.webp" srcset="assets/img/dra-11-madeira-sm.webp 452w, assets/img/dra-11-madeira.webp 1131w" sizes="(max-width: 860px) 80vw, 460px" width="1131" height="1600" loading="lazy" alt="Dra. Vanessa Barcellos em pé, apoiada em painel de madeira" style="object-position:center 28%"></div></div>
+    <div class="reveal"><div class="collage-img"><img src="assets/img/dra-colagem.webp" srcset="assets/img/dra-colagem-sm.webp 700w, assets/img/dra-colagem.webp 1400w" sizes="(max-width: 860px) 90vw, 520px" width="1400" height="1960" loading="lazy" alt="Dra. Vanessa Barcellos"></div></div>
     <div class="reveal">
       <span class="eyebrow no-line">Sua médica</span>
       <h2>Dra. Vanessa <em>Barcellos</em></h2>

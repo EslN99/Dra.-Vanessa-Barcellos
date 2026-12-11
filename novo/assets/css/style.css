@@ -29,8 +29,8 @@
 
   --maxw: 1200px;
   --gutter: clamp(20px, 5vw, 56px);
-  --r: 22px;
-  --r-lg: 34px;
+  --r: 8px;
+  --r-lg: 12px;
   --arch: 999px 999px 26px 26px;
   --ease: cubic-bezier(.22,.61,.36,1);
 }
@@ -219,8 +219,9 @@ p { margin: 0 0 1em; }
 
 /* ---------- Faixa de fotos da clínica ---------- */
 .strip { display: grid; grid-template-columns: repeat(5, 1fr); gap: clamp(8px, 1.4vw, 16px); }
-.strip figure { margin: 0; aspect-ratio: 3/4.4; border-radius: 999px 999px var(--r) var(--r); overflow: hidden; background: var(--rose-100); }
-.strip figure:nth-child(even) { border-radius: var(--r-lg); transform: translateY(18px); }
+.strip { gap: clamp(14px, 2vw, 26px); padding: 0 8px; }
+.strip figure { margin: 0; aspect-ratio: 3/4.4; border-radius: 3px; overflow: hidden; background: var(--rose-100); outline: 1px solid var(--rose-300); outline-offset: 7px; }
+.strip figure:nth-child(even) { transform: translateY(22px); }
 .strip img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease); }
 .strip figure:hover img { transform: scale(1.06); }
 @media (max-width: 760px) { .strip { grid-template-columns: repeat(2, 1fr); } .strip figure:nth-child(5) { display: none; } .strip figure { aspect-ratio: 3/4; } .strip figure:nth-child(even) { transform: none; } }
@@ -379,3 +380,15 @@ h1, h2, h3, h4 { overflow-wrap: normal; }
             mask-image: linear-gradient(to bottom, #000 62%, transparent 100%); }
   .hero--photo .wrap { grid-template-columns: 1fr; margin-top: -4%; }
 }
+
+
+/* Molduras elegantes: passe-partout fino com linha deslocada (sem arco) */
+.frame { position: relative; padding: 12px; background: #fff; border: 1px solid rgba(201,154,149,.45); border-radius: 4px; box-shadow: 0 30px 60px -38px rgba(59,42,41,.45); isolation: isolate; }
+.frame::after { content: ""; position: absolute; inset: 22px -18px -18px 22px; border: 1px solid var(--rose-300); border-radius: 4px; z-index: -1; }
+.frame-in { overflow: hidden; border-radius: 2px; background: var(--rose-100); }
+.frame-in img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.collage-img { max-width: 520px; margin-inline: auto; }
+.collage-img img { width: 100%; height: auto; display: block; filter: drop-shadow(0 30px 40px rgba(0,0,0,.28)); }
+@media (max-width: 860px) { .frame::after { inset: 16px -10px -10px 16px; } .strip { padding: 0 6px; } }
+/* Hero no celular: rosto sempre centralizado */
+@media (max-width: 1100px) { .hero-photo { height: min(112vw, 520px); } .hero-photo img { object-position: 50% 18%; } }
