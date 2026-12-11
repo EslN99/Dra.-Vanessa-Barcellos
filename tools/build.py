@@ -164,7 +164,7 @@ def home():
 <section class="hero hero--photo" id="topo">
   <picture class="hero-bg" aria-hidden="false">
     <source media="(max-width: 1100px)" srcset="assets/img/hero-home-sm.webp">
-    <img src="assets/img/hero-home.webp" width="1920" height="900" alt="Dra. Vanessa Barcellos, dermatologista" fetchpriority="high">
+    <img src="assets/img/hero-home.webp" width="2000" height="938" alt="Dra. Vanessa Barcellos, dermatologista" fetchpriority="high">
   </picture>
   <div class="wrap">
     <div class="reveal">

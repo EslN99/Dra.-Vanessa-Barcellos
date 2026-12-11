@@ -322,10 +322,10 @@ h1, h2, h3, h4 { overflow-wrap: normal; }
 /* ==========================================================================
    Hero com foto de fundo (home): texto à esquerda, Dra. à direita
    ========================================================================== */
-.hero--photo { background: #fff; min-height: max(520px, 46.875vw); display: flex; align-items: center; }
+.hero--photo { background: #fff; min-height: clamp(520px, 46.9vw, 938px); display: flex; align-items: center; }
 .hero--photo > .wrap { width: 100%; }
-.hero--photo .hero-bg { position: absolute; inset: 0; display: block; }
-.hero--photo .hero-bg img { width: 100%; height: 100%; object-fit: cover; object-position: right center; }
+.hero--photo .hero-bg { position: absolute; top: 0; left: 0; right: 0; margin-inline: auto; max-width: 2000px; display: block; }
+.hero--photo .hero-bg img { width: 100%; height: auto; display: block; }
 .hero--photo .wrap { grid-template-columns: minmax(0, 40%); padding-top: clamp(40px, 5vw, 70px); padding-bottom: clamp(40px, 5vw, 70px); }
 .hero-badges { list-style: none; margin: 1.8rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 12px 26px; }
 .hero-badges li { display: flex; align-items: center; gap: 10px; font-size: .8rem; line-height: 1.25; color: var(--ink-soft); }
