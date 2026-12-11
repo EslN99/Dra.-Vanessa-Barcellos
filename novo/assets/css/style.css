@@ -334,9 +334,9 @@ h1, h2, h3, h4 { overflow-wrap: normal; }
 @media (max-width: 1100px) {
   .hero--photo { display: flex; flex-direction: column; min-height: 0; }
   .hero--photo .wrap { grid-template-columns: 1fr; min-height: 0 !important; padding-bottom: 8px; }
-  .hero--photo .hero-bg { position: relative; inset: auto; order: -1; }
+  .hero--photo .hero-bg { position: relative; inset: auto; order: -1; width: 100%; }
   .hero--photo .wrap { margin-top: -6%; }
-  .hero--photo .hero-bg img { height: auto; aspect-ratio: 780 / 675; object-position: center; }
+  .hero--photo .hero-bg img { height: auto; aspect-ratio: 900 / 621; object-position: center; }
   .hero-badges { gap: 12px 18px; }
 }
 @media (min-width: 1101px) {
