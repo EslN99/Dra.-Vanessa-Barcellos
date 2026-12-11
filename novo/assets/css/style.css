@@ -392,3 +392,8 @@ h1, h2, h3, h4 { overflow-wrap: normal; }
 @media (max-width: 860px) { .frame::after { inset: 16px -10px -10px 16px; } .strip { padding: 0 6px; } }
 /* Hero no celular: rosto sempre centralizado */
 @media (max-width: 1100px) { .hero-photo { height: min(112vw, 520px); } .hero-photo img { object-position: 50% 18%; } }
+
+/* Botões retangulares (teste). Para voltar ao formato anterior: --btn-r: 999px */
+:root { --btn-r: 2px; }
+.btn, .site-header .btn, .fab .btn { border-radius: var(--btn-r); }
+.dev .tag, .acc .body span { border-radius: var(--btn-r); }
