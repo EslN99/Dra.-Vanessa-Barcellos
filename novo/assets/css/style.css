@@ -404,3 +404,14 @@ h1, h2, h3, h4 { overflow-wrap: normal; }
 @media (max-width: 1100px) { .pills { margin-top: 28px; } .hero .wrap { padding-bottom: 8px; } }
 .fab { opacity: 0; pointer-events: none; transform: translateY(12px); transition: opacity .3s, transform .3s; }
 .fab.is-on { opacity: 1; pointer-events: auto; transform: none; }
+
+
+/* Cards de tecnologia (home) */
+.icard--tech { display: flex; flex-direction: column; align-items: center; text-decoration: none; color: inherit; }
+.icard--tech .tg { font-size: .68rem; letter-spacing: .18em; text-transform: uppercase; font-weight: 500; color: var(--rose-700); margin-bottom: 8px; }
+.icard--tech h3 { margin-bottom: .35em; }
+.icard--tech .go { margin-top: auto; padding-top: 16px; font-size: .74rem; letter-spacing: .16em; text-transform: uppercase; font-weight: 500; color: var(--rose-700); display: inline-flex; align-items: center; gap: 8px; }
+.icard--tech .go .ic { width: 16px; height: 16px; transition: transform .3s var(--ease); }
+a.icard--tech { border-color: var(--rose-300); }
+a.icard--tech:hover .go .ic { transform: translateX(5px); }
+.micro { font-size: .8rem; color: var(--ink-soft); }
