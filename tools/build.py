@@ -4,7 +4,14 @@ Uso:  python tools/build.py     (na raiz do projeto)
 """
 import os, io
 
+import hashlib
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'novo')
+def _ver():
+    h = hashlib.md5()
+    for f in ('assets/css/style.css', 'assets/js/main.js'):
+        h.update(open(os.path.join(ROOT, f), 'rb').read())
+    return h.hexdigest()[:8]
+VER = _ver()
 
 SPRITE = """<svg class="sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
 <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 16v4M17 18h4"/></symbol>
@@ -48,7 +55,7 @@ def head(P, title, desc, og, extra=""):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,500;1,600&family=Figtree:ital,wght@0,300;0,400;0,500;0,600;1,400;1,500&family=Pinyon+Script&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{P}assets/css/style.css">
+<link rel="stylesheet" href="{P}assets/css/style.css?v={VER}">
 {extra}</head>
 <body>
 {SPRITE}
@@ -85,7 +92,7 @@ def footer(P, home_href, links, msg):
 </footer>
 
 <div class="fab"><a class="btn btn--rose" data-wa data-msg="{msg}" href="#agendar">{ic('wa')} Agendar</a></div>
-<script src="{P}assets/js/main.js" defer></script>
+<script src="{P}assets/js/main.js?v={VER}" defer></script>
 </body>
 </html>
 """
@@ -134,11 +141,16 @@ def pill(icon, b, s):
 def icard(icon, t, d):
     return f'<article class="icard reveal"><span class="ic-wrap">{ic(icon)}</span><h3>{t}</h3><p>{d}</p></article>'
 
-def tcard(icon, tag, name, desc, href=None):
-    inner = f'<span class="ic-wrap">{ic(icon)}</span><span class="tg">{tag}</span><h3>{name}</h3><p>{desc}</p>'
+def tcard(icon, tag, name, desc, href=None, img=None):
+    """Card de tecnologia padronizado: área de foto 4:3 com a imagem centralizada (contain)."""
+    if img:
+        ph = f'<div class="tc-ph"><img src="{img}" loading="lazy" alt="{name}"></div>'
+    else:
+        ph = f'<div class="tc-ph tc-ph--ic">{ic(icon)}</div>'
+    body = f'<div class="tc-tx"><span class="tg">{tag}</span><h3>{name}</h3><p>{desc}</p>'
     if href:
-        return f'<a class="icard icard--tech reveal" href="{href}">{inner}<span class="go">Ver a página {ic("arrow")}</span></a>'
-    return f'<article class="icard icard--tech reveal">{inner}</article>'
+        return f'<a class="tcard reveal" href="{href}">{ph}{body}<span class="go">Ver a página {ic("arrow")}</span></div></a>'
+    return f'<article class="tcard reveal">{ph}{body}</div></article>'
 
 def tick(t):
     return f'<li>{ic("check")}<span>{t}</span></li>'
@@ -216,15 +228,15 @@ def home():
       <p class="lead">As tecnologias da clínica, escolhidas caso a caso na avaliação.</p>
     </div>
     <div class="grid grid--3 tech-grid">
-      {tcard('target', 'Ultrassom microfocado', 'Linear Z', 'Firmeza com precisão e conforto, pensada para preservar o volume natural do rosto.', 'linear-z/')}
-      {tcard('sparkle', 'Laser de alta performance', 'Fotona', 'Qualidade da pele, colágeno e contorno, em protocolos personalizados.', 'fotona/')}
+      {tcard('target', 'Ultrassom microfocado', 'Linear Z', 'Firmeza com precisão e conforto, pensada para preservar o volume natural do rosto.', 'linear-z/', 'assets/img/tech-linearz.webp')}
+      {tcard('sparkle', 'Laser de alta performance', 'Fotona', 'Qualidade da pele, colágeno e contorno, em protocolos personalizados.', 'fotona/', 'assets/img/eq-fotona.webp')}
       {tcard('layers', 'Sustentação', 'Fios Aptos', 'Fios de sustentação para reposicionar e dar suporte aos tecidos do rosto.')}
       {tcard('drop', 'Injetáveis', 'Preenchimentos', 'Reposição de volume e definição de contornos, com indicação individual.')}
       {tcard('face', 'Toxina botulínica', 'Botox', 'Suaviza linhas de expressão e ajuda a preveni-las, mantendo a naturalidade.')}
       {tcard('wave', 'Laser', 'Laser de CO₂ fracionado', 'Renovação da textura da pele e tratamento de cicatrizes, com indicação criteriosa.')}
       {tcard('star', 'Manchas', 'Luz Intensa Pulsada (LIP)', 'Indicada para manchas solares e melanose, conforme a avaliação médica.')}
-      {tcard('leaf', 'Manchas e melasma', 'Laser Acroma', 'Usado no tratamento de manchas e melasma, com acompanhamento médico.')}
-      {tcard('flask', 'Tecnologia', 'Unyque Pro', 'Tecnologia da clínica, indicada conforme a avaliação médica individual.')}
+      {tcard('leaf', 'Manchas e melasma', 'Laser Acroma', 'Usado no tratamento de manchas e melasma, com acompanhamento médico.', img='assets/img/tech-acroma.webp')}
+      {tcard('flask', 'Plataforma multiterapia', 'Unyque Pro', 'Radiofrequência, criofrequência e ultrassom em um só equipamento, para rosto e corpo.', img='assets/img/tech-unyque.webp')}
     </div>
     <p class="micro reveal" style="text-align:center;margin-top:28px">Toda indicação depende de avaliação médica individual. Resultados variam de pessoa para pessoa.</p>
   </div>
