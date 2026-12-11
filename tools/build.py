@@ -159,17 +159,19 @@ def tframe(img, w, h, word, alt, fill=False):
             f'<img src="{img}" width="{w}" height="{h}" loading="lazy" alt="{alt}"></figure>')
 
 def depoimentos(items, titulo, nota="Relatos individuais. A experiência e os resultados variam de pessoa para pessoa."):
-    cards = "".join(
-        f'<figure class="quote reveal"><span class="stars" aria-label="5 estrelas">★★★★★</span>'
-        f'<blockquote>{t}</blockquote><figcaption><b>{n}</b>{f"<span>{d}</span>" if d else ""}</figcaption></figure>'
-        for t, n, d in items)
+    def card(t, n, d, hidden=False):
+        ah = ' aria-hidden="true"' if hidden else ''
+        return (f'<figure class="quote"{ah}><span class="stars" aria-label="5 estrelas">★★★★★</span>'
+                f'<blockquote>{t}</blockquote><figcaption><b>{n}</b>{f"<span>{d}</span>" if d else ""}</figcaption></figure>')
+    a = "".join(card(*it) for it in items)
+    b = "".join(card(*it, hidden=True) for it in items)
     return f"""
-<section class="section section--dark" id="depoimentos">
+<section class="section section--dark section--quotes" id="depoimentos">
   <div class="wrap">
     <div class="head reveal"><span class="eyebrow">Depoimentos</span><h2>{titulo}</h2></div>
-    <div class="grid grid--3 quotes">{cards}</div>
-    <p class="micro reveal" style="text-align:center;margin-top:24px">{nota}</p>
   </div>
+  <div class="marquee reveal" aria-label="Depoimentos de pacientes"><div class="marquee-track">{a}{b}</div></div>
+  <div class="wrap"><p class="micro reveal" style="text-align:center;margin-top:28px">{nota}</p></div>
 </section>
 """
 
@@ -183,6 +185,8 @@ DEP_LINEARZ = [
     ("Meu rosto já é naturalmente mais fino e eu tinha muito receio de fazer um tratamento que pudesse deixar essa característica ainda mais evidente. Gostei muito da avaliação porque o protocolo foi pensado justamente para preservar meu volume.", "Beatriz M., 41 anos", "Tratamento: Linear Z"),
     ("Eu sempre tive muito medo de fazer ultrassom microfocado por causa do desconforto. Foi uma experiência muito mais confortável do que eu imaginava.", "Isabela N., 34 anos", "Tratamento: Linear Z"),
 ]
+
+DEP_TODOS = DEP_CLINICA + DEP_LINEARZ
 
 def tick(t):
     return f'<li>{ic("check")}<span>{t}</span></li>'
@@ -335,7 +339,7 @@ def home():
   </div>
 </section>
 
-{depoimentos(DEP_CLINICA, "O que dizem sobre o <em>atendimento</em>")}
+{depoimentos(DEP_TODOS, "O que dizem sobre o <em>atendimento</em>")}
 <section class="section section--cream" id="duvidas">
   <div class="wrap">
     <div class="head reveal"><span class="eyebrow">Perguntas frequentes</span><h2>Dúvidas antes da <em>primeira consulta</em></h2></div>
@@ -402,7 +406,7 @@ def linearz():
     h += f"""
 <main id="conteudo">
 
-<section class="hero hero--photo">
+<section class="hero hero--photo hero--lp">
   <div class="hero-photo"><img src="{P}assets/img/dra-04-rosa.webp" srcset="{P}assets/img/dra-04-rosa-sm.webp 640w, {P}assets/img/dra-04-rosa.webp 1080w" sizes="(max-width: 1100px) 100vw, 56vw" width="1080" height="1350" alt="Dra. Vanessa Barcellos em seu consultório" fetchpriority="high"></div>
   <div class="wrap">
     <div class="reveal">
@@ -501,7 +505,7 @@ def linearz():
   </div>
 </section>
 
-{depoimentos(DEP_LINEARZ, "Quem já fez o Linear Z <em>conta como foi</em>")}
+{depoimentos(DEP_LINEARZ + DEP_CLINICA, "Quem já fez o Linear Z <em>conta como foi</em>")}
 <section class="section" id="duvidas">
   <div class="wrap">
     <div class="head reveal"><span class="eyebrow">Perguntas frequentes</span><h2>Dúvidas sobre o <em>Linear Z</em></h2></div>
@@ -526,13 +530,13 @@ def fotona():
     msg = "Olá! Tenho interesse no laser Fotona e gostaria de agendar uma avaliação com a Dra. Vanessa Barcellos."
     links = [("#equipamento", "O laser"), ("#frentes", "Tratamentos"), ("#consulta", "A consulta"), ("#duvidas", "Dúvidas"), ("../", "Site principal")]
     h = head(P, "Laser Fotona em Campinas | Firmeza e qualidade da pele — Dra. Vanessa Barcellos",
-             "Laser Fotona em Campinas: protocolos personalizados para firmeza, qualidade da pele e Fotona ginecológico. Avaliação com a Dra. Vanessa Barcellos, dermatologista no Cambuí.",
+             "Laser Fotona em Campinas: protocolos personalizados para firmeza, qualidade da pele e Fotona íntimo. Avaliação com a Dra. Vanessa Barcellos, dermatologista no Cambuí.",
              "dra-02-vinho")
     h += header(P, links, msg, "../")
     h += f"""
 <main id="conteudo">
 
-<section class="hero hero--photo">
+<section class="hero hero--photo hero--lp">
   <div class="hero-photo"><img src="{P}assets/img/dra-02-vinho.webp" srcset="{P}assets/img/dra-02-vinho-sm.webp 640w, {P}assets/img/dra-02-vinho.webp 1080w" sizes="(max-width: 1100px) 100vw, 56vw" width="1080" height="1350" alt="Retrato da Dra. Vanessa Barcellos" fetchpriority="high"></div>
   <div class="wrap">
     <div class="reveal">
@@ -549,7 +553,7 @@ def fotona():
     {pill('layers', 'Firmeza e contorno', 'colágeno em foco')}
     {pill('sparkle', 'Qualidade da pele', 'textura, poros e viço')}
     {pill('drop', 'Renovação', 'estímulo à regeneração')}
-    {pill('heart', 'Fotona ginecológico', 'saúde e estética íntima')}
+    {pill('heart', 'Fotona íntimo', 'saúde e estética íntima')}
   </div>
 </div>
 
@@ -576,7 +580,7 @@ def fotona():
     <div class="dev-grid">
       <div class="dev dev--static reveal"><div class="ph"><img src="{P}assets/img/dra-03-creme.webp" width="1080" height="1350" loading="lazy" alt="Retrato da Dra. Vanessa Barcellos" style="object-position:center 20%"><span class="tag">Rosto e pescoço</span></div><div class="tx"><h3>Firmeza e contorno</h3><p>Estímulo de colágeno para sustentação, com foco em preservar os traços.</p></div></div>
       <div class="dev dev--static reveal"><div class="ph"><img src="{P}assets/img/dra-12-cortina.webp" width="1131" height="1600" loading="lazy" alt="Dra. Vanessa Barcellos sentada" style="object-position:center 25%"><span class="tag">Pele</span></div><div class="tx"><h3>Qualidade da pele</h3><p>Abordagem para textura, poros e viço, ao longo do tempo.</p></div></div>
-      <div class="dev dev--static reveal"><div class="ph"><img src="{P}assets/img/clinica-03.webp" width="1086" height="1448" loading="lazy" alt="Recepção acolhedora da clínica" style="object-position:center 55%"><span class="tag">Sigilo e acolhimento</span></div><div class="tx"><h3>Fotona ginecológico</h3><p>Tecnologia aplicada à saúde e à estética íntima, com indicação em consulta.</p></div></div>
+      <div class="dev dev--static reveal"><div class="ph"><img src="{P}assets/img/clinica-03.webp" width="1086" height="1448" loading="lazy" alt="Recepção acolhedora da clínica" style="object-position:center 55%"><span class="tag">Sigilo e acolhimento</span></div><div class="tx"><h3>Fotona íntimo</h3><p>Tecnologia aplicada à saúde e à estética íntima, com indicação em consulta.</p></div></div>
     </div>
     <p class="aviso reveal">Cada frente tem indicações e contraindicações próprias. A Dra. Vanessa explica, na avaliação, o que é adequado ao seu caso.</p>
   </div>
@@ -624,7 +628,7 @@ def fotona():
   </div>
 </section>
 
-{depoimentos(DEP_CLINICA, "O que dizem sobre o <em>atendimento</em>")}
+{depoimentos(DEP_TODOS, "O que dizem sobre o <em>atendimento</em>")}
 <section class="section" id="duvidas">
   <div class="wrap">
     <div class="head reveal"><span class="eyebrow">Perguntas frequentes</span><h2>Dúvidas sobre a <em>Fotona</em></h2></div>
@@ -632,7 +636,7 @@ def fotona():
           ("Para quem é indicada?", "Para quem busca melhorar firmeza, textura e viço, entre outras indicações. Só a avaliação médica confirma se a Fotona é adequada para você."),
           ("Dói? Tem recuperação?", "A sensibilidade e o tempo de recuperação variam conforme o protocolo e a pessoa. Na consulta, a Dra. Vanessa explica o que esperar."),
           ("Quantas sessões são necessárias?", "O número de sessões e o intervalo são definidos no plano individual, conforme sua queixa e a resposta da sua pele."),
-          ("O que é o Fotona ginecológico?", "É a aplicação da tecnologia na região íntima, com indicações específicas. O atendimento é sigiloso e a indicação é definida em consulta.")])}
+          ("O que é o Fotona íntimo?", "É a aplicação da tecnologia na região íntima, com indicações específicas. O atendimento é sigiloso e a indicação é definida em consulta.")])}
   </div>
 </section>
 

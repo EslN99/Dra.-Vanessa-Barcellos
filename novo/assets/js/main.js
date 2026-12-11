@@ -44,6 +44,29 @@
     items.forEach(function (el) { el.classList.add('in'); });
   }
 
+  // Entrada em cascata: itens de uma mesma grade aparecem em sequência
+  document.querySelectorAll('.grid, .tech-grid, .dev-grid, .pills, .steps, .strip').forEach(function (g) {
+    var n = 0;
+    Array.prototype.forEach.call(g.children, function (c) {
+      if (c.classList.contains('reveal') || g.classList.contains('reveal')) { c.style.setProperty('--d', (n++ % 4) * 0.09 + 's'); }
+    });
+  });
+
+  // Cabeçalho compacta ao rolar
+  var header = document.querySelector('.site-header');
+  if (header) {
+    var ticking = false;
+    var upd = function () { header.classList.toggle('is-scrolled', window.scrollY > 24); ticking = false; };
+    window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(upd); } }, { passive: true });
+    upd();
+  }
+
+  // Carrossel de depoimentos: velocidade constante, independente da quantidade
+  document.querySelectorAll('.marquee-track').forEach(function (t) {
+    var set = function () { t.style.setProperty('--marquee-dur', Math.max(30, t.scrollWidth / 2 / 45) + 's'); };
+    set(); window.addEventListener('resize', set);
+  });
+
   // Ano no rodapé
   document.querySelectorAll('[data-year]').forEach(function (el) { el.textContent = new Date().getFullYear(); });
 })();
