@@ -519,7 +519,7 @@ def linearz():
     </div>
   </div>
 </section>
-{dores(P, "dra-11-madeira", 1131, 1600, "Dra. Vanessa Barcellos sentada", "Você se reconhece?", "A flacidez chega <em>em silêncio.</em>",
+{dores(P, "comp-6", 736, 1104, "Imagem ilustrativa", "Você se reconhece?", "A flacidez chega <em>em silêncio.</em>",
   ["Meu rosto perdeu definição, principalmente no contorno.", "Tenho receio de sentir dor no ultrassom.", "Meu rosto já é fino e não quero perder volume.", "Minha rotina não tem espaço para longas recuperações."],
   "Cada uma dessas preocupações é levada em conta <em>no seu plano.</em>", msg)}
 {virada("Firmeza de volta, <em>sem abrir mão de você</em>",
@@ -659,7 +659,7 @@ def fotona():
     </div>
   </div>
 </section>
-{dores(P, "dra-07-recepcao-corpo", 1054, 1492, "Dra. Vanessa Barcellos na recepção da clínica", "Você se reconhece?", "“Não era pra estar <em>assim ainda.</em>”",
+{dores(P, "comp-11", 404, 721, "Imagem ilustrativa", "Você se reconhece?", "“Não era pra estar <em>assim ainda.</em>”",
   ["Algo mudou, e já não me sinto tão jovem quanto antes.", "Mesmo com cuidados diários, não vejo diferença.", "Minha pele perdeu viço, textura e firmeza.", "Me olho no espelho e não me reconheço."],
   "Existe um caminho, com a avaliação e o <em>protocolo certos.</em>", msg)}
 {virada("Uma pele que volta a <em>refletir como você se sente</em>",
@@ -787,12 +787,12 @@ def melasma():
     </div>
   </div>
 </section>
-{dores(P, "dra-12-cortina", 1131, 1600, "Dra. Vanessa Barcellos", "Você se reconhece?", "“Já tentei de tudo, e a mancha <em>sempre volta.</em>”",
+{dores(P, "comp-9", 735, 753, "Imagem ilustrativa", "Você se reconhece?", "“Já tentei de tudo, e a mancha <em>sempre volta.</em>”",
   ["Não saio de casa sem base ou corretivo.", "Os cremes clareiam por um tempo, depois volta tudo.", "Depois da gravidez, as manchas não foram mais embora.", "Evito o sol, e mesmo assim a mancha escurece."],
   "Clarear a mancha não é o mesmo que <em>tratar a causa.</em>", msg)}
 {virada("Uma pele mais <em>uniforme</em>, com controle de verdade",
   ["Manchas que voltam após o tratamento", "Cremes que só agem na superfície", "Gatilhos que ninguém investigou", "Medo de piorar a mancha"],
-  ["Diagnóstico do tipo e da profundidade da mancha", "Tecnologia escolhida para o seu tipo de pele", "Controle de sol, hormônios e barreira da pele", "Manutenção acompanhada ao longo do tempo"], deco="../img/comp-9.webp")}
+  ["Diagnóstico do tipo e da profundidade da mancha", "Tecnologia escolhida para o seu tipo de pele", "Controle de sol, hormônios e barreira da pele", "Manutenção acompanhada ao longo do tempo"], deco="../img/comp-7.webp")}
 
 <section class="section" id="manchas">
   <div class="wrap">
@@ -915,7 +915,7 @@ def ultraformer():
     </div>
   </div>
 </section>
-{dores(P, "dra-09-atendimento", 1080, 1350, "Dra. Vanessa Barcellos", "Você se reconhece?", "“Meu rosto está perdendo <em>a definição.</em>”",
+{dores(P, "comp-2", 736, 736, "Imagem ilustrativa", "Você se reconhece?", "“Meu rosto está perdendo <em>a definição.</em>”",
   ["O contorno da mandíbula já não é o mesmo.", "Não tenho tempo para uma recuperação longa.", "Não quero cirurgia, mas quero cuidar da firmeza.", "Tenho medo de ficar com aparência artificial."],
   "Firmeza não se resolve na superfície: <em>começa nas camadas.</em>", msg)}
 {virada("Mais firmeza, <em>sem mudar quem você é</em>",
@@ -1043,7 +1043,7 @@ def laser_co2():
     </div>
   </div>
 </section>
-{dores(P, "dra-04-rosa", 1080, 1350, "Dra. Vanessa Barcellos", "Você se reconhece?", "“As marcas de acne ainda <em>me incomodam.</em>”",
+{dores(P, "comp-7", 729, 1300, "Imagem ilustrativa", "Você se reconhece?", "“As marcas de acne ainda <em>me incomodam.</em>”",
   ["A acne passou, mas as cicatrizes ficaram.", "A maquiagem não esconde a textura da pele.", "Os poros parecem cada vez mais aparentes.", "Tenho medo de manchar ou de uma recuperação difícil."],
   "Algumas marcas vão além da superfície, e <em>o tratamento também precisa ir.</em>", msg)}
 {virada("Uma pele mais <em>lisa e uniforme</em>, com planejamento",
@@ -1171,7 +1171,7 @@ def fios_aptos():
     </div>
   </div>
 </section>
-{dores(P, "dra-09-atendimento", 1080, 1350, "Dra. Vanessa Barcellos", "Você se reconhece?", "“Meu rosto parece <em>cansado e caído.</em>”",
+{dores(P, "comp-1", 736, 987, "Imagem ilustrativa", "Você se reconhece?", "“Meu rosto parece <em>cansado e caído.</em>”",
   ["O contorno da mandíbula perdeu a definição.", "Não quero passar por uma cirurgia.", "Tenho medo de ficar com o rosto artificial.", "Tenho receio de sentir os fios sob a pele."],
   "Sustentar o rosto não é o mesmo que <em>mudar quem você é.</em>", msg)}
 {virada("Um contorno mais <em>sustentado</em>, com naturalidade",
@@ -1299,12 +1299,12 @@ def unyque():
     </div>
   </div>
 </section>
-{dores(P, "dra-11-madeira", 1131, 1600, "Dra. Vanessa Barcellos", "Você se reconhece?", "“Faço academia, mas algumas áreas <em>não mudam.</em>”",
+{dores(P, "comp-8", 736, 1104, "Imagem ilustrativa", "Você se reconhece?", "“Faço academia, mas algumas áreas <em>não mudam.</em>”",
   ["Sinto a pele do corpo mais flácida.", "A gordura localizada não sai com dieta e treino.", "Não quero passar por uma cirurgia.", "Preciso de algo que caiba na minha rotina."],
   "Algumas mudanças pedem <em>tecnologia e acompanhamento.</em>", msg)}
 {virada("Mais firmeza no corpo, <em>sem cortes</em>",
   ["Flacidez no corpo", "Gordura que não sai", "Receio de cirurgia", "Agenda apertada"],
-  ["Cuidado da firmeza sem cortes", "Tecnologias combinadas com critério", "Volta às atividades no mesmo dia", "Acompanhamento em cada etapa"], deco="../img/comp-8.webp")}
+  ["Cuidado da firmeza sem cortes", "Tecnologias combinadas com critério", "Volta às atividades no mesmo dia", "Acompanhamento em cada etapa"], deco="../img/comp-5.webp")}
 
 <section class="section" id="areas">
   <div class="wrap">
