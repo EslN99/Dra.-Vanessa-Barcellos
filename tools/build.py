@@ -739,6 +739,134 @@ def fotona():
     h += footer(P, "../", [("../", "Site principal"), ("../linear-z/", "Linear Z"), ("#duvidas", "Dúvidas")], msg)
     write("fotona/index.html", h)
 
+def melasma():
+    P = "../"
+    msg = "Olá! Tenho interesse no tratamento de melasma e manchas e gostaria de agendar uma avaliação com a Dra. Vanessa Barcellos."
+    links = [("#tecnologia", "Tecnologia"), ("#manchas", "Tipos de mancha"), ("#consulta", "A consulta"), ("#duvidas", "Dúvidas"), ("../", "Site principal")]
+    h = head(P, "Tratamento de melasma e manchas em Campinas | Dermatologista Dra. Vanessa Barcellos",
+             "Tratamento de melasma e manchas na pele em Campinas: diagnóstico dermatológico, Laser Acroma, Luz Intensa Pulsada e plano individual. Avaliação com a Dra. Vanessa Barcellos, no Cambuí.",
+             "dra-03-creme", path="melasma-e-manchas/")
+    h += header(P, links, msg, "../")
+    h += f"""
+<main id="conteudo">
+
+<section class="hero hero--photo hero--lp">
+  <div class="hero-photo"><img src="{P}assets/img/dra-03-creme.webp" srcset="{P}assets/img/dra-03-creme-sm.webp 512w, {P}assets/img/dra-03-creme.webp 1080w" sizes="(max-width: 1100px) 100vw, 56vw" width="1080" height="1350" alt="Retrato da Dra. Vanessa Barcellos" fetchpriority="high"></div>
+  <div class="wrap">
+    <div class="reveal">
+      <span class="eyebrow">Melasma e manchas na pele</span>
+      <h1>Tratamento de melasma e manchas <em>em Campinas.</em></h1>
+      <p class="lead">Diagnóstico dermatológico primeiro, tecnologia depois. Um plano para a origem da sua mancha, e não só para a superfície.</p>
+      <div class="btn-row">{btn_wa(msg)}<a class="btn btn--ghost" href="#manchas">Tipos de mancha</a></div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+  <div class="pills">
+    {pill('target', 'Diagnóstico', 'tipo e profundidade da mancha')}
+    {pill('leaf', 'Laser Acroma', 'pulsos voltados ao pigmento')}
+    {pill('star', 'Luz Intensa Pulsada', 'manchas de sol e melanose')}
+    {pill('shield', 'Controle', 'sol, hormônios e barreira da pele')}
+  </div>
+</div>
+
+<section class="section" id="tecnologia">
+  <div class="wrap split">
+    {tframe(P + "assets/img/tc-acroma.webp", 495, 1200, "Acroma", "Laser Acroma")}
+    <div class="reveal">
+      <span class="eyebrow no-line">Na clínica</span>
+      <h2>Conheça o <em>Laser Acroma</em></h2>
+      <p class="lead">Laser de pulsos ultracurtos, voltado ao pigmento, usado no controle de manchas e do melasma. Quando indicado, é combinado à Luz Intensa Pulsada.</p>
+      <ul class="ticks">
+        {tick('Pulsos rápidos, com pouco aquecimento ao redor do pigmento')}
+        {tick('Parâmetros ajustados ao seu tipo de pele')}
+        {tick('Combinado a ativos e fotoproteção no plano')}
+      </ul>
+      {btn_wa(msg, 'Quero uma avaliação')}
+    </div>
+  </div>
+</section>
+{dores(P, "dra-12-cortina", 1131, 1600, "Dra. Vanessa Barcellos", "Você se reconhece?", "“Já tentei de tudo, e a mancha <em>sempre volta.</em>”",
+  ["Não saio de casa sem base ou corretivo.", "Os cremes clareiam por um tempo, depois volta tudo.", "Depois da gravidez, as manchas não foram mais embora.", "Evito o sol, e mesmo assim a mancha escurece."],
+  "Clarear a mancha não é o mesmo que <em>tratar a causa.</em>", msg)}
+{virada("Uma pele mais <em>uniforme</em>, com controle de verdade",
+  ["Manchas que voltam após o tratamento", "Cremes que só agem na superfície", "Gatilhos que ninguém investigou", "Medo de piorar a mancha"],
+  ["Diagnóstico do tipo e da profundidade da mancha", "Tecnologia escolhida para o seu tipo de pele", "Controle de sol, hormônios e barreira da pele", "Manutenção acompanhada ao longo do tempo"], deco="../img/comp-9.webp")}
+
+<section class="section" id="manchas">
+  <div class="wrap">
+    <div class="head reveal"><span class="eyebrow">O que tratamos</span><h2>Cada mancha tem uma <em>origem diferente</em></h2><p class="lead">Por isso o tratamento certo começa pelo diagnóstico.</p></div>
+    <div class="grid grid--4">
+      {icard('face', 'Melasma', 'Manchas acastanhadas e simétricas no rosto, ligadas a hormônios, calor e sol.')}
+      {icard('sparkle', 'Manchas solares', 'Surgem do sol acumulado ao longo dos anos, no rosto, colo e mãos.')}
+      {icard('heart', 'Manchas hormonais', 'Aparecem com gravidez, anticoncepcional ou oscilações hormonais.')}
+      {icard('drop', 'Pós-inflamatória', 'Manchas que ficam depois de acne, feridas ou irritações da pele.')}
+    </div>
+  </div>
+</section>
+
+<section class="section deco" style="--deco:url(../img/comp-6.webp)">
+  <div class="wrap">
+    <div class="head reveal"><span class="eyebrow">A abordagem completa</span><h2>Quatro pilares para uma <em>pele uniforme</em></h2><p class="lead">A mancha só fica sob controle quando a causa também é tratada.</p></div>
+    <div class="grid grid--4">
+      {icard('target', 'Diagnóstico', 'Tipo, profundidade e gatilhos da mancha, antes de qualquer procedimento.')}
+      {icard('leaf', 'Tecnologia', 'Laser Acroma, Luz Intensa Pulsada ou combinação, conforme a pele.')}
+      {icard('shield', 'Controle', 'Fotoproteção, estímulo hormonal e barreira da pele em foco.')}
+      {icard('clock', 'Acompanhamento', 'Manutenção para preservar a melhora e ajustar o plano.')}
+    </div>
+  </div>
+</section>
+
+<section class="section section--dark" id="consulta">
+  <div class="wrap split split--rev">
+    <div class="reveal"><div class="frame" style="max-width:460px;margin-inline:auto"><div class="frame-in" style="aspect-ratio:1054/1492"><img src="{P}assets/img/dra-06-recepcao.webp" srcset="{P}assets/img/dra-06-recepcao-sm.webp 452w, {P}assets/img/dra-06-recepcao.webp 1054w" sizes="(max-width: 860px) 80vw, 460px" width="1054" height="1492" loading="lazy" alt="Dra. Vanessa Barcellos na clínica"></div></div></div>
+    <div class="reveal">
+      <span class="eyebrow no-line">Tratamento personalizado</span>
+      <h2>Não é protocolo de prateleira. É <em>o seu plano.</em></h2>
+      <ul class="ticks">
+        {tick('Avaliação da mancha, do tipo de pele e do histórico')}
+        {tick('Combinação de tecnologia, ativos e fotoproteção')}
+        {tick('Reavaliações para ajustar o plano')}
+      </ul>
+      {btn_wa(msg, 'Agendar avaliação', 'btn--light')}
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="head reveal"><span class="eyebrow">Passo a passo</span><h2>Primeiro entender. <em>Depois indicar.</em></h2></div>
+    {steps([("Agende", "Fale com a equipe pelo WhatsApp e escolha o horário."), ("Avaliação", "A Dra. Vanessa analisa a mancha e os seus gatilhos."), ("Plano", "Tecnologia, sessões, ativos e cuidados definidos."), ("Manutenção", "Acompanhamento para manter a pele sob controle.")])}
+  </div>
+</section>
+
+<section class="section section--rose">
+  <div class="wrap">
+    <div class="head reveal"><span class="eyebrow">Onde acontece</span><h2>Tecnologia em um espaço <em>acolhedor</em></h2></div>
+    {strip(P, CLINIC_STRIP)}
+  </div>
+</section>
+
+{depoimentos(DEP_TODOS, "O que dizem sobre o <em>atendimento</em>")}
+<section class="section deco deco--left" id="duvidas" style="--deco:url(../img/comp-11.webp)">
+  <div class="wrap">
+    <div class="head reveal"><span class="eyebrow">Perguntas frequentes</span><h2>Dúvidas sobre <em>melasma e manchas</em></h2></div>
+    {faq([("Melasma tem cura?", "O melasma é uma condição crônica: tende a voltar com sol, calor e hormônios. O tratamento busca controlar e clarear as manchas, com manutenção ao longo do tempo."),
+          ("Laser piora o melasma?", "Depende do tipo de laser e dos parâmetros. Por isso a escolha da tecnologia e da intensidade é feita pela dermatologista, depois da avaliação da sua pele."),
+          ("Qual a diferença entre Laser Acroma e Luz Intensa Pulsada?", "O Acroma é um laser de pulsos ultracurtos voltado ao pigmento. A Luz Intensa Pulsada é uma luz de amplo espectro, usada sobretudo em manchas de sol e melanose. A indicação depende do tipo de mancha."),
+          ("Quantas sessões são necessárias?", "O número de sessões e o intervalo variam conforme a mancha e a resposta da pele, e são definidos no plano individual."),
+          ("Posso tratar no verão?", "Alguns tratamentos podem ser feitos o ano todo, com fotoproteção rigorosa. Na consulta, a Dra. Vanessa indica o melhor momento para cada etapa.")])}
+  </div>
+</section>
+
+{cta(msg, 'Sua pele pode voltar a ser <em>leve de olhar.</em>', 'Converse com a equipe pelo WhatsApp e agende a sua avaliação com a Dra. Vanessa.')}
+"""
+    h += instagram(P)
+    h += footer(P, "../", [("../", "Site principal"), ("../fotona/", "Fotona"), ("#duvidas", "Dúvidas")], msg)
+    write("melasma-e-manchas/index.html", h)
+
+
 # =====================================================================
 # PÁGINAS EXPLICATIVAS DAS TECNOLOGIAS (institucional)
 # =====================================================================
@@ -935,8 +1063,8 @@ def pele_cabelo():
     write("pele-e-cabelo/index.html", h)
 
 if __name__ == "__main__":
-    home(); linearz(); fotona(); pele_cabelo()
+    home(); linearz(); fotona(); melasma(); pele_cabelo()
     for t in TECHS: tech_page(t)
-    urls = ["", "pele-e-cabelo/", "linear-z/", "fotona/"] + [f"tecnologias/{t['slug']}/" for t in TECHS]
+    urls = ["", "pele-e-cabelo/", "linear-z/", "fotona/", "melasma-e-manchas/"] + [f"tecnologias/{t['slug']}/" for t in TECHS]
     write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"  <url><loc>{SITE}{u}</loc></url>\n" for u in urls) + "</urlset>\n")
     write("robots.txt", f"User-agent: *\nAllow: /\nDisallow: /propostas/\n\nSitemap: {SITE}sitemap.xml\n")
