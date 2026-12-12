@@ -939,7 +939,7 @@ def ultraformer():
     <div class="head reveal"><span class="eyebrow">Como atua</span><h2>Do ultrassom ao <em>colágeno novo</em></h2><p class="lead">Um processo gradual, que acontece por dentro da pele.</p></div>
     <div class="grid grid--4">
       {icard('target', 'Foco', 'O ultrassom é concentrado em pontos, na profundidade escolhida.')}
-      {icard('sun', 'Calor', 'Pequenos pontos de calor contraem os tecidos de sustentação.')}
+      {icard('wave', 'Calor', 'Pequenos pontos de calor contraem os tecidos de sustentação.')}
       {icard('leaf', 'Estímulo', 'A pele responde produzindo colágeno ao longo das semanas.')}
       {icard('clock', 'Evolução', 'A mudança é gradual, avaliada nas consultas de retorno.')}
     </div>
@@ -993,6 +993,134 @@ def ultraformer():
     h += instagram(P)
     h += footer(P, "../", [("../", "Site principal"), ("../linear-z/", "Linear Z"), ("#duvidas", "Dúvidas")], msg)
     write("ultraformer-mpt/index.html", h)
+
+
+def laser_co2():
+    P = "../"
+    msg = "Olá! Tenho interesse no Laser de CO₂ fracionado e gostaria de agendar uma avaliação com a Dra. Vanessa Barcellos."
+    links = [("#aparelho", "O laser"), ("#indicacoes", "Indicações"), ("#recuperacao", "Recuperação"), ("#duvidas", "Dúvidas"), ("../", "Site principal")]
+    h = head(P, "Laser de CO₂ fracionado em Campinas | Cicatrizes de acne e textura — Dra. Vanessa Barcellos",
+             "Laser de CO₂ fracionado em Campinas para cicatrizes de acne, textura irregular, poros e rugas finas. Avaliação com a dermatologista Dra. Vanessa Barcellos, no Cambuí.",
+             "dra-05-bege", path="laser-co2/")
+    h += header(P, links, msg, "../")
+    h += f"""
+<main id="conteudo">
+
+<section class="hero hero--photo hero--lp">
+  <div class="hero-photo"><img src="{P}assets/img/dra-05-bege.webp" srcset="{P}assets/img/dra-05-bege-sm.webp 512w, {P}assets/img/dra-05-bege.webp 1122w" sizes="(max-width: 1100px) 100vw, 56vw" width="1122" height="1402" alt="Retrato da Dra. Vanessa Barcellos" fetchpriority="high"></div>
+  <div class="wrap">
+    <div class="reveal">
+      <span class="eyebrow">Laser de CO₂ fracionado</span>
+      <h1>Renovação da textura da pele <em>em Campinas.</em></h1>
+      <p class="lead">Laser de CO₂ fracionado para cicatrizes de acne, poros e textura irregular, com indicação criteriosa e recuperação planejada pela dermatologista.</p>
+      <div class="btn-row">{btn_wa(msg)}<a class="btn btn--ghost" href="#aparelho">Conhecer o laser</a></div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+  <div class="pills">
+    {pill('layers', 'Textura', 'renovação de microzonas da pele')}
+    {pill('sparkle', 'Cicatrizes', 'marcas de acne e irregularidades')}
+    {pill('leaf', 'Colágeno', 'remodelação ao longo dos meses')}
+    {pill('shield', 'Critério médico', 'intensidade ajustada a cada pele')}
+  </div>
+</div>
+
+<section class="section" id="aparelho">
+  <div class="wrap split">
+    {tframe(P + "assets/img/tc-co2-photo.webp", 780, 1300, "CO₂", "Laser de CO₂ fracionado SmartXide Tetra, da DEKA")}
+    <div class="reveal">
+      <span class="eyebrow no-line">Na clínica</span>
+      <h2>Conheça o <em>Laser de CO₂</em></h2>
+      <p class="lead">A clínica usa o SmartXide Tetra, da italiana DEKA. O laser cria microcolunas de renovação na pele e preserva áreas íntegras entre elas, o que ajuda a regeneração.</p>
+      <ul class="ticks">
+        {tick('Profundidade e intensidade ajustadas a cada caso')}
+        {tick('Estímulo de colágeno que continua após a sessão')}
+        {tick('Preparo e cuidados planejados antes do procedimento')}
+      </ul>
+      {btn_wa(msg, 'Quero uma avaliação')}
+    </div>
+  </div>
+</section>
+{dores(P, "dra-04-rosa", 1080, 1350, "Dra. Vanessa Barcellos", "Você se reconhece?", "“As marcas de acne ainda <em>me incomodam.</em>”",
+  ["A acne passou, mas as cicatrizes ficaram.", "A maquiagem não esconde a textura da pele.", "Os poros parecem cada vez mais aparentes.", "Tenho medo de manchar ou de uma recuperação difícil."],
+  "Algumas marcas vão além da superfície, e <em>o tratamento também precisa ir.</em>", msg)}
+{virada("Uma pele mais <em>lisa e uniforme</em>, com planejamento",
+  ["Cicatrizes de acne e marcas", "Textura irregular e poros", "Medo de manchas", "Dúvida sobre a recuperação"],
+  ["Renovação da textura em profundidade", "Estímulo de colágeno ao longo dos meses", "Preparo da pele para reduzir riscos", "Recuperação explicada e planejada antes"], deco="../img/comp-5.webp")}
+
+<section class="section" id="indicacoes">
+  <div class="wrap">
+    <div class="head reveal"><span class="eyebrow">O que pode ser tratado</span><h2>Quando o <em>CO₂</em> pode ser indicado</h2><p class="lead">A indicação depende do tipo de pele, da queixa e do momento de vida.</p></div>
+    <div class="grid grid--4">
+      {icard('sparkle', 'Cicatrizes de acne', 'Marcas deprimidas e irregulares que ficaram depois da acne.')}
+      {icard('layers', 'Textura e poros', 'Pele com relevo irregular e poros aparentes.')}
+      {icard('face', 'Rugas finas', 'Linhas finas e moderadas, como ao redor dos olhos e da boca.')}
+      {icard('target', 'Outras cicatrizes', 'Algumas cicatrizes cirúrgicas ou de lesões antigas.')}
+    </div>
+  </div>
+</section>
+
+<section class="section section--cream deco" id="recuperacao" style="--deco:url(../img/comp-1.webp)">
+  <div class="wrap">
+    <div class="head reveal"><span class="eyebrow">Antes, durante e depois</span><h2>Uma recuperação <em>planejada</em></h2><p class="lead">O CO₂ é um dos tratamentos mais intensos de renovação da pele, por isso cada etapa é combinada antes.</p></div>
+    <div class="grid grid--4">
+      {icard('shield', 'Preparo', 'Cuidados com a pele e com o sol nas semanas anteriores.')}
+      {icard('drop', 'Sessão', 'Com anestésico tópico; pode haver ardor durante e logo depois.')}
+      {icard('heart', 'Primeiros dias', 'Vermelhidão e descamação por cerca de 5 a 10 dias, em geral.')}
+      {icard('clock', 'Evolução', 'A remodelação do colágeno continua por alguns meses.')}
+    </div>
+  </div>
+</section>
+
+<section class="section section--dark" id="consulta">
+  <div class="wrap split split--rev">
+    <div class="reveal"><div class="frame" style="max-width:460px;margin-inline:auto"><div class="frame-in" style="aspect-ratio:1131/1600"><img src="{P}assets/img/dra-12-cortina.webp" srcset="{P}assets/img/dra-12-cortina-sm.webp 452w, {P}assets/img/dra-12-cortina.webp 1131w" sizes="(max-width: 860px) 80vw, 460px" width="1131" height="1600" loading="lazy" alt="Dra. Vanessa Barcellos"></div></div></div>
+    <div class="reveal">
+      <span class="eyebrow no-line">Tratamento personalizado</span>
+      <h2>Intensidade certa para <em>a sua pele.</em></h2>
+      <ul class="ticks">
+        {tick('Avaliação do tipo de pele, das cicatrizes e do risco de manchas')}
+        {tick('Escolha entre CO₂ ou outra tecnologia, quando for melhor')}
+        {tick('Escolha do melhor momento, longe de sol intenso')}
+      </ul>
+      {btn_wa(msg, 'Agendar avaliação', 'btn--light')}
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="head reveal"><span class="eyebrow">Passo a passo</span><h2>Primeiro entender. <em>Depois indicar.</em></h2></div>
+    {steps([("Agende", "Fale com a equipe pelo WhatsApp e escolha o horário."), ("Avaliação", "A Dra. Vanessa analisa a pele e define se o CO₂ é indicado."), ("Preparo", "Cuidados e data da sessão planejados com antecedência."), ("Retorno", "Acompanhamento da recuperação e da evolução.")])}
+  </div>
+</section>
+
+<section class="section section--rose">
+  <div class="wrap">
+    <div class="head reveal"><span class="eyebrow">Onde acontece</span><h2>Tecnologia em um espaço <em>acolhedor</em></h2></div>
+    {strip(P, CLINIC_STRIP)}
+  </div>
+</section>
+
+{depoimentos(DEP_TODOS, "O que dizem sobre o <em>atendimento</em>")}
+<section class="section deco deco--left" id="duvidas" style="--deco:url(../img/comp-11.webp)">
+  <div class="wrap">
+    <div class="head reveal"><span class="eyebrow">Perguntas frequentes</span><h2>Dúvidas sobre o <em>Laser de CO₂</em></h2></div>
+    {faq([("Preciso me afastar das atividades?", "Em geral, sim, por alguns dias. Vermelhidão e descamação costumam durar de 5 a 10 dias, e a data da sessão é planejada com antecedência."),
+          ("Dói?", "É usado anestésico tópico. Pode haver ardor durante a sessão e logo depois, que diminui nas horas seguintes."),
+          ("Quantas sessões são necessárias?", "Em geral de 1 a 3 sessões, com intervalo de 1 a 3 meses. O número depende da pele e da queixa, e é definido no plano."),
+          ("O CO₂ pode manchar a pele?", "Existe esse risco, sobretudo em peles mais morenas ou bronzeadas. Por isso a indicação, o preparo da pele e a fotoproteção são definidos pela dermatologista."),
+          ("Quem não pode fazer?", "Não é indicado, por exemplo, com pele bronzeada, uso recente de isotretinoína, herpes ativo, tendência a queloide ou durante a gestação. A avaliação confirma cada caso.")])}
+  </div>
+</section>
+
+{cta(msg, 'Uma pele com <em>nova textura</em> começa na avaliação.', 'Converse com a equipe pelo WhatsApp e agende a sua avaliação com a Dra. Vanessa.')}
+"""
+    h += instagram(P)
+    h += footer(P, "../", [("../", "Site principal"), ("../melasma-e-manchas/", "Melasma e manchas"), ("#duvidas", "Dúvidas")], msg)
+    write("laser-co2/index.html", h)
 
 
 # =====================================================================
@@ -1191,8 +1319,8 @@ def pele_cabelo():
     write("pele-e-cabelo/index.html", h)
 
 if __name__ == "__main__":
-    home(); linearz(); fotona(); melasma(); ultraformer(); pele_cabelo()
+    home(); linearz(); fotona(); melasma(); ultraformer(); laser_co2(); pele_cabelo()
     for t in TECHS: tech_page(t)
-    urls = ["", "pele-e-cabelo/", "linear-z/", "fotona/", "melasma-e-manchas/", "ultraformer-mpt/"] + [f"tecnologias/{t['slug']}/" for t in TECHS]
+    urls = ["", "pele-e-cabelo/", "linear-z/", "fotona/", "melasma-e-manchas/", "ultraformer-mpt/", "laser-co2/"] + [f"tecnologias/{t['slug']}/" for t in TECHS]
     write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"  <url><loc>{SITE}{u}</loc></url>\n" for u in urls) + "</urlset>\n")
     write("robots.txt", f"User-agent: *\nAllow: /\nDisallow: /propostas/\n\nSitemap: {SITE}sitemap.xml\n")
