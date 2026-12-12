@@ -7,7 +7,7 @@ Toxina e preenchedor: sem marca comercial (medicamento/produto de prescrição).
 TECHS = [
   dict(slug="linear-z", name="Linear Z", tag="Ultrassom microfocado", icon="target",
     short="Firmeza com precisão, com ação ajustada para preservar o volume natural do rosto.",
-    card=("tp-linearz", 963, 1116), cut=("tc-linearz", 471, 1131), how_img=("comp-4", 975, 1300), pain_img=("comp-2", 736, 736),
+    card=("card-linearz", 960, 1200), cut=("tc-linearz", 471, 1131), how_img=("comp-4", 975, 1300), pain_img=("comp-2", 736, 736),
     lead="Ultrassom microfocado de nova geração, da coreana Jeisys. Concentra calor em camadas escolhidas da pele e do tecido abaixo dela, sem lesar a superfície.",
     how=["O ultrassom concentra energia em pontos ou em linhas, na profundidade definida pela médica.",
          "Cartuchos diferentes alcançam da derme ao SMAS, a camada de sustentação do rosto.",
@@ -27,7 +27,7 @@ TECHS = [
 
   dict(slug="fotona", name="Fotona", tag="Laser de alta performance", icon="sparkle",
     short="Plataforma com dois lasers para firmeza, textura e qualidade da pele, e o Fotona íntimo.",
-    card=("tc-fotona", 948, 1125), card_fit="contain", cut=("tc-fotona", 948, 1125), how_img=("comp-1", 736, 987), pain_img=("comp-6", 736, 1104),
+    card=("tp-fotona", 480, 640), cut=("tc-fotona", 948, 1125), how_img=("comp-1", 736, 987), pain_img=("comp-6", 736, 1104),
     lead="Plataforma que reúne dois lasers: o Er:YAG, mais superficial, e o Nd:YAG, mais profundo. É usada em protocolos de rejuvenescimento do rosto e no Fotona íntimo.",
     how=["O protocolo facial combina etapas, inclusive uma aplicação por dentro da boca, voltada à região ao redor dos lábios.",
          "O Nd:YAG aquece as camadas profundas de forma homogênea.",
@@ -167,7 +167,7 @@ TECHS = [
 
   dict(slug="unyque-pro", name="Unyque Pro", tag="Plataforma multiterapia", icon="flask",
     short="Criofrequência e ultrassom focado em uma plataforma, para rosto e corpo.",
-    card=("tc-unyque", 1200, 829), card_fit="contain", photo=("tp-unyque", 800, 796), how_img=("comp-10", 736, 919), pain_img=("comp-8", 736, 1104),
+    card=("card-unyque", 960, 1200), photo=("tp-unyque", 800, 796), how_img=("comp-10", 736, 919), pain_img=("comp-8", 736, 1104),
     lead="Plataforma argentina da Body Health que reúne tecnologias em um só equipamento, como a criofrequência e o ultrassom focado, para rosto e corpo.",
     how=["A criofrequência aquece a camada profunda enquanto resfria a superfície, o que traz conforto.",
          "O aquecimento estimula a contração e a produção de colágeno.",
@@ -187,7 +187,7 @@ TECHS = [
 
   dict(slug="ultraformer-mpt", name="Ultraformer MPT", tag="Ultrassom micro e macrofocado", icon="target",
     short="Ultrassom focado em camadas definidas, para firmeza e contorno do rosto e do corpo.",
-    card=("tp-ultra", 1076, 1400), photo=("tp-ultra", 1076, 1400), how_img=("comp-3", 975, 1300), pain_img=("comp-11", 404, 721),
+    card=("card-ultra", 960, 1200), photo=("tp-ultra", 1076, 1400), how_img=("comp-3", 975, 1300), pain_img=("comp-11", 404, 721),
     lead="Geração mais recente da linha Ultraformer, da coreana Classys. Usa ultrassom micro e macrofocado para gerar pontos de calor em camadas definidas da pele e da sustentação.",
     how=["Ponteiras de profundidades diferentes depositam calor sem lesar a superfície.",
          "Um modo entrega energia em pontos; outro, em pontos densos em linha.",

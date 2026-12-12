@@ -661,3 +661,9 @@ a.tcard:hover .go .ic { transform: translateX(5px); }
 .how li { padding: 18px 22px 18px 66px; }
 .more-tech { grid-template-columns: repeat(3, 1fr); }
 @media (max-width: 860px) { .more-tech { grid-template-columns: 1fr; } }
+/* Cards de tecnologia da home: preto e branco; a cor aparece ao passar o mouse */
+.tech-grid--5 .tc-ph img { object-position: center; transition: filter .9s var(--ease-out), transform 1s var(--ease-out); }
+@media (hover: hover) {
+  .tech-grid--5 .tc-ph img { filter: grayscale(1) contrast(1.02); }
+  .tech-grid--5 .tcard:hover .tc-ph img, .tech-grid--5 .tcard:focus-visible .tc-ph img { filter: none; }
+}
