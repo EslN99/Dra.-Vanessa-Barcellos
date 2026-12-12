@@ -670,3 +670,14 @@ a.tcard:hover .go .ic { transform: translateX(5px); }
 /* H2 do topo da home (SEO) com aparência de texto de apoio */
 .hero-sub { font-family: var(--font-body); font-weight: 400; font-size: clamp(1.05rem, 1.35vw, 1.22rem); line-height: 1.6; color: var(--ink-soft); letter-spacing: 0; margin: 0 0 2rem; max-width: 34ch; text-transform: none; }
 .h1-loc { display: block; margin-top: .35em; font-size: .42em; font-style: italic; font-weight: 500; color: var(--rose-700); letter-spacing: .01em; }
+/* Aparelho cuja foto já vem cortada: fica dentro do painel, com as bordas dissolvidas */
+.tframe--inset img { position: absolute; top: 13%; bottom: 4%; left: 4%; height: 83%; width: auto; max-width: 78%; margin: 0;
+  object-fit: contain; object-position: left center; filter: drop-shadow(0 22px 26px rgba(59,42,41,.22));
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 9%, #000 78%, transparent 100%);
+          mask-image: linear-gradient(to bottom, transparent 0, #000 9%, #000 78%, transparent 100%); }
+.tframe--inset .tframe-word { right: 5%; }
+/* Foto de aparelho com fundo claro: fundida ao painel (multiply) e com bordas dissolvidas */
+.tframe--blend img { position: absolute; top: 13%; bottom: 4%; left: 0; right: 18%; width: 82%; height: 83%; max-width: none; margin: 0;
+  object-fit: contain; object-position: center bottom; mix-blend-mode: multiply; filter: saturate(.85) contrast(1.05);
+  -webkit-mask-image: radial-gradient(ellipse 62% 58% at 50% 52%, #000 70%, transparent 100%);
+          mask-image: radial-gradient(ellipse 62% 58% at 50% 52%, #000 70%, transparent 100%); }

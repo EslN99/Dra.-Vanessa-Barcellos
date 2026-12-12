@@ -191,6 +191,7 @@ def tcard(icon, tag, name, desc, href=None, img=None):
 def tframe(img, w, h, word, alt, fill=False):
     """Moldura de tecnologia: painel colorido com o nome na vertical e o aparelho saindo do quadro."""
     cls = "tframe tframe--fill" if fill else "tframe"
+    if "tc-fotona-photo" in img: cls += " tframe--blend"  # foto com fundo claro, fundida ao painel
     return (f'<figure class="{cls} reveal"><div class="tframe-bg"><span class="tframe-word" aria-hidden="true">{word}</span></div>'
             f'<img src="{img}" width="{w}" height="{h}" loading="lazy" alt="{alt}"></figure>')
 
@@ -644,7 +645,7 @@ def fotona():
 
 <section class="section" id="equipamento">
   <div class="wrap split">
-    {tframe(P + "assets/img/tc-fotona.webp", 948, 1125, "Fotona", "Plataforma de laser Fotona")}
+    {tframe(P + "assets/img/tc-fotona-photo.webp", 480, 640, "Fotona", "Plataforma de laser Fotona")}
     <div class="reveal">
       <span class="eyebrow no-line">Na clínica</span>
       <h2>Conheça a <em>Fotona SP Dynamis</em></h2>

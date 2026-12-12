@@ -27,7 +27,7 @@ TECHS = [
 
   dict(slug="fotona", name="Fotona", tag="Laser de alta performance", icon="sparkle",
     short="Plataforma com dois lasers para firmeza, textura e qualidade da pele, e o Fotona íntimo.",
-    card=("tp-fotona", 480, 640), cut=("tc-fotona", 948, 1125), how_img=("comp-1", 736, 987), pain_img=("comp-6", 736, 1104),
+    card=("tp-fotona", 480, 640), cut=("tc-fotona-photo", 480, 640), how_img=("comp-1", 736, 987), pain_img=("comp-6", 736, 1104),
     lead="Plataforma que reúne dois lasers: o Er:YAG, mais superficial, e o Nd:YAG, mais profundo. É usada em protocolos de rejuvenescimento do rosto e no Fotona íntimo.",
     how=["O protocolo facial combina etapas, inclusive uma aplicação por dentro da boca, voltada à região ao redor dos lábios.",
          "O Nd:YAG aquece as camadas profundas de forma homogênea.",
