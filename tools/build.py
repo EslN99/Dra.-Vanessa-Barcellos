@@ -191,7 +191,7 @@ def tcard(icon, tag, name, desc, href=None, img=None):
 def tframe(img, w, h, word, alt, fill=False):
     """Moldura de tecnologia: painel colorido com o nome na vertical e o aparelho saindo do quadro."""
     cls = "tframe tframe--fill" if fill else "tframe"
-    if "tc-fotona-photo" in img: cls += " tframe--blend"  # foto com fundo claro, fundida ao painel
+    if "-photo" in img: cls += " tframe--blend"  # foto com fundo claro, fundida ao painel
     return (f'<figure class="{cls} reveal"><div class="tframe-bg"><span class="tframe-word" aria-hidden="true">{word}</span></div>'
             f'<img src="{img}" width="{w}" height="{h}" loading="lazy" alt="{alt}"></figure>')
 
@@ -867,6 +867,134 @@ def melasma():
     write("melasma-e-manchas/index.html", h)
 
 
+def ultraformer():
+    P = "../"
+    msg = "Olá! Tenho interesse no Ultraformer MPT e gostaria de agendar uma avaliação com a Dra. Vanessa Barcellos."
+    links = [("#aparelho", "O aparelho"), ("#areas", "Áreas"), ("#consulta", "A consulta"), ("#duvidas", "Dúvidas"), ("../", "Site principal")]
+    h = head(P, "Ultraformer MPT em Campinas | Ultrassom microfocado — Dra. Vanessa Barcellos",
+             "Ultraformer MPT em Campinas: ultrassom micro e macrofocado para firmeza e contorno do rosto e do corpo, sem cortes. Avaliação com a dermatologista Dra. Vanessa Barcellos, no Cambuí.",
+             "dra-01-branco", path="ultraformer-mpt/")
+    h += header(P, links, msg, "../")
+    h += f"""
+<main id="conteudo">
+
+<section class="hero hero--photo hero--lp">
+  <div class="hero-photo"><img src="{P}assets/img/dra-01-branco.webp" srcset="{P}assets/img/dra-01-branco-sm.webp 512w, {P}assets/img/dra-01-branco.webp 1080w" sizes="(max-width: 1100px) 100vw, 56vw" width="1080" height="1350" alt="Retrato da Dra. Vanessa Barcellos" fetchpriority="high"></div>
+  <div class="wrap">
+    <div class="reveal">
+      <span class="eyebrow">Ultrassom microfocado</span>
+      <h1>Ultraformer MPT <em>em Campinas.</em></h1>
+      <p class="lead">Firmeza e contorno do rosto e do corpo com ultrassom micro e macrofocado, sem cortes e sem afastamento, com indicação da dermatologista.</p>
+      <div class="btn-row">{btn_wa(msg)}<a class="btn btn--ghost" href="#aparelho">Conhecer o aparelho</a></div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+  <div class="pills">
+    {pill('layers', 'Camadas definidas', 'energia na profundidade certa')}
+    {pill('face', 'Rosto e corpo', 'ponteiras para cada região')}
+    {pill('clock', 'Sem afastamento', 'rotina retomada no mesmo dia')}
+    {pill('shield', 'Avaliação médica', 'indicação feita pela dermatologista')}
+  </div>
+</div>
+
+<section class="section" id="aparelho">
+  <div class="wrap split">
+    {tframe(P + "assets/img/tc-ultra-photo.webp", 682, 1300, "MPT", "Aparelho Ultraformer MPT")}
+    <div class="reveal">
+      <span class="eyebrow no-line">Na clínica</span>
+      <h2>Conheça o <em>Ultraformer MPT</em></h2>
+      <p class="lead">A geração mais recente da linha Ultraformer, da coreana Classys. O ultrassom é concentrado em pontos de calor, em camadas definidas da pele e da sustentação, sem atingir a superfície.</p>
+      <ul class="ticks">
+        {tick('Ponteiras de profundidades diferentes para cada camada')}
+        {tick('Estímulo gradual de colágeno ao longo das semanas')}
+        {tick('Protocolos para rosto, pescoço e corpo')}
+      </ul>
+      {btn_wa(msg, 'Quero uma avaliação')}
+    </div>
+  </div>
+</section>
+{dores(P, "dra-09-atendimento", 1080, 1350, "Dra. Vanessa Barcellos", "Você se reconhece?", "“Meu rosto está perdendo <em>a definição.</em>”",
+  ["O contorno da mandíbula já não é o mesmo.", "Não tenho tempo para uma recuperação longa.", "Não quero cirurgia, mas quero cuidar da firmeza.", "Tenho medo de ficar com aparência artificial."],
+  "Firmeza não se resolve na superfície: <em>começa nas camadas.</em>", msg)}
+{virada("Mais firmeza, <em>sem mudar quem você é</em>",
+  ["Contorno menos definido", "Pouco tempo para se afastar da rotina", "Receio de resultado artificial", "Dúvida sobre qual tecnologia escolher"],
+  ["Energia nas camadas que dão sustentação", "Cuidado sem cortes e sem afastamento", "Plano que preserva a sua naturalidade", "Indicação médica entre as tecnologias da clínica"], deco="../img/comp-4.webp")}
+
+<section class="section" id="areas">
+  <div class="wrap">
+    <div class="head reveal"><span class="eyebrow">Onde pode ser indicado</span><h2>Áreas que o <em>Ultraformer</em> trata</h2><p class="lead">A indicação depende da avaliação da sua pele e da sua queixa.</p></div>
+    <div class="grid grid--4">
+      {icard('face', 'Rosto', 'Flacidez, contorno da mandíbula e região dos olhos.')}
+      {icard('layers', 'Pescoço e papada', 'Firmeza da pele do pescoço e definição do contorno.')}
+      {icard('sparkle', 'Colo', 'Qualidade e firmeza de uma área muito exposta ao sol.')}
+      {icard('target', 'Corpo', 'Flacidez corporal e gordura localizada, com ponteiras próprias.')}
+    </div>
+  </div>
+</section>
+
+<section class="section section--cream deco" style="--deco:url(../img/comp-2.webp)">
+  <div class="wrap">
+    <div class="head reveal"><span class="eyebrow">Como atua</span><h2>Do ultrassom ao <em>colágeno novo</em></h2><p class="lead">Um processo gradual, que acontece por dentro da pele.</p></div>
+    <div class="grid grid--4">
+      {icard('target', 'Foco', 'O ultrassom é concentrado em pontos, na profundidade escolhida.')}
+      {icard('sun', 'Calor', 'Pequenos pontos de calor contraem os tecidos de sustentação.')}
+      {icard('leaf', 'Estímulo', 'A pele responde produzindo colágeno ao longo das semanas.')}
+      {icard('clock', 'Evolução', 'A mudança é gradual, avaliada nas consultas de retorno.')}
+    </div>
+  </div>
+</section>
+
+<section class="section section--dark" id="consulta">
+  <div class="wrap split split--rev">
+    <div class="reveal"><div class="frame" style="max-width:460px;margin-inline:auto"><div class="frame-in" style="aspect-ratio:1054/1492"><img src="{P}assets/img/dra-06-recepcao.webp" srcset="{P}assets/img/dra-06-recepcao-sm.webp 452w, {P}assets/img/dra-06-recepcao.webp 1054w" sizes="(max-width: 860px) 80vw, 460px" width="1054" height="1492" loading="lazy" alt="Dra. Vanessa Barcellos na clínica"></div></div></div>
+    <div class="reveal">
+      <span class="eyebrow no-line">Tratamento personalizado</span>
+      <h2>A tecnologia certa para <em>a sua pele.</em></h2>
+      <ul class="ticks">
+        {tick('Avaliação da flacidez, da espessura da pele e do contorno')}
+        {tick('Escolha entre Ultraformer, Linear Z ou combinação')}
+        {tick('Retornos para acompanhar a resposta do colágeno')}
+      </ul>
+      {btn_wa(msg, 'Agendar avaliação', 'btn--light')}
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="head reveal"><span class="eyebrow">Passo a passo</span><h2>Primeiro entender. <em>Depois indicar.</em></h2></div>
+    {steps([("Agende", "Fale com a equipe pelo WhatsApp e escolha o horário."), ("Avaliação", "A Dra. Vanessa analisa a pele, a firmeza e o contorno."), ("Sessão", "Aplicação com as ponteiras indicadas para cada área."), ("Retorno", "Acompanhamento da evolução ao longo dos meses.")])}
+  </div>
+</section>
+
+<section class="section section--rose">
+  <div class="wrap">
+    <div class="head reveal"><span class="eyebrow">Onde acontece</span><h2>Tecnologia em um espaço <em>acolhedor</em></h2></div>
+    {strip(P, CLINIC_STRIP)}
+  </div>
+</section>
+
+{depoimentos(DEP_TODOS, "O que dizem sobre o <em>atendimento</em>")}
+<section class="section deco deco--left" id="duvidas" style="--deco:url(../img/comp-11.webp)">
+  <div class="wrap">
+    <div class="head reveal"><span class="eyebrow">Perguntas frequentes</span><h2>Dúvidas sobre o <em>Ultraformer MPT</em></h2></div>
+    {faq([("O que significa MPT?", "Refere-se à tecnologia de pulsos micro e macrofocados do aparelho, que permite entregar energia em pontos ou em linhas densas."),
+          ("Dói?", "A sensação é de calor e pontadas, e varia de pessoa para pessoa e de área para área. Podem ser usadas medidas de conforto durante a sessão."),
+          ("Quando aparecem as mudanças?", "A resposta do colágeno é gradual, ao longo de semanas a meses, e varia de pessoa para pessoa."),
+          ("Quantas sessões são necessárias?", "No rosto, em geral uma sessão, com reavaliação. No corpo, podem ser indicadas sessões em série. O plano é definido na consulta."),
+          ("Ultraformer e Linear Z são a mesma coisa?", "Os dois usam ultrassom microfocado, de fabricantes diferentes, com ponteiras e modos próprios. A clínica tem os dois, e a escolha é feita pela dermatologista conforme a sua pele.")])}
+  </div>
+</section>
+
+{cta(msg, 'Firmeza com <em>naturalidade</em> começa na avaliação.', 'Converse com a equipe pelo WhatsApp e agende a sua avaliação com a Dra. Vanessa.')}
+"""
+    h += instagram(P)
+    h += footer(P, "../", [("../", "Site principal"), ("../linear-z/", "Linear Z"), ("#duvidas", "Dúvidas")], msg)
+    write("ultraformer-mpt/index.html", h)
+
+
 # =====================================================================
 # PÁGINAS EXPLICATIVAS DAS TECNOLOGIAS (institucional)
 # =====================================================================
@@ -1063,8 +1191,8 @@ def pele_cabelo():
     write("pele-e-cabelo/index.html", h)
 
 if __name__ == "__main__":
-    home(); linearz(); fotona(); melasma(); pele_cabelo()
+    home(); linearz(); fotona(); melasma(); ultraformer(); pele_cabelo()
     for t in TECHS: tech_page(t)
-    urls = ["", "pele-e-cabelo/", "linear-z/", "fotona/", "melasma-e-manchas/"] + [f"tecnologias/{t['slug']}/" for t in TECHS]
+    urls = ["", "pele-e-cabelo/", "linear-z/", "fotona/", "melasma-e-manchas/", "ultraformer-mpt/"] + [f"tecnologias/{t['slug']}/" for t in TECHS]
     write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"  <url><loc>{SITE}{u}</loc></url>\n" for u in urls) + "</urlset>\n")
     write("robots.txt", f"User-agent: *\nAllow: /\nDisallow: /propostas/\n\nSitemap: {SITE}sitemap.xml\n")
