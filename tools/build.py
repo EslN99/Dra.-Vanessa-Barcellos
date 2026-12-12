@@ -4,7 +4,8 @@ Uso:  python tools/build.py     (na raiz do projeto)
 """
 import os, io
 
-import hashlib
+import hashlib, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'novo')
 def _ver():
     h = hashlib.md5()
@@ -163,6 +164,11 @@ def pill(icon, b, s):
 def icard(icon, t, d):
     return f'<article class="icard reveal"><span class="ic-wrap">{ic(icon)}</span><h3>{t}</h3><p>{d}</p></article>'
 
+def home_tcard(t):
+    c = t["card"]; fit = " tc-ph--contain" if t.get("card_fit") == "contain" else ""
+    return (f'<a class="tcard reveal" href="tecnologias/{t["slug"]}/"><div class="tc-ph{fit}"><img src="assets/img/{c[0]}.webp" width="{c[1]}" height="{c[2]}" loading="lazy" alt="{t.get("full", t["name"])}"></div>'
+            f'<div class="tc-tx"><span class="tg">{t["tag"]}</span><h3>{t["name"]}</h3><p>{t["short"]}</p><span class="go">Saiba mais {ic("arrow")}</span></div></a>')
+
 def tcard(icon, tag, name, desc, href=None, img=None):
     """Card de tecnologia padronizado: área de foto 4:3 com a imagem centralizada (contain)."""
     if img:
@@ -227,12 +233,12 @@ def dores(P, img, w, h, alt, eyebrow, titulo, frases, ponte, msg):
 </section>
 """
 
-def virada(titulo, hoje, plano, nota="Objetivos definidos em conjunto na avaliação. Os resultados variam de pessoa para pessoa."):
+def virada(titulo, hoje, plano, deco=None, nota="Objetivos definidos em conjunto na avaliação. Os resultados variam de pessoa para pessoa."):
     """Do incômodo de hoje ao que buscamos no plano."""
     a = "".join(f'<li>{ic("arrow")}<span>{t}</span></li>' for t in hoje)
     b = "".join(f'<li>{ic("check")}<span>{t}</span></li>' for t in plano)
     return f"""
-<section class="section section--cream">
+<section class="section section--cream{' deco' if deco else ''}"{f' style="--deco:url({deco})"' if deco else ''}>
   <div class="wrap">
     <div class="head reveal"><span class="eyebrow">O caminho</span><h2>{titulo}</h2></div>
     <div class="turn">
@@ -297,7 +303,7 @@ def home():
   "Não é só impressão. A pele muda com o tempo e merece um cuidado que <em>entenda você.</em>", msg)}
 {virada("Do incômodo de hoje a uma pele <em>que se parece com você</em>",
   ["Manchas e textura irregular", "Firmeza que já não é a mesma", "Cuidados sem direção clara", "Receio de procedimentos"],
-  ["Pele com mais viço e uniformidade", "Estímulo do colágeno, com naturalidade", "Um plano claro, feito para você", "A segurança de uma avaliação médica"])}
+  ["Pele com mais viço e uniformidade", "Estímulo do colágeno, com naturalidade", "Um plano claro, feito para você", "A segurança de uma avaliação médica"], deco="../img/comp-7.webp")}
 
 
 <section class="section">
@@ -327,17 +333,11 @@ def home():
       <h2>Tecnologia a serviço da <em>naturalidade</em></h2>
       <p class="lead">As tecnologias da clínica, escolhidas caso a caso na avaliação.</p>
     </div>
-    <div class="grid grid--3 tech-grid">
-      {tcard('target', 'Ultrassom microfocado', 'Linear Z', 'Firmeza com precisão e conforto, pensada para preservar o volume natural do rosto.', 'linear-z/', 'assets/img/tech-linearz.webp')}
-      {tcard('sparkle', 'Laser de alta performance', 'Fotona', 'Qualidade da pele, colágeno e contorno, em protocolos personalizados.', 'fotona/', 'assets/img/eq-fotona.webp')}
-      {tcard('layers', 'Sustentação', 'Fios Aptos', 'Fios de sustentação para reposicionar e dar suporte aos tecidos do rosto.')}
-      {tcard('drop', 'Injetáveis', 'Preenchimentos', 'Reposição de volume e definição de contornos, com indicação individual.')}
-      {tcard('face', 'Toxina botulínica', 'Botox', 'Suaviza linhas de expressão e ajuda a preveni-las, mantendo a naturalidade.')}
-      {tcard('wave', 'Laser', 'Laser de CO₂ fracionado', 'Renovação da textura da pele e tratamento de cicatrizes, com indicação criteriosa.')}
-      {tcard('star', 'Manchas', 'Luz Intensa Pulsada (LIP)', 'Indicada para manchas solares e melanose, conforme a avaliação médica.')}
-      {tcard('leaf', 'Manchas e melasma', 'Laser Acroma', 'Usado no tratamento de manchas e melasma, com acompanhamento médico.', img='assets/img/tech-acroma.webp')}
-      {tcard('flask', 'Plataforma multiterapia', 'Unyque Pro', 'Radiofrequência, criofrequência e ultrassom em um só equipamento, para rosto e corpo.', img='assets/img/tech-unyque.webp')}
-    </div>
+    <div class="grid tech-grid tech-grid--5">{"".join(home_tcard(t) for t in TECHS)}</div>
+    <a class="derm-band reveal" href="pele-e-cabelo/">
+      <div class="ph"><img src="assets/img/dra-09-atendimento.webp" width="1080" height="1350" loading="lazy" alt="Dra. Vanessa Barcellos em atendimento" style="object-position:center 25%"></div>
+      <div class="tx"><span class="tg">Dermatologia clínica</span><h3>Pele e cabelo</h3><p>Acne, rosácea, melasma, queda de cabelo e outras condições da pele e do couro cabeludo, com diagnóstico cuidadoso.</p><span class="go">Conhecer {ic("arrow")}</span></div>
+    </a>
     <p class="micro reveal" style="text-align:center;margin-top:28px">Toda indicação depende de avaliação médica individual. Resultados variam de pessoa para pessoa.</p>
   </div>
 </section>
@@ -404,7 +404,7 @@ def home():
 </section>
 
 {depoimentos(DEP_TODOS, "O que dizem sobre o <em>atendimento</em>")}
-<section class="section section--cream" id="duvidas">
+<section class="section section--cream deco deco--left" id="duvidas" style="--deco:url(../img/comp-9.webp)">
   <div class="wrap">
     <div class="head reveal"><span class="eyebrow">Perguntas frequentes</span><h2>Dúvidas antes da <em>primeira consulta</em></h2></div>
     {faq([("Preciso saber qual tratamento quero?", "Não. Na avaliação, a Dra. Vanessa analisa suas queixas e monta um plano personalizado."),
@@ -496,12 +496,12 @@ def linearz():
   "Cada uma dessas preocupações é levada em conta <em>no seu plano.</em>", msg)}
 {virada("Firmeza de volta, <em>sem abrir mão de você</em>",
   ["Contorno menos definido", "Medo de desconforto", "Receio de afinar o rosto", "Pouco tempo na agenda"],
-  ["Estímulo de colágeno para mais firmeza", "Uma sessão pensada para o conforto", "Ação modulada para preservar o volume", "Protocolos ágeis, que cabem na rotina"])}
+  ["Estímulo de colágeno para mais firmeza", "Uma sessão pensada para o conforto", "Ação modulada para preservar o volume", "Protocolos ágeis, que cabem na rotina"], deco="../img/comp-4.webp")}
 
 
 <section class="section" id="aparelho">
   <div class="wrap split">
-    {tframe(P + "assets/img/tech-linearz.webp", 309, 676, "Linear Z", "Aparelho Linear Z, da Jeisys")}
+    {tframe(P + "assets/img/tc-linearz.webp", 471, 1131, "Linear Z", "Aparelho Linear Z, da Jeisys")}
     <div class="reveal">
       <span class="eyebrow no-line">Linear Z</span>
       <h2>Conheça o <em>Linear Z</em></h2>
@@ -563,7 +563,7 @@ def linearz():
   </div>
 </section>
 
-<section class="section section--cream" id="consulta">
+<section class="section section--cream deco" id="consulta" style="--deco:url(../img/comp-11.webp)">
   <div class="wrap">
     <div class="head reveal"><span class="eyebrow">Passo a passo</span><h2>Do primeiro contato ao <em>acompanhamento</em></h2></div>
     {steps([("Avaliação", "Grau de flacidez, estrutura facial e necessidades."), ("Planejamento", "Expectativas alinhadas e regiões definidas."), ("Procedimento", "Ultrassom aplicado conforme o plano."), ("Pós-tratamento", "Orientações de cuidados e acompanhamento.")])}
@@ -578,7 +578,7 @@ def linearz():
 </section>
 
 {depoimentos(DEP_LINEARZ + DEP_CLINICA, "Quem já fez o Linear Z <em>conta como foi</em>")}
-<section class="section" id="duvidas">
+<section class="section deco deco--left" id="duvidas" style="--deco:url(../img/comp-3.webp)">
   <div class="wrap">
     <div class="head reveal"><span class="eyebrow">Perguntas frequentes</span><h2>Dúvidas sobre o <em>Linear Z</em></h2></div>
     {faq([("O que é o ultrassom microfocado?", "É uma tecnologia que emite energia de ultrassom de forma focalizada em camadas profundas da pele, com o objetivo de estimular o colágeno e melhorar a firmeza. A indicação e a profundidade são definidas pela médica."),
@@ -634,12 +634,12 @@ def fotona():
   "Existe um caminho, com a avaliação e o <em>protocolo certos.</em>", msg)}
 {virada("Uma pele que volta a <em>refletir como você se sente</em>",
   ["Pele com menos firmeza", "Textura e poros aparentes", "Viço que se perdeu", "Cuidados sem resposta clara"],
-  ["Estímulo de colágeno em camadas profundas", "Foco na textura e na qualidade da pele", "Protocolo individual, sem receita pronta", "Acompanhamento a cada etapa"])}
+  ["Estímulo de colágeno em camadas profundas", "Foco na textura e na qualidade da pele", "Protocolo individual, sem receita pronta", "Acompanhamento a cada etapa"], deco="../img/comp-1.webp")}
 
 
 <section class="section" id="equipamento">
   <div class="wrap split">
-    {tframe(P + "assets/img/eq-fotona.webp", 362, 795, "Fotona", "Equipamento Fotona SP Dynamis da clínica", fill=True)}
+    {tframe(P + "assets/img/tc-fotona.webp", 948, 1125, "Fotona", "Plataforma de laser Fotona")}
     <div class="reveal">
       <span class="eyebrow no-line">Na clínica</span>
       <h2>Conheça a <em>Fotona SP Dynamis</em></h2>
@@ -666,7 +666,7 @@ def fotona():
   </div>
 </section>
 
-<section class="section">
+<section class="section deco" style="--deco:url(../img/comp-2.webp)">
   <div class="wrap">
     <div class="head reveal"><span class="eyebrow">Entenda a flacidez</span><h2>Não é só a superfície. É a <em>estrutura</em> da pele.</h2><p class="lead">Com o tempo, a pele tende a perder alguns elementos importantes de sustentação.</p></div>
     <div class="grid grid--4">
@@ -709,7 +709,7 @@ def fotona():
 </section>
 
 {depoimentos(DEP_TODOS, "O que dizem sobre o <em>atendimento</em>")}
-<section class="section" id="duvidas">
+<section class="section deco deco--left" id="duvidas" style="--deco:url(../img/comp-10.webp)">
   <div class="wrap">
     <div class="head reveal"><span class="eyebrow">Perguntas frequentes</span><h2>Dúvidas sobre a <em>Fotona</em></h2></div>
     {faq([("O que é a Fotona?", "É uma plataforma de laser de alta performance usada em dermatologia e estética. Conforme o modo e o protocolo, pode ser aplicada para melhorar a qualidade da pele e estimular o colágeno."),
@@ -726,5 +726,180 @@ def fotona():
     h += footer(P, "../", [("../", "Site principal"), ("../linear-z/", "Linear Z"), ("#duvidas", "Dúvidas")], msg)
     write("fotona/index.html", h)
 
+# =====================================================================
+# PÁGINAS EXPLICATIVAS DAS TECNOLOGIAS (institucional)
+# =====================================================================
+from techs import TECHS
+
+def tech_href(P, t):
+    return f"{P}tecnologias/{t['slug']}/"
+
+def tech_page(t):
+    P = "../../"
+    nm = t["name"]; full = t.get("full", nm)
+    msg = f"Olá! Gostaria de saber mais sobre {full} e agendar uma avaliação com a Dra. Vanessa Barcellos."
+    links = [("#como-funciona", "Como funciona"), ("#indicacoes", "Indicações"), ("#duvidas", "Dúvidas"), ("../../#tecnologias", "Tecnologias"), ("../../", "Início")]
+    img = t.get("card")
+    h = head(P, f"{full} em Campinas | Tecnologias — Dra. Vanessa Barcellos", f"{full}: o que é, como funciona, indicações e cuidados. Avaliação com a Dra. Vanessa Barcellos, dermatologista em Campinas.", img[0])
+    h += header(P, links, msg, "../../")
+    if t.get("cut"):
+        c = t["cut"]; visual = tframe(P + f"assets/img/{c[0]}.webp", c[1], c[2], t.get("mark", nm), f"Equipamento {nm}")
+    else:
+        ph = t["photo"]; visual = f'<div class="frame reveal" style="max-width:460px;margin-inline:auto"><div class="frame-in" style="aspect-ratio:4/5"><img src="{P}assets/img/{ph[0]}.webp" width="{ph[1]}" height="{ph[2]}" alt="{full}" fetchpriority="high"></div></div>'
+    hi = t["how_img"]; pi = t["pain_img"]
+    how = "".join(f"<li>{x}</li>" for x in t["how"])
+    chips = "".join(f"<span>{x}</span>" for x in t["ind"])
+    care = "".join(tick(x) for x in t["care"])
+    f1, f2, f3 = t["facts"]
+    others = "".join(f'<a href="{tech_href(P, o)}">{o.get("short_name", o["name"])}{ic("arrow")}</a>' for o in TECHS if o["slug"] != t["slug"])
+    h += f"""
+<main id="conteudo">
+
+<section class="tp-hero">
+  <div class="wrap split">
+    <div class="reveal">
+      <p class="crumb"><a href="../../">Início</a> · <a href="../../#tecnologias">Tecnologias</a> · {full}</p>
+      <span class="eyebrow">{t['tag']}</span>
+      <h1>{full}</h1>
+      <p class="lead">{t['lead']}</p>
+      <div class="btn-row">{btn_wa(msg)}<a class="btn btn--ghost" href="#como-funciona">Como funciona</a></div>
+    </div>
+    {visual}
+  </div>
+</section>
+
+<div class="wrap">
+  <div class="facts">
+    <div class="fact reveal"><span class="k">{ic('clock')} Duração</span><p>{f1}</p></div>
+    <div class="fact reveal"><span class="k">{ic('heart')} Conforto</span><p>{f2}</p></div>
+    <div class="fact reveal"><span class="k">{ic('leaf')} Recuperação</span><p>{f3}</p></div>
+  </div>
+</div>
+
+<section class="section" id="como-funciona">
+  <div class="wrap split split--rev">
+    <div class="reveal"><div class="frame" style="max-width:440px;margin-inline:auto"><div class="frame-in" style="aspect-ratio:4/5"><img src="{P}assets/img/{hi[0]}.webp" width="{hi[1]}" height="{hi[2]}" loading="lazy" alt="Ilustração sobre {full}"></div></div></div>
+    <div class="reveal">
+      <span class="eyebrow no-line">Como funciona</span>
+      <h2>O que acontece <em>na sua pele</em></h2>
+      <ol class="how">{how}</ol>
+    </div>
+  </div>
+</section>
+{dores(P, pi[0], pi[1], pi[2], "Imagem ilustrativa", "Você se reconhece?", "Quando o espelho <em>incomoda</em>", t["dores"], "Cada preocupação é ouvida e considerada <em>no seu plano.</em>", msg)}
+{virada("Do incômodo ao <em>cuidado certo</em>", t["hoje"], t["desejos"], deco="../img/" + pi[0] + ".webp")}
+
+<section class="section" id="indicacoes">
+  <div class="wrap split">
+    <div class="reveal">
+      <span class="eyebrow no-line">Indicações</span>
+      <h2>Para quem pode <em>ser indicado</em></h2>
+      <div class="chips">{chips}</div>
+      <p class="micro" style="margin-top:1.4rem">{t['sess']}</p>
+    </div>
+    <div class="reveal">
+      <span class="eyebrow no-line">Antes de indicar</span>
+      <h2>O que a médica <em>avalia</em></h2>
+      <ul class="ticks">{care}</ul>
+      <p class="micro">A lista não é completa. Contraindicações e alternativas são discutidas na consulta.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section section--cream deco" style="--deco:url(../img/{hi[0]}.webp)">
+  <div class="wrap">
+    <div class="head reveal"><span class="eyebrow">Passo a passo</span><h2>Primeiro entender. <em>Depois indicar.</em></h2></div>
+    {steps([("Avaliação", "A Dra. Vanessa analisa a pele e ouve o que incomoda."), ("Planejamento", "Indicação, número de sessões e cuidados definidos."), ("Sessão", "Aplicação conforme o plano, com orientações claras."), ("Acompanhamento", "Retorno para avaliar e ajustar o plano.")])}
+  </div>
+</section>
+
+<section class="section deco deco--left" id="duvidas" style="--deco:url(../img/{pi[0]}.webp)">
+  <div class="wrap">
+    <div class="head reveal"><span class="eyebrow">Perguntas frequentes</span><h2>Dúvidas sobre <em>{full}</em></h2></div>
+    {faq(t['faq'])}
+  </div>
+</section>
+
+<section class="section section--cream">
+  <div class="wrap">
+    <div class="head reveal"><span class="eyebrow">Outras tecnologias</span><h2>Conheça também</h2></div>
+    <div class="more-tech reveal">{others}</div>
+  </div>
+</section>
+
+{cta(msg, 'A indicação certa começa <em>com uma conversa.</em>', 'Fale com a equipe pelo WhatsApp e agende a sua avaliação com a Dra. Vanessa.')}
+"""
+    h += instagram(P)
+    h += footer(P, "../../", [("../../", "Início"), ("../../#tecnologias", "Tecnologias"), ("../../pele-e-cabelo/", "Pele e cabelo"), ("#duvidas", "Dúvidas")], msg)
+    write(f"tecnologias/{t['slug']}/index.html", h)
+
+PELE = ["Acne", "Rosácea", "Melasma", "Manchas", "Dermatite atópica", "Dermatite de contato", "Psoríase", "Vitiligo",
+        "Urticária", "Hiperidrose", "Herpes", "Verrugas", "Micoses", "Estrias", "Celulite", "Câncer de pele"]
+CABELO = ["Queda de cabelo", "Eflúvio telógeno", "Dermatite seborreica", "Foliculite"]
+
+def pele_cabelo():
+    P = "../"
+    msg = "Olá! Gostaria de agendar uma consulta dermatológica com a Dra. Vanessa Barcellos."
+    links = [("#pele", "Pele"), ("#cabelo", "Cabelo"), ("#duvidas", "Dúvidas"), ("../#tecnologias", "Tecnologias"), ("../", "Início")]
+    h = head(P, "Dermatologia clínica em Campinas | Pele e cabelo — Dra. Vanessa Barcellos", "Consulta dermatológica para doenças da pele, do cabelo e do couro cabeludo em Campinas, com a Dra. Vanessa Barcellos.", "dra-09-atendimento")
+    h += header(P, links, msg, "../")
+    chips_p = "".join(f"<span>{x}</span>" for x in PELE)
+    chips_c = "".join(f"<span>{x}</span>" for x in CABELO)
+    h += f"""
+<main id="conteudo">
+<section class="tp-hero">
+  <div class="wrap split">
+    <div class="reveal">
+      <p class="crumb"><a href="../">Início</a> · Pele e cabelo</p>
+      <span class="eyebrow">Dermatologia clínica</span>
+      <h1>Pele e cabelo, com <em>diagnóstico</em> cuidadoso.</h1>
+      <p class="lead">Antes da estética, a saúde. Consulta para doenças da pele, do cabelo e do couro cabeludo, com escuta e explicação clara.</p>
+      <div class="btn-row">{btn_wa(msg, 'Agendar consulta')}<a class="btn btn--ghost" href="#pele">Ver condições</a></div>
+    </div>
+    <div class="frame reveal" style="max-width:460px;margin-inline:auto"><div class="frame-in" style="aspect-ratio:4/5"><img src="{P}assets/img/dra-09-atendimento.webp" width="1080" height="1350" alt="Dra. Vanessa Barcellos em atendimento" fetchpriority="high"></div></div>
+  </div>
+</section>
+{dores(P, "comp-9", 735, 753, "Imagem ilustrativa", "Você se reconhece?", "Quando a pele ou o cabelo <em>pedem atenção</em>",
+  ["Minha pele vive irritada e não sei o motivo.", "Meu cabelo está caindo mais do que o normal.", "Já usei vários produtos por conta própria.", "Tenho uma pinta que mudou e me preocupa."],
+  "Sintomas da pele merecem diagnóstico, <em>não tentativa e erro.</em>", msg)}
+
+<section class="section deco" id="pele" style="--deco:url(../img/comp-7.webp)">
+  <div class="wrap">
+    <div class="head reveal"><span class="eyebrow">Pele</span><h2>Condições que <em>acompanhamos</em></h2><p class="lead">Diagnóstico, tratamento e acompanhamento das principais doenças da pele.</p></div>
+    <div class="chips chips--center reveal">{chips_p}</div>
+  </div>
+</section>
+
+<section class="section section--cream deco deco--left" id="cabelo" style="--deco:url(../img/comp-8.webp)">
+  <div class="wrap">
+    <div class="head reveal"><span class="eyebrow">Cabelo e couro cabeludo</span><h2>Quando o cabelo <em>dá sinais</em></h2><p class="lead">Queda e alterações do couro cabeludo têm causas diferentes, e a investigação orienta o tratamento.</p></div>
+    <div class="chips chips--center reveal">{chips_c}</div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="head reveal"><span class="eyebrow">A consulta</span><h2>Primeiro entender. <em>Depois tratar.</em></h2></div>
+    {steps([("Escuta", "Você conta o que sente, desde quando e o que já tentou."), ("Exame", "Avaliação da pele, do cabelo e do couro cabeludo."), ("Diagnóstico", "Explicação clara do que está acontecendo."), ("Plano", "Tratamento e acompanhamento ajustados a você.")])}
+  </div>
+</section>
+
+<section class="section section--cream deco deco--left" id="duvidas" style="--deco:url(../img/comp-11.webp)">
+  <div class="wrap">
+    <div class="head reveal"><span class="eyebrow">Perguntas frequentes</span><h2>Dúvidas sobre a <em>consulta</em></h2></div>
+    {faq([("Preciso de encaminhamento?", "Não. Você pode agendar diretamente pelo WhatsApp."),
+          ("Queda de cabelo tem tratamento?", "Depende da causa. Por isso a investigação vem antes de qualquer indicação."),
+          ("A consulta inclui exame das pintas?", "A avaliação de pintas e lesões pode ser feita na consulta. Mudanças em uma pinta merecem atenção."),
+          ("Posso tratar pele e estética na mesma consulta?", "Sim. A Dra. Vanessa avalia a saúde da pele e, se for o caso, conversa sobre os cuidados estéticos.")])}
+  </div>
+</section>
+{depoimentos(DEP_CLINICA, "O que dizem sobre o <em>atendimento</em>")}
+{cta(msg, 'Sua pele e seu cabelo <em>merecem atenção.</em>', 'Fale com a equipe pelo WhatsApp e agende a sua consulta com a Dra. Vanessa.')}
+"""
+    h += instagram(P)
+    h += footer(P, "../", [("../", "Início"), ("../#tecnologias", "Tecnologias"), ("#duvidas", "Dúvidas")], msg)
+    write("pele-e-cabelo/index.html", h)
+
 if __name__ == "__main__":
-    home(); linearz(); fotona()
+    home(); linearz(); fotona(); pele_cabelo()
+    for t in TECHS: tech_page(t)
