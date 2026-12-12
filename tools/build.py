@@ -1123,6 +1123,134 @@ def laser_co2():
     write("laser-co2/index.html", h)
 
 
+def fios_aptos():
+    P = "../"
+    msg = "Olá! Tenho interesse nos fios de sustentação Aptos e gostaria de agendar uma avaliação com a Dra. Vanessa Barcellos."
+    links = [("#fios", "Os fios"), ("#areas", "Áreas"), ("#consulta", "A consulta"), ("#duvidas", "Dúvidas"), ("../", "Site principal")]
+    h = head(P, "Fios de sustentação Aptos em Campinas | Dermatologista Dra. Vanessa Barcellos",
+             "Fios de sustentação Aptos em Campinas: fios absorvíveis para suporte do contorno do rosto e estímulo de colágeno, sem cirurgia. Avaliação com a dermatologista Dra. Vanessa Barcellos, no Cambuí.",
+             "dra-12-cortina", path="fios-aptos/")
+    h += header(P, links, msg, "../")
+    h += f"""
+<main id="conteudo">
+
+<section class="hero hero--photo hero--lp">
+  <div class="hero-photo"><img src="{P}assets/img/dra-12-cortina.webp" srcset="{P}assets/img/dra-12-cortina-sm.webp 452w, {P}assets/img/dra-12-cortina.webp 1131w" sizes="(max-width: 1100px) 100vw, 56vw" width="1131" height="1600" alt="Retrato da Dra. Vanessa Barcellos" fetchpriority="high"></div>
+  <div class="wrap">
+    <div class="reveal">
+      <span class="eyebrow">Fios de sustentação</span>
+      <h1>Fios Aptos <em>em Campinas.</em></h1>
+      <p class="lead">Suporte ao contorno do rosto com fios absorvíveis, sem cirurgia, planejado pela dermatologista para preservar as suas expressões.</p>
+      <div class="btn-row">{btn_wa(msg)}<a class="btn btn--ghost" href="#fios">Conhecer os fios</a></div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+  <div class="pills">
+    {pill('layers', 'Sustentação', 'suporte aos tecidos do rosto')}
+    {pill('leaf', 'Colágeno', 'estímulo ao redor do fio')}
+    {pill('clock', 'Recuperação curta', 'inchaço leve por alguns dias')}
+    {pill('face', 'Naturalidade', 'expressões preservadas')}
+  </div>
+</div>
+
+<section class="section" id="fios">
+  <div class="wrap split">
+    {tframe(P + "assets/img/tc-aptos-photo.webp", 1100, 751, "Aptos", "Fios de sustentação Aptos")}
+    <div class="reveal">
+      <span class="eyebrow no-line">Na clínica</span>
+      <h2>Conheça os <em>Fios Aptos</em></h2>
+      <p class="lead">Fios absorvíveis, posicionados sob a pele com agulha ou cânula fina. Dão suporte aos tecidos do rosto e estimulam a produção de colágeno ao redor, enquanto são absorvidos aos poucos.</p>
+      <ul class="ticks">
+        {tick('Vetores de sustentação planejados para o seu rosto')}
+        {tick('Feito com anestesia local, no consultório')}
+        {tick('Pode ser associado a tecnologias de firmeza')}
+      </ul>
+      {btn_wa(msg, 'Quero uma avaliação')}
+    </div>
+  </div>
+</section>
+{dores(P, "dra-09-atendimento", 1080, 1350, "Dra. Vanessa Barcellos", "Você se reconhece?", "“Meu rosto parece <em>cansado e caído.</em>”",
+  ["O contorno da mandíbula perdeu a definição.", "Não quero passar por uma cirurgia.", "Tenho medo de ficar com o rosto artificial.", "Tenho receio de sentir os fios sob a pele."],
+  "Sustentar o rosto não é o mesmo que <em>mudar quem você é.</em>", msg)}
+{virada("Um contorno mais <em>sustentado</em>, com naturalidade",
+  ["Contorno menos definido", "Aspecto de cansaço", "Receio de cirurgia", "Medo de artificialidade"],
+  ["Suporte ao contorno do rosto", "Recuperação curta, planejada antes", "Expressões naturais preservadas", "Acompanhamento médico próximo"], deco="../img/comp-3.webp")}
+
+<section class="section" id="areas">
+  <div class="wrap">
+    <div class="head reveal"><span class="eyebrow">Onde pode ser indicado</span><h2>Áreas tratadas com <em>fios</em></h2><p class="lead">A indicação depende do grau de flacidez e da avaliação do seu rosto.</p></div>
+    <div class="grid grid--4">
+      {icard('face', 'Terço médio', 'Suporte às maçãs do rosto e ao sulco ao lado do nariz.')}
+      {icard('target', 'Mandíbula', 'Definição do contorno e da linha do maxilar.')}
+      {icard('layers', 'Pescoço', 'Suporte à flacidez leve do pescoço.')}
+      {icard('sparkle', 'Sobrancelha', 'Leve sustentação da cauda da sobrancelha.')}
+    </div>
+  </div>
+</section>
+
+<section class="section section--cream deco" style="--deco:url(../img/comp-2.webp)">
+  <div class="wrap">
+    <div class="head reveal"><span class="eyebrow">Como atua</span><h2>Suporte agora, <em>colágeno com o tempo</em></h2><p class="lead">Um procedimento rápido, com efeito que se constrói ao longo dos meses.</p></div>
+    <div class="grid grid--4">
+      {icard('target', 'Vetores', 'A médica planeja as direções em que o tecido precisa de suporte.')}
+      {icard('drop', 'Aplicação', 'O fio é posicionado sob a pele, com anestesia local.')}
+      {icard('layers', 'Sustentação', 'Em alguns modelos, pequenas garras ancoram o tecido.')}
+      {icard('leaf', 'Colágeno', 'O organismo forma colágeno ao redor do fio, que é absorvido.')}
+    </div>
+  </div>
+</section>
+
+<section class="section section--dark" id="consulta">
+  <div class="wrap split split--rev">
+    <div class="reveal"><div class="frame" style="max-width:460px;margin-inline:auto"><div class="frame-in" style="aspect-ratio:1054/1492"><img src="{P}assets/img/dra-06-recepcao.webp" srcset="{P}assets/img/dra-06-recepcao-sm.webp 452w, {P}assets/img/dra-06-recepcao.webp 1054w" sizes="(max-width: 860px) 80vw, 460px" width="1054" height="1492" loading="lazy" alt="Dra. Vanessa Barcellos na clínica"></div></div></div>
+    <div class="reveal">
+      <span class="eyebrow no-line">Tratamento personalizado</span>
+      <h2>Fios só quando <em>fazem sentido.</em></h2>
+      <ul class="ticks">
+        {tick('Avaliação da flacidez, da espessura da pele e do contorno')}
+        {tick('Escolha do tipo e da quantidade de fios para o seu caso')}
+        {tick('Indicação honesta de outra opção, quando for melhor')}
+      </ul>
+      {btn_wa(msg, 'Agendar avaliação', 'btn--light')}
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="head reveal"><span class="eyebrow">Passo a passo</span><h2>Primeiro entender. <em>Depois indicar.</em></h2></div>
+    {steps([("Agende", "Fale com a equipe pelo WhatsApp e escolha o horário."), ("Avaliação", "A Dra. Vanessa analisa o rosto e define se os fios são indicados."), ("Procedimento", "Aplicação com anestesia local, no consultório."), ("Retorno", "Reavaliação para acompanhar a evolução.")])}
+  </div>
+</section>
+
+<section class="section section--rose">
+  <div class="wrap">
+    <div class="head reveal"><span class="eyebrow">Onde acontece</span><h2>Cuidado em um espaço <em>acolhedor</em></h2></div>
+    {strip(P, CLINIC_STRIP)}
+  </div>
+</section>
+
+{depoimentos(DEP_TODOS, "O que dizem sobre o <em>atendimento</em>")}
+<section class="section deco deco--left" id="duvidas" style="--deco:url(../img/comp-11.webp)">
+  <div class="wrap">
+    <div class="head reveal"><span class="eyebrow">Perguntas frequentes</span><h2>Dúvidas sobre os <em>fios de sustentação</em></h2></div>
+    {faq([("Os fios ficam visíveis?", "A intenção é que não fiquem. Pode haver pequenas irregularidades temporárias, que são avaliadas no retorno."),
+          ("Dói?", "O procedimento é feito com anestesia local. Depois, pode haver desconforto leve, inchaço ou roxos por alguns dias."),
+          ("Quanto tempo dura?", "Varia com o tipo de fio, a pele e o estilo de vida. A estimativa é feita na consulta."),
+          ("Fios substituem uma cirurgia?", "Não. Os fios são indicados para flacidez leve a moderada. Quando a flacidez é muito acentuada, a cirurgia pode ser a opção mais adequada."),
+          ("Posso combinar com outros tratamentos?", "Muitas vezes sim, como com tecnologias de firmeza ou bioestimuladores, conforme o planejamento médico.")])}
+  </div>
+</section>
+
+{cta(msg, 'Um rosto <em>sustentado</em>, com a sua expressão.', 'Converse com a equipe pelo WhatsApp e agende a sua avaliação com a Dra. Vanessa.')}
+"""
+    h += instagram(P)
+    h += footer(P, "../", [("../", "Site principal"), ("../ultraformer-mpt/", "Ultraformer MPT"), ("#duvidas", "Dúvidas")], msg)
+    write("fios-aptos/index.html", h)
+
+
 # =====================================================================
 # PÁGINAS EXPLICATIVAS DAS TECNOLOGIAS (institucional)
 # =====================================================================
@@ -1319,8 +1447,8 @@ def pele_cabelo():
     write("pele-e-cabelo/index.html", h)
 
 if __name__ == "__main__":
-    home(); linearz(); fotona(); melasma(); ultraformer(); laser_co2(); pele_cabelo()
+    home(); linearz(); fotona(); melasma(); ultraformer(); laser_co2(); fios_aptos(); pele_cabelo()
     for t in TECHS: tech_page(t)
-    urls = ["", "pele-e-cabelo/", "linear-z/", "fotona/", "melasma-e-manchas/", "ultraformer-mpt/", "laser-co2/"] + [f"tecnologias/{t['slug']}/" for t in TECHS]
+    urls = ["", "pele-e-cabelo/", "linear-z/", "fotona/", "melasma-e-manchas/", "ultraformer-mpt/", "laser-co2/", "fios-aptos/"] + [f"tecnologias/{t['slug']}/" for t in TECHS]
     write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"  <url><loc>{SITE}{u}</loc></url>\n" for u in urls) + "</urlset>\n")
     write("robots.txt", f"User-agent: *\nAllow: /\nDisallow: /propostas/\n\nSitemap: {SITE}sitemap.xml\n")

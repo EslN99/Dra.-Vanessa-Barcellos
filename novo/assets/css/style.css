@@ -683,3 +683,4 @@ a.tcard:hover .go .ic { transform: translateX(5px); }
           mask-image: radial-gradient(ellipse 62% 58% at 50% 52%, #000 70%, transparent 100%); }
 .derm-band .go { display: inline-flex; align-items: center; gap: 10px; white-space: nowrap; }
 .derm-band .go svg { width: 18px; height: 18px; }
+.tframe--blend img[src*="tc-aptos"] { left: 6%; width: 68%; object-position: center 58%; -webkit-mask-image: none; mask-image: none; }
