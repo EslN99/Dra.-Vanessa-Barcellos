@@ -491,12 +491,6 @@ def linearz():
     {pill('layers', 'Volume', 'colágeno e gordura modulados')}
   </div>
 </div>
-{dores(P, "dra-11-madeira", 1131, 1600, "Dra. Vanessa Barcellos sentada", "Você se reconhece?", "A flacidez chega <em>em silêncio.</em>",
-  ["Meu rosto perdeu definição, principalmente no contorno.", "Tenho receio de sentir dor no ultrassom.", "Meu rosto já é fino e não quero perder volume.", "Minha rotina não tem espaço para longas recuperações."],
-  "Cada uma dessas preocupações é levada em conta <em>no seu plano.</em>", msg)}
-{virada("Firmeza de volta, <em>sem abrir mão de você</em>",
-  ["Contorno menos definido", "Medo de desconforto", "Receio de afinar o rosto", "Pouco tempo na agenda"],
-  ["Estímulo de colágeno para mais firmeza", "Uma sessão pensada para o conforto", "Ação modulada para preservar o volume", "Protocolos ágeis, que cabem na rotina"], deco="../img/comp-4.webp")}
 
 
 <section class="section" id="aparelho">
@@ -515,8 +509,15 @@ def linearz():
     </div>
   </div>
 </section>
+{dores(P, "dra-11-madeira", 1131, 1600, "Dra. Vanessa Barcellos sentada", "Você se reconhece?", "A flacidez chega <em>em silêncio.</em>",
+  ["Meu rosto perdeu definição, principalmente no contorno.", "Tenho receio de sentir dor no ultrassom.", "Meu rosto já é fino e não quero perder volume.", "Minha rotina não tem espaço para longas recuperações."],
+  "Cada uma dessas preocupações é levada em conta <em>no seu plano.</em>", msg)}
+{virada("Firmeza de volta, <em>sem abrir mão de você</em>",
+  ["Contorno menos definido", "Medo de desconforto", "Receio de afinar o rosto", "Pouco tempo na agenda"],
+  ["Estímulo de colágeno para mais firmeza", "Uma sessão pensada para o conforto", "Ação modulada para preservar o volume", "Protocolos ágeis, que cabem na rotina"], deco="../img/comp-4.webp")}
 
-<section class="section section--cream" id="como-atua">
+
+<section class="section" id="como-atua">
   <div class="wrap split">
     <div class="reveal">
       <span class="eyebrow no-line">O diferencial</span>
@@ -629,12 +630,6 @@ def fotona():
     {pill('heart', 'Fotona íntimo', 'saúde e estética íntima')}
   </div>
 </div>
-{dores(P, "dra-07-recepcao-corpo", 1054, 1492, "Dra. Vanessa Barcellos na recepção da clínica", "Você se reconhece?", "“Não era pra estar <em>assim ainda.</em>”",
-  ["Algo mudou, e já não me sinto tão jovem quanto antes.", "Mesmo com cuidados diários, não vejo diferença.", "Minha pele perdeu viço, textura e firmeza.", "Me olho no espelho e não me reconheço."],
-  "Existe um caminho, com a avaliação e o <em>protocolo certos.</em>", msg)}
-{virada("Uma pele que volta a <em>refletir como você se sente</em>",
-  ["Pele com menos firmeza", "Textura e poros aparentes", "Viço que se perdeu", "Cuidados sem resposta clara"],
-  ["Estímulo de colágeno em camadas profundas", "Foco na textura e na qualidade da pele", "Protocolo individual, sem receita pronta", "Acompanhamento a cada etapa"], deco="../img/comp-1.webp")}
 
 
 <section class="section" id="equipamento">
@@ -653,14 +648,21 @@ def fotona():
     </div>
   </div>
 </section>
+{dores(P, "dra-07-recepcao-corpo", 1054, 1492, "Dra. Vanessa Barcellos na recepção da clínica", "Você se reconhece?", "“Não era pra estar <em>assim ainda.</em>”",
+  ["Algo mudou, e já não me sinto tão jovem quanto antes.", "Mesmo com cuidados diários, não vejo diferença.", "Minha pele perdeu viço, textura e firmeza.", "Me olho no espelho e não me reconheço."],
+  "Existe um caminho, com a avaliação e o <em>protocolo certos.</em>", msg)}
+{virada("Uma pele que volta a <em>refletir como você se sente</em>",
+  ["Pele com menos firmeza", "Textura e poros aparentes", "Viço que se perdeu", "Cuidados sem resposta clara"],
+  ["Estímulo de colágeno em camadas profundas", "Foco na textura e na qualidade da pele", "Protocolo individual, sem receita pronta", "Acompanhamento a cada etapa"], deco="../img/comp-1.webp")}
 
-<section class="section section--cream" id="frentes">
+
+<section class="section" id="frentes">
   <div class="wrap">
     <div class="head reveal"><span class="eyebrow">Frentes de tratamento</span><h2>Um laser, <em>protocolos diferentes</em></h2><p class="lead">O ideal depende do seu tipo de pele, da sua queixa e do seu momento.</p></div>
     <div class="dev-grid">
-      <div class="dev dev--static reveal"><div class="ph"><img src="{P}assets/img/dra-03-creme.webp" width="1080" height="1350" loading="lazy" alt="Retrato da Dra. Vanessa Barcellos" style="object-position:center 20%"><span class="tag">Rosto e pescoço</span></div><div class="tx"><h3>Firmeza e contorno</h3><p>Estímulo de colágeno para sustentação, com foco em preservar os traços.</p></div></div>
-      <div class="dev dev--static reveal"><div class="ph"><img src="{P}assets/img/dra-12-cortina.webp" width="1131" height="1600" loading="lazy" alt="Dra. Vanessa Barcellos sentada" style="object-position:center 25%"><span class="tag">Pele</span></div><div class="tx"><h3>Qualidade da pele</h3><p>Abordagem para textura, poros e viço, ao longo do tempo.</p></div></div>
-      <div class="dev dev--static reveal"><div class="ph"><img src="{P}assets/img/clinica-03.webp" width="1086" height="1448" loading="lazy" alt="Recepção acolhedora da clínica" style="object-position:center 55%"><span class="tag">Sigilo e acolhimento</span></div><div class="tx"><h3>Fotona íntimo</h3><p>Tecnologia aplicada à saúde e à estética íntima, com indicação em consulta.</p></div></div>
+      <div class="dev dev--static reveal"><div class="ph"><img src="{P}assets/img/comp-3.webp" width="975" height="1300" loading="lazy" alt="Ilustração de firmeza e contorno do rosto" style="object-position:center 30%"><span class="tag">Rosto e pescoço</span></div><div class="tx"><h3>Firmeza e contorno</h3><p>Estímulo de colágeno para sustentação, com foco em preservar os traços.</p></div></div>
+      <div class="dev dev--static reveal"><div class="ph"><img src="{P}assets/img/comp-7.webp" width="729" height="1300" loading="lazy" alt="Ilustração de pele com textura uniforme" style="object-position:center 30%"><span class="tag">Pele</span></div><div class="tx"><h3>Qualidade da pele</h3><p>Abordagem para textura, poros e viço, ao longo do tempo.</p></div></div>
+      <div class="dev dev--static reveal"><div class="ph"><img src="{P}assets/img/comp-8.webp" width="736" height="1104" loading="lazy" alt="Ilustração de bem-estar e acolhimento" style="object-position:center 40%"><span class="tag">Sigilo e acolhimento</span></div><div class="tx"><h3>Fotona íntimo</h3><p>Tecnologia aplicada à saúde e à estética íntima, com indicação em consulta.</p></div></div>
     </div>
     <p class="aviso reveal">Cada frente tem indicações e contraindicações próprias. A Dra. Vanessa explica, na avaliação, o que é adequado ao seu caso.</p>
   </div>
