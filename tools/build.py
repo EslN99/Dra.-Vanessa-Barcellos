@@ -1251,6 +1251,134 @@ def fios_aptos():
     write("fios-aptos/index.html", h)
 
 
+def unyque():
+    P = "../"
+    msg = "Olá! Tenho interesse no Unyque Pro e gostaria de agendar uma avaliação com a Dra. Vanessa Barcellos."
+    links = [("#aparelho", "O aparelho"), ("#areas", "Áreas"), ("#consulta", "A consulta"), ("#duvidas", "Dúvidas"), ("../", "Site principal")]
+    h = head(P, "Unyque Pro em Campinas | Flacidez e contorno corporal — Dra. Vanessa Barcellos",
+             "Unyque Pro em Campinas: criofrequência e ultrassom focado para flacidez, gordura localizada e contorno do corpo e do rosto, sem cortes. Avaliação com a dermatologista Dra. Vanessa Barcellos, no Cambuí.",
+             "dra-07-recepcao-corpo", path="unyque-pro/")
+    h += header(P, links, msg, "../")
+    h += f"""
+<main id="conteudo">
+
+<section class="hero hero--photo hero--lp">
+  <div class="hero-photo"><img src="{P}assets/img/dra-07-recepcao-corpo.webp" srcset="{P}assets/img/dra-07-recepcao-corpo-sm.webp 452w, {P}assets/img/dra-07-recepcao-corpo.webp 1054w" sizes="(max-width: 1100px) 100vw, 56vw" width="1054" height="1492" alt="Retrato da Dra. Vanessa Barcellos" fetchpriority="high"></div>
+  <div class="wrap">
+    <div class="reveal">
+      <span class="eyebrow">Contorno corporal</span>
+      <h1>Unyque Pro <em>em Campinas.</em></h1>
+      <p class="lead">Criofrequência e ultrassom focado em uma só plataforma, para flacidez e contorno do corpo e do rosto, sem cortes e sem afastamento.</p>
+      <div class="btn-row">{btn_wa(msg)}<a class="btn btn--ghost" href="#aparelho">Conhecer o aparelho</a></div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+  <div class="pills">
+    {pill('layers', 'Multiterapia', 'tecnologias combinadas em um aparelho')}
+    {pill('target', 'Corpo e rosto', 'ponteiras para cada área')}
+    {pill('heart', 'Conforto', 'aquece por dentro, resfria a superfície')}
+    {pill('clock', 'Sem afastamento', 'rotina retomada no mesmo dia')}
+  </div>
+</div>
+
+<section class="section" id="aparelho">
+  <div class="wrap split">
+    {tframe(P + "assets/img/tc-unyque-full.webp", 360, 505, "Unyque", "Aparelho Unyque Pro, da Body Health")}
+    <div class="reveal">
+      <span class="eyebrow no-line">Na clínica</span>
+      <h2>Conheça o <em>Unyque Pro</em></h2>
+      <p class="lead">Plataforma da argentina Body Health que reúne, em um só equipamento, a criofrequência e o ultrassom focado, entre outros módulos, para tratar o corpo e o rosto.</p>
+      <ul class="ticks">
+        {tick('Criofrequência: calor profundo com a superfície resfriada')}
+        {tick('Ultrassom focado para camadas mais profundas')}
+        {tick('Módulos combinados conforme a área e o objetivo')}
+      </ul>
+      {btn_wa(msg, 'Quero uma avaliação')}
+    </div>
+  </div>
+</section>
+{dores(P, "dra-11-madeira", 1131, 1600, "Dra. Vanessa Barcellos", "Você se reconhece?", "“Faço academia, mas algumas áreas <em>não mudam.</em>”",
+  ["Sinto a pele do corpo mais flácida.", "A gordura localizada não sai com dieta e treino.", "Não quero passar por uma cirurgia.", "Preciso de algo que caiba na minha rotina."],
+  "Algumas mudanças pedem <em>tecnologia e acompanhamento.</em>", msg)}
+{virada("Mais firmeza no corpo, <em>sem cortes</em>",
+  ["Flacidez no corpo", "Gordura que não sai", "Receio de cirurgia", "Agenda apertada"],
+  ["Cuidado da firmeza sem cortes", "Tecnologias combinadas com critério", "Volta às atividades no mesmo dia", "Acompanhamento em cada etapa"], deco="../img/comp-8.webp")}
+
+<section class="section" id="areas">
+  <div class="wrap">
+    <div class="head reveal"><span class="eyebrow">Onde pode ser indicado</span><h2>Áreas tratadas com o <em>Unyque Pro</em></h2><p class="lead">A indicação depende da avaliação da sua pele e do seu objetivo.</p></div>
+    <div class="grid grid--4">
+      {icard('layers', 'Abdômen', 'Flacidez e gordura localizada da região abdominal.')}
+      {icard('target', 'Braços e coxas', 'Firmeza da pele em áreas que tendem à flacidez.')}
+      {icard('sparkle', 'Glúteos', 'Contorno e aspecto da celulite, conforme a avaliação.')}
+      {icard('face', 'Rosto e papada', 'Firmeza e contorno com ponteiras próprias para o rosto.')}
+    </div>
+  </div>
+</section>
+
+<section class="section section--cream deco" style="--deco:url(../img/comp-10.webp)">
+  <div class="wrap">
+    <div class="head reveal"><span class="eyebrow">Como atua</span><h2>Calor por dentro, <em>conforto por fora</em></h2><p class="lead">Um tratamento em série, que se constrói sessão a sessão.</p></div>
+    <div class="grid grid--4">
+      {icard('wave', 'Criofrequência', 'Aquece a camada profunda enquanto resfria a superfície da pele.')}
+      {icard('leaf', 'Colágeno', 'O aquecimento estimula a contração e a produção de colágeno.')}
+      {icard('target', 'Ultrassom', 'Atua em camadas mais profundas, inclusive na gordura localizada.')}
+      {icard('clock', 'Série', 'Sessões semanais ou quinzenais, definidas na avaliação.')}
+    </div>
+  </div>
+</section>
+
+<section class="section section--dark" id="consulta">
+  <div class="wrap split split--rev">
+    <div class="reveal"><div class="frame" style="max-width:460px;margin-inline:auto"><div class="frame-in" style="aspect-ratio:1054/1492"><img src="{P}assets/img/dra-06-recepcao.webp" srcset="{P}assets/img/dra-06-recepcao-sm.webp 452w, {P}assets/img/dra-06-recepcao.webp 1054w" sizes="(max-width: 860px) 80vw, 460px" width="1054" height="1492" loading="lazy" alt="Dra. Vanessa Barcellos na clínica"></div></div></div>
+    <div class="reveal">
+      <span class="eyebrow no-line">Tratamento personalizado</span>
+      <h2>Um plano para <em>o seu corpo.</em></h2>
+      <ul class="ticks">
+        {tick('Avaliação da flacidez, da gordura localizada e da pele')}
+        {tick('Escolha dos módulos e do número de sessões')}
+        {tick('Orientação sobre hábitos que ajudam a manter o cuidado')}
+      </ul>
+      {btn_wa(msg, 'Agendar avaliação', 'btn--light')}
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="head reveal"><span class="eyebrow">Passo a passo</span><h2>Primeiro entender. <em>Depois indicar.</em></h2></div>
+    {steps([("Agende", "Fale com a equipe pelo WhatsApp e escolha o horário."), ("Avaliação", "A Dra. Vanessa analisa as áreas e define o protocolo."), ("Sessões", "Tratamento em série, sem afastamento da rotina."), ("Retorno", "Reavaliação para acompanhar a evolução.")])}
+  </div>
+</section>
+
+<section class="section section--rose">
+  <div class="wrap">
+    <div class="head reveal"><span class="eyebrow">Onde acontece</span><h2>Tecnologia em um espaço <em>acolhedor</em></h2></div>
+    {strip(P, CLINIC_STRIP)}
+  </div>
+</section>
+
+{depoimentos(DEP_TODOS, "O que dizem sobre o <em>atendimento</em>")}
+<section class="section deco deco--left" id="duvidas" style="--deco:url(../img/comp-11.webp)">
+  <div class="wrap">
+    <div class="head reveal"><span class="eyebrow">Perguntas frequentes</span><h2>Dúvidas sobre o <em>Unyque Pro</em></h2></div>
+    {faq([("O que é criofrequência?", "É a radiofrequência associada ao resfriamento da superfície da pele. O calor age na camada profunda, enquanto o frio traz conforto."),
+          ("Dói?", "Em geral é bem tolerado. A sensação é de calor e frio alternados, e o ultrassom pode causar pontadas leves."),
+          ("Quantas sessões vou precisar?", "Costuma ser feito em série, com sessões semanais ou quinzenais. O número é definido na consulta, conforme a área e o objetivo."),
+          ("Substitui a lipoaspiração?", "Não. São propostas diferentes. A avaliação indica qual caminho faz sentido para o seu caso."),
+          ("Quem não pode fazer?", "Não é indicado, por exemplo, na gestação, com marca-passo ou implantes metálicos na área, ou com feridas e doenças de pele no local. A avaliação confirma cada caso.")])}
+  </div>
+</section>
+
+{cta(msg, 'Cuidar do corpo também é <em>cuidar da pele.</em>', 'Converse com a equipe pelo WhatsApp e agende a sua avaliação com a Dra. Vanessa.')}
+"""
+    h += instagram(P)
+    h += footer(P, "../", [("../", "Site principal"), ("../ultraformer-mpt/", "Ultraformer MPT"), ("#duvidas", "Dúvidas")], msg)
+    write("unyque-pro/index.html", h)
+
+
 # =====================================================================
 # PÁGINAS EXPLICATIVAS DAS TECNOLOGIAS (institucional)
 # =====================================================================
@@ -1447,8 +1575,8 @@ def pele_cabelo():
     write("pele-e-cabelo/index.html", h)
 
 if __name__ == "__main__":
-    home(); linearz(); fotona(); melasma(); ultraformer(); laser_co2(); fios_aptos(); pele_cabelo()
+    home(); linearz(); fotona(); melasma(); ultraformer(); laser_co2(); fios_aptos(); unyque(); pele_cabelo()
     for t in TECHS: tech_page(t)
-    urls = ["", "pele-e-cabelo/", "linear-z/", "fotona/", "melasma-e-manchas/", "ultraformer-mpt/", "laser-co2/", "fios-aptos/"] + [f"tecnologias/{t['slug']}/" for t in TECHS]
+    urls = ["", "pele-e-cabelo/", "linear-z/", "fotona/", "melasma-e-manchas/", "ultraformer-mpt/", "laser-co2/", "fios-aptos/", "unyque-pro/"] + [f"tecnologias/{t['slug']}/" for t in TECHS]
     write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"  <url><loc>{SITE}{u}</loc></url>\n" for u in urls) + "</urlset>\n")
     write("robots.txt", f"User-agent: *\nAllow: /\nDisallow: /propostas/\n\nSitemap: {SITE}sitemap.xml\n")
