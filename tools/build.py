@@ -345,7 +345,7 @@ def home():
     </div>
     <div class="grid tech-grid tech-grid--5">{"".join(home_tcard(t) for t in TECHS)}</div>
     <a class="derm-band reveal" href="pele-e-cabelo/">
-      <div class="ph"><img src="assets/img/dra-09-atendimento.webp" width="1080" height="1350" loading="lazy" alt="Dra. Vanessa Barcellos em atendimento" style="object-position:center 25%"></div>
+      <div class="ph"><img src="assets/img/pele-cabelo.webp" width="1600" height="1200" loading="lazy" alt="Pele saudável e luminosa" style="object-position:center 35%"></div>
       <div class="tx"><span class="tg">Dermatologia clínica</span><h3>Pele e cabelo</h3><p>Acne, rosácea, melasma, queda de cabelo e outras condições da pele e do couro cabeludo, com diagnóstico cuidadoso.</p><span class="go">Conhecer {ic("arrow")}</span></div>
     </a>
     <p class="micro reveal" style="text-align:center;margin-top:28px">Toda indicação depende de avaliação médica individual. Resultados variam de pessoa para pessoa.</p>
