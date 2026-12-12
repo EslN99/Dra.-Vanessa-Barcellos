@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /propostas/
+
+Sitemap: https://dravanessabarcellos.com.br/sitemap.xml

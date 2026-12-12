@@ -4,7 +4,7 @@ Uso:  python tools/build.py     (na raiz do projeto)
 """
 import os, io
 
-import hashlib, sys
+import hashlib, sys, json
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'novo')
 def _ver():
@@ -39,7 +39,9 @@ def ic(name, cls=""):
 
 WA_MSG = "Olá! Gostaria de agendar uma avaliação com a Dra. Vanessa Barcellos."
 
-def head(P, title, desc, og, extra=""):
+SITE = "https://dravanessabarcellos.com.br/"
+
+def head(P, title, desc, og, extra="", path=""):
     return f"""<!DOCTYPE html>
 <html lang="pt-BR" class="no-js">
 <head>
@@ -48,10 +50,16 @@ def head(P, title, desc, og, extra=""):
 <title>{title}</title>
 <meta name="description" content="{desc}">
 <meta name="theme-color" content="#5b4543">
+<link rel="canonical" href="{SITE}{path}">
 <meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:url" content="{SITE}{path}">
+<meta property="og:site_name" content="Dra. Vanessa Barcellos — Dermatologia em Campinas">
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
-<meta property="og:image" content="{P}assets/img/{og}.webp">
+<meta property="og:image" content="{SITE}assets/img/{og}.webp">
+<meta name="geo.region" content="BR-SP">
+<meta name="geo.placename" content="Campinas">
 <link rel="icon" href="{P}assets/logo/favicon.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -268,10 +276,11 @@ def home():
     P = ""
     msg = WA_MSG
     links = [("#tecnologias", "Tecnologias"), ("#tratamentos", "Tratamentos"), ("#dra", "A Dra."), ("#clinica", "Clínica"), ("#duvidas", "Dúvidas")]
-    h = head(P, "Dra. Vanessa Barcellos | Dermatologista em Campinas — Dermatologia &amp; Longevidade",
-             "Dermatologia, estética regenerativa e longevidade em Campinas (Cambuí). Avaliação médica individual, tecnologias como Fotona e Linear Z e resultados naturais. Dra. Vanessa Barcellos, CRM-SP 89154.",
-             "dra-01-branco", extra="""<script type="application/ld+json">
-{"@context":"https://schema.org","@type":["Physician","MedicalBusiness"],"name":"Dra. Vanessa Barcellos — Dermatologia","medicalSpecialty":"Dermatology","address":{"@type":"PostalAddress","streetAddress":"Rua Dr. Emílio Ribas, 1187","addressLocality":"Campinas","addressRegion":"SP","addressCountry":"BR"},"sameAs":["https://www.instagram.com/dravanessabarcellos/"]}
+    services = json.dumps([{"@type": "MedicalProcedure", "name": t.get("full", t["name"]), "url": SITE + "tecnologias/" + t["slug"] + "/"} for t in TECHS], ensure_ascii=False)
+    h = head(P, "Dermatologista em Campinas | Dra. Vanessa Barcellos — Dermatologia estética e longevidade",
+             "Dermatologista em Campinas, no Cambuí: dermatologia clínica, estética e regenerativa, com Linear Z, Fotona, Ultraformer MPT, laser de CO₂, luz intensa pulsada e mais. Avaliação individual com a Dra. Vanessa Barcellos.",
+             "hero-dra", path="", extra=f"""<script type="application/ld+json">
+{{"@context": "https://schema.org", "@graph": [{{"@type": ["MedicalClinic", "MedicalBusiness"], "@id": "https://dravanessabarcellos.com.br/#clinica", "name": "Clínica Dra. Vanessa Barcellos — Dermatologia", "url": "https://dravanessabarcellos.com.br/", "image": "https://dravanessabarcellos.com.br/assets/img/hero-dra.webp", "medicalSpecialty": "Dermatology", "address": {{"@type": "PostalAddress", "streetAddress": "Rua Dr. Emílio Ribas, 1187", "addressLocality": "Campinas", "addressRegion": "SP", "addressCountry": "BR", "postalCode": ""}}, "areaServed": [{{"@type": "City", "name": "Campinas"}}, {{"@type": "AdministrativeArea", "name": "Região Metropolitana de Campinas"}}], "sameAs": ["https://www.instagram.com/dravanessabarcellos/"], "employee": {{"@id": "https://dravanessabarcellos.com.br/#dra"}}, "availableService": {services}}}, {{"@type": "Physician", "@id": "https://dravanessabarcellos.com.br/#dra", "name": "Dra. Vanessa Barcellos", "medicalSpecialty": "Dermatology", "identifier": "CRM-SP 89154", "worksFor": {{"@id": "https://dravanessabarcellos.com.br/#clinica"}}, "address": {{"@type": "PostalAddress", "addressLocality": "Campinas", "addressRegion": "SP", "addressCountry": "BR"}}}}]}}
 </script>
 """)
     h += header(P, links, msg, "#topo")
@@ -283,8 +292,8 @@ def home():
   <div class="wrap">
     <div class="reveal">
       <span class="eyebrow">Dermatologia &amp; Longevidade</span>
-      <h1>O futuro da beleza é <em>regenerativo.</em></h1>
-      <p class="lead">Estética regenerativa em Campinas, com avaliação médica individual.</p>
+      <h1>Uma pele saudável hoje <em>e ao longo da vida.</em></h1>
+      <h2 class="hero-sub">Dermatologista em Campinas: dermatologia estética, clínica e regenerativa, com foco em longevidade.</h2>
       <div class="btn-row">{btn_wa(msg)}<a class="btn btn--ghost" href="#tecnologias">Conhecer as tecnologias</a></div>
     </div>
   </div>
@@ -330,8 +339,8 @@ def home():
   <div class="wrap">
     <div class="head reveal">
       <span class="eyebrow">Tecnologias</span>
-      <h2>Tecnologia a serviço da <em>naturalidade</em></h2>
-      <p class="lead">As tecnologias da clínica, escolhidas caso a caso na avaliação.</p>
+      <h2>Tecnologias em dermatologia estética <em>em Campinas</em></h2>
+      <p class="lead">As tecnologias da clínica no Cambuí, em Campinas, escolhidas caso a caso na avaliação.</p>
     </div>
     <div class="grid tech-grid tech-grid--5">{"".join(home_tcard(t) for t in TECHS)}</div>
     <a class="derm-band reveal" href="pele-e-cabelo/">
@@ -464,9 +473,9 @@ def linearz():
     P = "../"
     msg = "Olá! Tenho interesse no Linear Z e gostaria de agendar uma avaliação com a Dra. Vanessa Barcellos."
     links = [("#como-atua", "Como atua"), ("#para-quem", "Para quem"), ("#consulta", "A consulta"), ("#duvidas", "Dúvidas"), ("../", "Site principal")]
-    h = head(P, "Linear Z em Campinas | Ultrassom microfocado — Dra. Vanessa Barcellos",
-             "Linear Z: ultrassom microfocado para flacidez facial, com precisão, rapidez e preservação do volume natural do rosto. Avaliação com a Dra. Vanessa Barcellos, dermatologista em Campinas.",
-             "dra-04-rosa")
+    h = head(P, "Linear Z em Campinas | Nova geração do ultrassom microfocado — Dra. Vanessa Barcellos",
+             "Linear Z em Campinas: ultrassom microfocado para flacidez facial, com precisão, rapidez e preservação do volume natural do rosto. Avaliação com a Dra. Vanessa Barcellos, dermatologista em Campinas.",
+             "dra-04-rosa", path="linear-z/")
     h += header(P, links, msg, "../")
     h += f"""
 <main id="conteudo">
@@ -476,8 +485,8 @@ def linearz():
   <div class="wrap">
     <div class="reveal">
       <span class="eyebrow">Linear Z · Ultrassom microfocado</span>
-      <h1>Firmeza com <em>precisão</em> e naturalidade.</h1>
-      <p class="lead">Ultrassom microfocado para tratar a flacidez facial com rapidez e respeito ao volume do rosto.</p>
+      <h1>A nova geração do <em>ultrassom microfocado</em> em Campinas.</h1>
+      <p class="lead">Conheça o Linear Z. Se você já ouviu falar de Ultraformer, ele é da mesma família de tecnologia, em uma geração pensada para precisão, conforto e preservação do volume do rosto.</p>
       <div class="btn-row">{btn_wa(msg)}<a class="btn btn--ghost" href="#aparelho">Conhecer o aparelho</a></div>
     </div>
   </div>
@@ -586,6 +595,7 @@ def linearz():
           ("O Linear Z dói?", "A tecnologia foi desenvolvida para oferecer mais conforto, mas a sensibilidade é individual. Na consulta, a Dra. Vanessa explica o que esperar e as medidas de conforto disponíveis."),
           ("Quanto tempo dura a sessão?", "Os protocolos são pensados para serem ágeis. O tempo exato depende das regiões tratadas e é informado na avaliação."),
           ("Quando vejo os resultados?", "A resposta do colágeno é gradual e varia de pessoa para pessoa. Não há garantia de resultado — as expectativas são alinhadas desde a avaliação."),
+          ("Linear Z e Ultraformer são a mesma coisa?", "Os dois são aparelhos de ultrassom microfocado, de fabricantes diferentes. O Linear Z permite ajustar o formato e a profundidade da energia, inclusive para preservar o volume do rosto. A escolha da tecnologia é feita na avaliação."),
           ("Serve para quem tem o rosto mais fino?", "O Linear Z permite modular a ação sobre colágeno e gordura, um ponto importante para quem quer preservar o volume. A indicação é sempre definida após avaliação médica.")])}
   </div>
 </section>
@@ -605,7 +615,7 @@ def fotona():
     links = [("#equipamento", "O laser"), ("#frentes", "Tratamentos"), ("#consulta", "A consulta"), ("#duvidas", "Dúvidas"), ("../", "Site principal")]
     h = head(P, "Laser Fotona em Campinas | Firmeza e qualidade da pele — Dra. Vanessa Barcellos",
              "Laser Fotona em Campinas: protocolos personalizados para firmeza, qualidade da pele e Fotona íntimo. Avaliação com a Dra. Vanessa Barcellos, dermatologista no Cambuí.",
-             "dra-02-vinho")
+             "dra-02-vinho", path="fotona/")
     h += header(P, links, msg, "../")
     h += f"""
 <main id="conteudo">
@@ -733,6 +743,14 @@ def fotona():
 # =====================================================================
 from techs import TECHS
 
+def framed(P, im, alt, maxh=600, cls="", eager=False):
+    """Moldura que acompanha o formato da imagem: nada é cortado."""
+    n, w, hh = im
+    maxw = min(460, round(maxh * w / hh))
+    load = 'fetchpriority="high"' if eager else 'loading="lazy"'
+    return (f'<div class="frame reveal {cls}" style="max-width:{maxw}px;margin-inline:auto"><div class="frame-in" style="aspect-ratio:{w}/{hh}">'
+            f'<img src="{P}assets/img/{n}.webp" width="{w}" height="{hh}" {load} alt="{alt}" style="object-fit:cover"></div></div>')
+
 def tech_href(P, t):
     return f"{P}tecnologias/{t['slug']}/"
 
@@ -742,12 +760,25 @@ def tech_page(t):
     msg = f"Olá! Gostaria de saber mais sobre {full} e agendar uma avaliação com a Dra. Vanessa Barcellos."
     links = [("#como-funciona", "Como funciona"), ("#indicacoes", "Indicações"), ("#duvidas", "Dúvidas"), ("../../#tecnologias", "Tecnologias"), ("../../", "Início")]
     img = t.get("card")
-    h = head(P, f"{full} em Campinas | Tecnologias — Dra. Vanessa Barcellos", f"{full}: o que é, como funciona, indicações e cuidados. Avaliação com a Dra. Vanessa Barcellos, dermatologista em Campinas.", img[0])
+    url = SITE + f"tecnologias/{t['slug']}/"
+    ld = {"@context": "https://schema.org", "@graph": [
+        {"@type": "MedicalWebPage", "url": url, "name": f"{full} em Campinas", "inLanguage": "pt-BR",
+         "about": {"@type": "MedicalProcedure", "name": full, "description": t["lead"]},
+         "reviewedBy": {"@type": "Physician", "name": "Dra. Vanessa Barcellos", "medicalSpecialty": "Dermatology"},
+         "provider": {"@type": "MedicalClinic", "name": "Clínica Dra. Vanessa Barcellos", "address": {"@type": "PostalAddress", "streetAddress": "Rua Dr. Emílio Ribas, 1187", "addressLocality": "Campinas", "addressRegion": "SP", "addressCountry": "BR"}}},
+        {"@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Início", "item": SITE},
+            {"@type": "ListItem", "position": 2, "name": "Tecnologias", "item": SITE + "#tecnologias"},
+            {"@type": "ListItem", "position": 3, "name": full, "item": url}]},
+        {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": r}} for q, r in t["faq"]]}]}
+    h = head(P, f"{full} em Campinas | Dermatologista Dra. Vanessa Barcellos",
+             f"{full} em Campinas: o que é, como funciona, indicações, sessões e cuidados. Avaliação com a dermatologista Dra. Vanessa Barcellos, no Cambuí.",
+             img[0], path=f"tecnologias/{t['slug']}/", extra='<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False) + '</script>\n')
     h += header(P, links, msg, "../../")
     if t.get("cut"):
         c = t["cut"]; visual = tframe(P + f"assets/img/{c[0]}.webp", c[1], c[2], t.get("mark", nm), f"Equipamento {nm}")
     else:
-        ph = t["photo"]; visual = f'<div class="frame reveal" style="max-width:460px;margin-inline:auto"><div class="frame-in" style="aspect-ratio:4/5"><img src="{P}assets/img/{ph[0]}.webp" width="{ph[1]}" height="{ph[2]}" alt="{full}" fetchpriority="high"></div></div>'
+        visual = framed(P, t["photo"], full, eager=True)
     hi = t["how_img"]; pi = t["pain_img"]
     how = "".join(f"<li>{x}</li>" for x in t["how"])
     chips = "".join(f"<span>{x}</span>" for x in t["ind"])
@@ -762,7 +793,7 @@ def tech_page(t):
     <div class="reveal">
       <p class="crumb"><a href="../../">Início</a> · <a href="../../#tecnologias">Tecnologias</a> · {full}</p>
       <span class="eyebrow">{t['tag']}</span>
-      <h1>{full}</h1>
+      <h1>{full} <span class="h1-loc">em Campinas</span></h1>
       <p class="lead">{t['lead']}</p>
       <div class="btn-row">{btn_wa(msg)}<a class="btn btn--ghost" href="#como-funciona">Como funciona</a></div>
     </div>
@@ -780,7 +811,7 @@ def tech_page(t):
 
 <section class="section" id="como-funciona">
   <div class="wrap split split--rev">
-    <div class="reveal"><div class="frame" style="max-width:440px;margin-inline:auto"><div class="frame-in" style="aspect-ratio:4/5"><img src="{P}assets/img/{hi[0]}.webp" width="{hi[1]}" height="{hi[2]}" loading="lazy" alt="Ilustração sobre {full}"></div></div></div>
+    {framed(P, hi, "Ilustração sobre " + full)}
     <div class="reveal">
       <span class="eyebrow no-line">Como funciona</span>
       <h2>O que acontece <em>na sua pele</em></h2>
@@ -843,7 +874,7 @@ def pele_cabelo():
     P = "../"
     msg = "Olá! Gostaria de agendar uma consulta dermatológica com a Dra. Vanessa Barcellos."
     links = [("#pele", "Pele"), ("#cabelo", "Cabelo"), ("#duvidas", "Dúvidas"), ("../#tecnologias", "Tecnologias"), ("../", "Início")]
-    h = head(P, "Dermatologia clínica em Campinas | Pele e cabelo — Dra. Vanessa Barcellos", "Consulta dermatológica para doenças da pele, do cabelo e do couro cabeludo em Campinas, com a Dra. Vanessa Barcellos.", "dra-09-atendimento")
+    h = head(P, "Dermatologista em Campinas para pele e cabelo | Dra. Vanessa Barcellos", "Dermatologista em Campinas para pele e cabelo: acne, rosácea, melasma, queda de cabelo e outras condições. Consulta com a Dra. Vanessa Barcellos, no Cambuí.", "dra-09-atendimento", path="pele-e-cabelo/")
     h += header(P, links, msg, "../")
     chips_p = "".join(f"<span>{x}</span>" for x in PELE)
     chips_c = "".join(f"<span>{x}</span>" for x in CABELO)
@@ -905,3 +936,6 @@ def pele_cabelo():
 if __name__ == "__main__":
     home(); linearz(); fotona(); pele_cabelo()
     for t in TECHS: tech_page(t)
+    urls = ["", "pele-e-cabelo/", "linear-z/", "fotona/"] + [f"tecnologias/{t['slug']}/" for t in TECHS]
+    write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"  <url><loc>{SITE}{u}</loc></url>\n" for u in urls) + "</urlset>\n")
+    write("robots.txt", f"User-agent: *\nAllow: /\nDisallow: /propostas/\n\nSitemap: {SITE}sitemap.xml\n")

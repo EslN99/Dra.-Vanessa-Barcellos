@@ -667,3 +667,6 @@ a.tcard:hover .go .ic { transform: translateX(5px); }
   .tech-grid--5 .tc-ph img { filter: grayscale(1) contrast(1.02); }
   .tech-grid--5 .tcard:hover .tc-ph img, .tech-grid--5 .tcard:focus-visible .tc-ph img { filter: none; }
 }
+/* H2 do topo da home (SEO) com aparência de texto de apoio */
+.hero-sub { font-family: var(--font-body); font-weight: 400; font-size: clamp(1.05rem, 1.35vw, 1.22rem); line-height: 1.6; color: var(--ink-soft); letter-spacing: 0; margin: 0 0 2rem; max-width: 34ch; text-transform: none; }
+.h1-loc { display: block; margin-top: .35em; font-size: .42em; font-style: italic; font-weight: 500; color: var(--rose-700); letter-spacing: .01em; }
