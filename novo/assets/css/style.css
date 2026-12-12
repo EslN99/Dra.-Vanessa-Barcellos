@@ -678,7 +678,7 @@ a.tcard:hover .go .ic { transform: translateX(5px); }
 .tframe--inset .tframe-word { right: 5%; }
 /* Foto de aparelho com fundo claro: fundida ao painel (multiply) e com bordas dissolvidas */
 .tframe--blend img { position: absolute; top: 13%; bottom: 4%; left: 0; right: 18%; width: 82%; height: 83%; max-width: none; margin: 0;
-  object-fit: contain; object-position: center bottom; mix-blend-mode: multiply; filter: saturate(.85) contrast(1.05);
+  object-fit: contain; object-position: center bottom; mix-blend-mode: multiply; filter: contrast(1.04);
   -webkit-mask-image: radial-gradient(ellipse 62% 58% at 50% 52%, #000 70%, transparent 100%);
           mask-image: radial-gradient(ellipse 62% 58% at 50% 52%, #000 70%, transparent 100%); }
 .derm-band .go { display: inline-flex; align-items: center; gap: 10px; white-space: nowrap; }
