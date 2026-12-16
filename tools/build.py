@@ -1589,6 +1589,7 @@ def pele_cabelo():
 """
     h += instagram(P)
     h += footer(P, "../", [("../", "Início"), ("../#tecnologias", "Tecnologias"), ("#duvidas", "Dúvidas")], msg)
+    h = h.replace('section--pain" id="voce"', 'section--pain pain--txt-first" id="voce"', 1)  # no celular, texto antes da foto
     write("pele-e-cabelo/index.html", h)
 
 def pele_cabelo_lp():

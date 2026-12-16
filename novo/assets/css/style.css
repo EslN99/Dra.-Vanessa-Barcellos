@@ -718,3 +718,5 @@ a.tcard:hover .go .ic { transform: translateX(5px); }
   .pgrid .dev .ph { min-height: 168px; }
 }
 .cab-note { margin-top: 1.2rem; font-size: .95rem; color: var(--ink-soft); max-width: 52ch; }
+/* Página de apoio Pele e cabelo: no celular, "Você se reconhece?" começa pelo texto (evita duas fotos seguidas) */
+@media (max-width: 860px) { .pain--txt-first .split > :first-child { order: 2; } }
