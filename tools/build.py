@@ -1481,6 +1481,7 @@ def tech_page(t):
   </div>
 </section>
 
+{depoimentos(DEP_TODOS, "O que dizem sobre o <em>atendimento</em>")}
 <section class="section deco deco--left" id="duvidas" style="--deco:url(../img/{pi[0]}.webp)">
   <div class="wrap">
     <div class="head reveal"><span class="eyebrow">Perguntas frequentes</span><h2>Dúvidas sobre <em>{full}</em></h2></div>
