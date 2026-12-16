@@ -739,3 +739,20 @@ a.tcard:hover .go .ic { transform: translateX(5px); }
 }
 /* LPs no celular: ajuste fino do enquadramento por foto */
 @media (max-width: 1100px) { .hero--lp .hero-photo img { object-position: 50% var(--my, 18%); } }
+
+/* Depoimentos compactos: cada card na altura do próprio texto, menos respiro interno */
+.marquee-track { align-items: center; }
+.marquee .quote { padding: 24px 24px 20px; }
+.marquee .quote::before { font-size: 4.2rem; top: 4px; right: 18px; }
+.marquee .quote .stars { margin-bottom: 10px; }
+.marquee .quote blockquote { margin-bottom: 16px; padding-right: 26px; }
+.marquee .quote figcaption { padding-top: 12px; }
+@media (max-width: 600px) {
+  .marquee .quote { width: min(84vw, 340px); padding: 20px 20px 18px; }
+  .section--dark .marquee .quote blockquote { font-size: 1.04rem; line-height: 1.5; }
+}
+/* Carrossel arrastável (dedo e mouse); o movimento contínuo é feito pelo JS */
+.marquee.is-js { touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; }
+.marquee.is-js.is-drag { cursor: grabbing; }
+.marquee.is-js .marquee-track { animation: none; }
+@media (prefers-reduced-motion: reduce) { .marquee.is-js { overflow: hidden; } }

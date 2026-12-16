@@ -89,3 +89,38 @@
   function t() { fab.classList.toggle('is-on', window.scrollY > 520); }
   window.addEventListener('scroll', t, { passive: true }); t();
 })();
+
+/* Depoimentos: loop contínuo que também pode ser arrastado com o dedo ou o mouse */
+(function () {
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('.marquee').forEach(function (m) {
+    var t = m.querySelector('.marquee-track'); if (!t) return;
+    m.classList.add('is-js');
+    var x = 0, P = 1, speed = 40, drag = null, hover = false, resumeAt = 0, last = performance.now(), moved = 0;
+    function measure() { P = t.scrollWidth / 2 || 1; }
+    function paint() { x = ((x % P) + P) % P; t.style.transform = 'translate3d(' + (-x) + 'px,0,0)'; }
+    function tick(now) {
+      var dt = Math.min(0.05, (now - last) / 1000); last = now;
+      if (!reduce && !drag && !hover && now > resumeAt) x += speed * dt;
+      paint(); requestAnimationFrame(tick);
+    }
+    measure(); window.addEventListener('resize', measure); window.addEventListener('load', measure);
+    m.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') hover = true; });
+    m.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') hover = false; });
+    m.addEventListener('pointerdown', function (e) {
+      if (e.button !== undefined && e.button !== 0) return;
+      drag = { sx: e.clientX, x0: x, id: e.pointerId }; moved = 0;
+      try { m.setPointerCapture(e.pointerId); } catch (err) {}
+      m.classList.add('is-drag');
+    });
+    m.addEventListener('pointermove', function (e) {
+      if (!drag || e.pointerId !== drag.id) return;
+      var dx = e.clientX - drag.sx; moved = Math.max(moved, Math.abs(dx));
+      x = drag.x0 - dx;
+    });
+    function end() { if (!drag) return; drag = null; m.classList.remove('is-drag'); resumeAt = performance.now() + 1500; }
+    m.addEventListener('pointerup', end); m.addEventListener('pointercancel', end);
+    m.addEventListener('dragstart', function (e) { e.preventDefault(); });
+    requestAnimationFrame(tick);
+  });
+})();
