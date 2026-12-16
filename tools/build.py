@@ -195,7 +195,7 @@ def tframe(img, w, h, word, alt, fill=False):
     return (f'<figure class="{cls} reveal"><div class="tframe-bg"><span class="tframe-word" aria-hidden="true">{word}</span></div>'
             f'<img src="{img}" width="{w}" height="{h}" loading="lazy" alt="{alt}"></figure>')
 
-def depoimentos(items, titulo, nota="Relatos individuais. A experiência e os resultados variam de pessoa para pessoa."):
+def depoimentos(items, titulo, nota="Cada detalhe da clínica é pensado para que você se sinta acolhida e seja o centro do nosso cuidado."):
     def card(t, n, d, hidden=False):
         ah = ' aria-hidden="true"' if hidden else ''
         return (f'<figure class="quote"{ah}><span class="stars" aria-label="5 estrelas">★★★★★</span>'
