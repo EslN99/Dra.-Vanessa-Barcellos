@@ -97,17 +97,23 @@
     var t = m.querySelector('.marquee-track'); if (!t) return;
     m.classList.add('is-js');
     var x = 0, P = 1, speed = 40, drag = null, hover = false, resumeAt = 0, last = performance.now(), moved = 0;
-    function measure() { P = t.scrollWidth / 2 || 1; }
+    var fixed = false;
+    function measure() {
+      m.classList.remove('is-static'); P = t.scrollWidth / 2 || 1;
+      fixed = P <= m.clientWidth + 24;  /* poucos cards: cabem na tela, ficam parados e centralizados */
+      m.classList.toggle('is-static', fixed); if (fixed) { x = 0; t.style.transform = ''; }
+    }
     function paint() { x = ((x % P) + P) % P; t.style.transform = 'translate3d(' + (-x) + 'px,0,0)'; }
     function tick(now) {
       var dt = Math.min(0.05, (now - last) / 1000); last = now;
       if (!reduce && !drag && !hover && now > resumeAt) x += speed * dt;
-      paint(); requestAnimationFrame(tick);
+      if (!fixed) paint(); requestAnimationFrame(tick);
     }
     measure(); window.addEventListener('resize', measure); window.addEventListener('load', measure);
     m.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') hover = true; });
     m.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') hover = false; });
     m.addEventListener('pointerdown', function (e) {
+      if (fixed) return;
       if (e.button !== undefined && e.button !== 0) return;
       drag = { sx: e.clientX, x0: x, id: e.pointerId }; moved = 0;
       try { m.setPointerCapture(e.pointerId); } catch (err) {}

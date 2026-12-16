@@ -756,3 +756,7 @@ a.tcard:hover .go .ic { transform: translateX(5px); }
 .marquee.is-js.is-drag { cursor: grabbing; }
 .marquee.is-js .marquee-track { animation: none; }
 @media (prefers-reduced-motion: reduce) { .marquee.is-js { overflow: hidden; } }
+/* Carrossel com poucos depoimentos que cabem na tela: fica parado e centralizado */
+.marquee.is-js.is-static { cursor: default; -webkit-mask-image: none; mask-image: none; }
+.marquee.is-static .marquee-track { width: auto; justify-content: center; padding-left: 0; flex-wrap: wrap; transform: none; }
+.marquee.is-static .quote[aria-hidden="true"] { display: none; }

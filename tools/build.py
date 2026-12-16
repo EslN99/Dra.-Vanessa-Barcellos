@@ -726,7 +726,7 @@ def fotona():
   </div>
 </section>
 
-{depoimentos(DEP_TODOS, "O que dizem sobre o <em>atendimento</em>")}
+{depoimentos(DEP_CLINICA, "O que dizem sobre o <em>atendimento</em>")}
 <section class="section deco deco--left" id="duvidas" style="--deco:url(../img/comp-6.webp)">
   <div class="wrap">
     <div class="head reveal"><span class="eyebrow">Perguntas frequentes</span><h2>Dúvidas sobre a <em>Fotona</em></h2></div>
@@ -851,7 +851,7 @@ def melasma():
   </div>
 </section>
 
-{depoimentos(DEP_TODOS, "O que dizem sobre o <em>atendimento</em>")}
+{depoimentos(DEP_CLINICA, "O que dizem sobre o <em>atendimento</em>")}
 <section class="section deco deco--left" id="duvidas" style="--deco:url(../img/comp-11.webp)">
   <div class="wrap">
     <div class="head reveal"><span class="eyebrow">Perguntas frequentes</span><h2>Dúvidas sobre <em>melasma e manchas</em></h2></div>
@@ -977,7 +977,7 @@ def ultraformer():
   </div>
 </section>
 
-{depoimentos(DEP_TODOS, "O que dizem sobre o <em>atendimento</em>")}
+{depoimentos(DEP_CLINICA, "O que dizem sobre o <em>atendimento</em>")}
 <section class="section deco deco--left" id="duvidas" style="--deco:url(../img/comp-11.webp)">
   <div class="wrap">
     <div class="head reveal"><span class="eyebrow">Perguntas frequentes</span><h2>Dúvidas sobre o <em>Ultraformer MPT</em></h2></div>
@@ -1103,7 +1103,7 @@ def laser_co2():
   </div>
 </section>
 
-{depoimentos(DEP_TODOS, "O que dizem sobre o <em>atendimento</em>")}
+{depoimentos(DEP_CLINICA, "O que dizem sobre o <em>atendimento</em>")}
 <section class="section deco deco--left" id="duvidas" style="--deco:url(../img/comp-11.webp)">
   <div class="wrap">
     <div class="head reveal"><span class="eyebrow">Perguntas frequentes</span><h2>Dúvidas sobre o <em>Laser de CO₂</em></h2></div>
@@ -1229,7 +1229,7 @@ def fios_aptos():
   </div>
 </section>
 
-{depoimentos(DEP_TODOS, "O que dizem sobre o <em>atendimento</em>")}
+{depoimentos(DEP_CLINICA, "O que dizem sobre o <em>atendimento</em>")}
 <section class="section deco deco--left" id="duvidas" style="--deco:url(../img/comp-11.webp)">
   <div class="wrap">
     <div class="head reveal"><span class="eyebrow">Perguntas frequentes</span><h2>Dúvidas sobre os <em>fios de sustentação</em></h2></div>
@@ -1354,7 +1354,7 @@ def unyque():
   </div>
 </section>
 
-{depoimentos(DEP_TODOS, "O que dizem sobre o <em>atendimento</em>")}
+{depoimentos(DEP_CLINICA, "O que dizem sobre o <em>atendimento</em>")}
 <section class="section deco deco--left" id="duvidas" style="--deco:url(../img/comp-11.webp)">
   <div class="wrap">
     <div class="head reveal"><span class="eyebrow">Perguntas frequentes</span><h2>Dúvidas sobre o <em>Unyque Pro</em></h2></div>
@@ -1481,7 +1481,7 @@ def tech_page(t):
   </div>
 </section>
 
-{depoimentos(DEP_TODOS, "O que dizem sobre o <em>atendimento</em>")}
+{depoimentos(DEP_LINEARZ + DEP_CLINICA if t["slug"] == "linear-z" else DEP_CLINICA, "Quem já fez o Linear Z <em>conta como foi</em>" if t["slug"] == "linear-z" else "O que dizem sobre o <em>atendimento</em>")}
 <section class="section deco deco--left" id="duvidas" style="--deco:url(../img/{pi[0]}.webp)">
   <div class="wrap">
     <div class="head reveal"><span class="eyebrow">Perguntas frequentes</span><h2>Dúvidas sobre <em>{full}</em></h2></div>
@@ -1704,7 +1704,7 @@ def pele_cabelo_lp():
   </div>
 </section>
 
-{depoimentos(DEP_TODOS, "O que dizem sobre o <em>atendimento</em>")}
+{depoimentos(DEP_CLINICA, "O que dizem sobre o <em>atendimento</em>")}
 <section class="section deco deco--left" id="duvidas" style="--deco:url(../img/comp-11.webp)">
   <div class="wrap">
     <div class="head reveal"><span class="eyebrow">Perguntas frequentes</span><h2>Dúvidas sobre a <em>consulta</em></h2></div>
