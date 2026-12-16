@@ -225,6 +225,65 @@ DEP_LINEARZ = [
 
 DEP_TODOS = DEP_CLINICA + DEP_LINEARZ
 
+# ---------------------------------------------------------------------------
+# DEPOIMENTOS DE EXEMPLO (PROVISÓRIOS): só para a página de demonstração.
+# Trocar pelos relatos reais das pacientes, com autorização, antes de publicar
+# no domínio. Enquanto forem exemplo, a legenda do card mostra "exemplo".
+# ---------------------------------------------------------------------------
+def _ex(trat, *txts):
+    return [(t, "Paciente", f"{trat} · exemplo") for t in txts]
+
+DEP_EX = {
+    "fotona": _ex("Fotona",
+        "Eu estava insegura com laser, mas a Dra. explicou cada etapa antes de começar. Me senti acompanhada do início ao fim.",
+        "Gostei de a sessão ter sido pensada para a minha pele, sem pressa. Consegui voltar para a rotina no mesmo dia.",
+        "A avaliação foi muito detalhada. Saí entendendo o que ia ser feito e por quê."),
+    "melasma": _ex("Melasma",
+        "Já tinha tentado de tudo por conta própria. Na consulta entendi o que piorava as minhas manchas e como cuidar no dia a dia.",
+        "A Dra. foi muito sincera sobre o melasma ser crônico e montou um plano com acompanhamento. Isso me deu tranquilidade.",
+        "Gostei das orientações de rotina e de protetor solar. Hoje sei o que fazer em casa entre as sessões."),
+    "ultraformer-mpt": _ex("Ultraformer MPT",
+        "Tinha receio do desconforto, mas a equipe me explicou tudo e ajustou o atendimento para mim.",
+        "O que mais gostei foi a avaliação do rosto antes de qualquer coisa. Nada foi feito no automático.",
+        "Atendimento pontual e muito cuidadoso. Voltei para o trabalho logo depois."),
+    "laser-co2-fracionado": _ex("Laser de CO₂",
+        "A Dra. foi muito clara sobre os dias de recuperação e me passou todas as orientações por escrito.",
+        "Me senti segura porque tudo foi planejado com antecedência, inclusive a data, para não atrapalhar minha agenda.",
+        "A equipe acompanhou minha recuperação pelo WhatsApp e respondeu todas as minhas dúvidas."),
+    "fios-aptos": _ex("Fios Aptos",
+        "Eu tinha medo de ficar artificial. A Dra. conversou muito comigo sobre o que eu queria preservar no meu rosto.",
+        "O procedimento foi tranquilo e as orientações do pós foram bem explicadas.",
+        "Gostei da honestidade na avaliação. Ela me disse exatamente o que os fios podiam e não podiam fazer."),
+    "unyque-pro": _ex("Unyque Pro",
+        "As sessões foram confortáveis e encaixaram bem na minha rotina corrida.",
+        "A avaliação do corpo foi muito cuidadosa, e o plano foi explicado sessão por sessão.",
+        "Ambiente acolhedor e equipe muito atenciosa em todas as visitas."),
+    "preenchimentos": _ex("Preenchimento",
+        "Meu medo era ficar com o rosto diferente. A Dra. priorizou a naturalidade o tempo todo.",
+        "Ela explicou as áreas, o produto e os cuidados depois. Me senti muito segura.",
+        "Gostei de a consulta ter sido sem pressa, com espaço para todas as minhas perguntas."),
+    "toxina-botulinica": _ex("Toxina botulínica",
+        "Queria continuar com as minhas expressões, e a Dra. entendeu isso desde a primeira conversa.",
+        "Aplicação rápida, orientações claras e retorno agendado para conferir tudo.",
+        "Era a minha primeira vez e fui muito bem acolhida. Ela explicou cada detalhe."),
+    "luz-intensa-pulsada": _ex("Luz Intensa Pulsada",
+        "A Dra. avaliou minha pele antes e me explicou os cuidados com o sol durante o tratamento.",
+        "Sessões rápidas e equipe muito atenciosa. Me senti confortável em todas.",
+        "Gostei de entender o porquê de cada etapa. Nada foi feito sem explicação."),
+    "laser-acroma": _ex("Laser Acroma",
+        "Fui muito bem orientada sobre o número de sessões e o intervalo entre elas.",
+        "A Dra. foi cuidadosa com a minha pele sensível e ajustou o tratamento para mim.",
+        "Atendimento acolhedor do início ao fim, com retorno para acompanhar."),
+    "pele-cabelo": _ex("Pele e cabelo",
+        "Estava preocupada com a queda de cabelo. A Dra. pediu exames e explicou a causa com calma.",
+        "Tratei a minha acne com acompanhamento de perto. Ela sempre ajustou o plano nas consultas de retorno.",
+        "Consulta sem pressa, com exame cuidadoso da pele e muita clareza nas orientações."),
+}
+
+def dep_pagina(chave):
+    """Depoimentos de uma página: os do tratamento primeiro, depois os reais sobre o atendimento."""
+    return DEP_EX.get(chave, []) + DEP_CLINICA
+
 def dores(P, img, w, h, alt, eyebrow, titulo, frases, ponte, msg):
     """Identificação: a paciente se reconhece nas próprias palavras."""
     lis = "".join(f'<li class="reveal"><span class="q">“</span>{f}</li>' for f in frases)
@@ -726,7 +785,7 @@ def fotona():
   </div>
 </section>
 
-{depoimentos(DEP_CLINICA, "O que dizem sobre o <em>atendimento</em>")}
+{depoimentos(dep_pagina("fotona"), "Quem já fez o Fotona <em>conta como foi</em>")}
 <section class="section deco deco--left" id="duvidas" style="--deco:url(../img/comp-6.webp)">
   <div class="wrap">
     <div class="head reveal"><span class="eyebrow">Perguntas frequentes</span><h2>Dúvidas sobre a <em>Fotona</em></h2></div>
@@ -851,7 +910,7 @@ def melasma():
   </div>
 </section>
 
-{depoimentos(DEP_CLINICA, "O que dizem sobre o <em>atendimento</em>")}
+{depoimentos(dep_pagina("melasma"), "Quem trata as manchas <em>conta como foi</em>")}
 <section class="section deco deco--left" id="duvidas" style="--deco:url(../img/comp-11.webp)">
   <div class="wrap">
     <div class="head reveal"><span class="eyebrow">Perguntas frequentes</span><h2>Dúvidas sobre <em>melasma e manchas</em></h2></div>
@@ -977,7 +1036,7 @@ def ultraformer():
   </div>
 </section>
 
-{depoimentos(DEP_CLINICA, "O que dizem sobre o <em>atendimento</em>")}
+{depoimentos(dep_pagina("ultraformer-mpt"), "Quem já fez o Ultraformer <em>conta como foi</em>")}
 <section class="section deco deco--left" id="duvidas" style="--deco:url(../img/comp-11.webp)">
   <div class="wrap">
     <div class="head reveal"><span class="eyebrow">Perguntas frequentes</span><h2>Dúvidas sobre o <em>Ultraformer MPT</em></h2></div>
@@ -1103,7 +1162,7 @@ def laser_co2():
   </div>
 </section>
 
-{depoimentos(DEP_CLINICA, "O que dizem sobre o <em>atendimento</em>")}
+{depoimentos(dep_pagina("laser-co2-fracionado"), "Quem já fez o laser de CO₂ <em>conta como foi</em>")}
 <section class="section deco deco--left" id="duvidas" style="--deco:url(../img/comp-11.webp)">
   <div class="wrap">
     <div class="head reveal"><span class="eyebrow">Perguntas frequentes</span><h2>Dúvidas sobre o <em>Laser de CO₂</em></h2></div>
@@ -1229,7 +1288,7 @@ def fios_aptos():
   </div>
 </section>
 
-{depoimentos(DEP_CLINICA, "O que dizem sobre o <em>atendimento</em>")}
+{depoimentos(dep_pagina("fios-aptos"), "Quem já fez os fios <em>conta como foi</em>")}
 <section class="section deco deco--left" id="duvidas" style="--deco:url(../img/comp-11.webp)">
   <div class="wrap">
     <div class="head reveal"><span class="eyebrow">Perguntas frequentes</span><h2>Dúvidas sobre os <em>fios de sustentação</em></h2></div>
@@ -1354,7 +1413,7 @@ def unyque():
   </div>
 </section>
 
-{depoimentos(DEP_CLINICA, "O que dizem sobre o <em>atendimento</em>")}
+{depoimentos(dep_pagina("unyque-pro"), "Quem já fez o Unyque Pro <em>conta como foi</em>")}
 <section class="section deco deco--left" id="duvidas" style="--deco:url(../img/comp-11.webp)">
   <div class="wrap">
     <div class="head reveal"><span class="eyebrow">Perguntas frequentes</span><h2>Dúvidas sobre o <em>Unyque Pro</em></h2></div>
@@ -1481,7 +1540,7 @@ def tech_page(t):
   </div>
 </section>
 
-{depoimentos(DEP_LINEARZ + DEP_CLINICA if t["slug"] == "linear-z" else DEP_CLINICA, "Quem já fez o Linear Z <em>conta como foi</em>" if t["slug"] == "linear-z" else "O que dizem sobre o <em>atendimento</em>")}
+{depoimentos(DEP_LINEARZ + DEP_CLINICA if t["slug"] == "linear-z" else dep_pagina(t["slug"]), "Quem já fez " + {"preenchimentos": "preenchimento", "toxina-botulinica": "toxina botulínica", "fios-aptos": "os Fios Aptos", "luz-intensa-pulsada": "a Luz Intensa Pulsada", "laser-acroma": "o laser Acroma", "laser-co2-fracionado": "o laser de CO₂"}.get(t["slug"], "o " + nm) + " <em>conta como foi</em>")}
 <section class="section deco deco--left" id="duvidas" style="--deco:url(../img/{pi[0]}.webp)">
   <div class="wrap">
     <div class="head reveal"><span class="eyebrow">Perguntas frequentes</span><h2>Dúvidas sobre <em>{full}</em></h2></div>
@@ -1585,7 +1644,7 @@ def pele_cabelo():
           ("Posso tratar pele e estética na mesma consulta?", "Sim. A Dra. Vanessa avalia a saúde da pele e, se for o caso, conversa sobre os cuidados estéticos.")])}
   </div>
 </section>
-{depoimentos(DEP_CLINICA, "O que dizem sobre o <em>atendimento</em>")}
+{depoimentos(dep_pagina("pele-cabelo"), "Quem já passou pela consulta <em>conta como foi</em>")}
 {cta(msg, 'Sua pele e seu cabelo <em>merecem atenção.</em>', 'Fale com a equipe pelo WhatsApp e agende a sua consulta com a Dra. Vanessa.')}
 """
     h += instagram(P)
@@ -1704,7 +1763,7 @@ def pele_cabelo_lp():
   </div>
 </section>
 
-{depoimentos(DEP_CLINICA, "O que dizem sobre o <em>atendimento</em>")}
+{depoimentos(dep_pagina("pele-cabelo"), "Quem já passou pela consulta <em>conta como foi</em>")}
 <section class="section deco deco--left" id="duvidas" style="--deco:url(../img/comp-11.webp)">
   <div class="wrap">
     <div class="head reveal"><span class="eyebrow">Perguntas frequentes</span><h2>Dúvidas sobre a <em>consulta</em></h2></div>
