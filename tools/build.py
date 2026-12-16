@@ -262,7 +262,7 @@ def virada(titulo, hoje, plano, deco=None, nota="Objetivos definidos em conjunto
 
 def pcards(P, items):
     """Cards com foto (imagens de composição). items: (img, posição, etiqueta, título, texto)."""
-    W = {"comp-1": (736, 987), "comp-2": (736, 736), "comp-3": (975, 1300), "comp-4": (975, 1300), "comp-5": (735, 916), "comp-6": (736, 1104), "comp-7": (729, 1300), "comp-8": (736, 1104), "comp-9": (735, 753), "comp-10": (736, 919), "comp-11": (404, 721)}
+    W = {"comp-1": (736, 987), "comp-2": (736, 736), "comp-3": (975, 1300), "comp-4": (975, 1300), "comp-5": (735, 916), "comp-6": (736, 1104), "comp-7": (729, 1300), "comp-8": (736, 1104), "comp-9": (735, 753), "comp-10": (736, 919), "comp-11": (404, 721), "comp-12": (731, 1300), "comp-13": (736, 977), "comp-14": (736, 1103), "comp-15": (736, 1108), "comp-16": (736, 1030), "comp-17": (736, 1104), "comp-18": (650, 900)}
     out = []
     for img, pos, tag, t, d in items:
         w, h = W[img]
@@ -573,9 +573,9 @@ def linearz():
 <section class="section" id="para-quem">
   <div class="wrap">
     <div class="head reveal"><span class="eyebrow">Para quem pode ser indicado</span><h2>Um plano desenhado para <em>o seu rosto</em></h2></div>
-    {pcards(P, [("comp-3", "center 30%", "Firmeza", "Perda de firmeza", "Para quem percebe o rosto menos sustentado."),
+    {pcards(P, [("comp-14", "center 30%", "Firmeza", "Perda de firmeza", "Para quem percebe o rosto menos sustentado."),
                 ("comp-1", "center 25%", "Volume", "Rosto mais fino", "Quando preservar o volume é prioridade."),
-                ("comp-10", "center 30%", "Agenda", "Rotina corrida", "Protocolos ágeis, que cabem na agenda."),
+                ("comp-15", "center 30%", "Agenda", "Rotina corrida", "Protocolos ágeis, que cabem na agenda."),
                 ("comp-5", "center 40%", "Conforto", "Receio de desconforto", "A sessão é pensada para ser confortável.")])}
     <p class="aviso reveal">Nem toda pessoa tem indicação para o procedimento. Contraindicações e alternativas são discutidas na avaliação.</p>
   </div>
@@ -804,8 +804,8 @@ def melasma():
     <div class="head reveal"><span class="eyebrow">O que tratamos</span><h2>Cada mancha tem uma <em>origem diferente</em></h2><p class="lead">Por isso o tratamento certo começa pelo diagnóstico.</p></div>
     {pcards(P, [("comp-1", "center 25%", "Rosto", "Melasma", "Manchas acastanhadas e simétricas no rosto, ligadas a hormônios, calor e sol."),
                 ("comp-8", "center 40%", "Sol", "Manchas solares", "Surgem do sol acumulado ao longo dos anos, no rosto, colo e mãos."),
-                ("comp-10", "center 30%", "Hormônios", "Manchas hormonais", "Aparecem com gravidez, anticoncepcional ou oscilações hormonais."),
-                ("comp-7", "center 35%", "Pele", "Pós-inflamatória", "Manchas que ficam depois de acne, feridas ou irritações da pele.")])}
+                ("comp-16", "center 30%", "Hormônios", "Manchas hormonais", "Aparecem com gravidez, anticoncepcional ou oscilações hormonais."),
+                ("comp-17", "center 30%", "Pele", "Pós-inflamatória", "Manchas que ficam depois de acne, feridas ou irritações da pele.")])}
   </div>
 </section>
 
@@ -930,8 +930,8 @@ def ultraformer():
     <div class="head reveal"><span class="eyebrow">Onde pode ser indicado</span><h2>Áreas que o <em>Ultraformer</em> trata</h2><p class="lead">A indicação depende da avaliação da sua pele e da sua queixa.</p></div>
     {pcards(P, [("comp-3", "center 30%", "Rosto", "Rosto", "Flacidez, contorno da mandíbula e região dos olhos."),
                 ("comp-11", "center 40%", "Pescoço", "Pescoço e papada", "Firmeza da pele do pescoço e definição do contorno."),
-                ("comp-1", "center 60%", "Colo", "Colo", "Qualidade e firmeza de uma área muito exposta ao sol."),
-                ("comp-8", "center 40%", "Corpo", "Corpo", "Flacidez corporal e gordura localizada, com ponteiras próprias.")])}
+                ("comp-12", "center 45%", "Colo", "Colo", "Qualidade e firmeza de uma área muito exposta ao sol."),
+                ("comp-18", "center 40%", "Corpo", "Corpo", "Flacidez corporal e gordura localizada, com ponteiras próprias.")])}
   </div>
 </section>
 
@@ -1055,9 +1055,9 @@ def laser_co2():
   <div class="wrap">
     <div class="head reveal"><span class="eyebrow">O que pode ser tratado</span><h2>Quando o <em>CO₂</em> pode ser indicado</h2><p class="lead">A indicação depende do tipo de pele, da queixa e do momento de vida.</p></div>
     {pcards(P, [("comp-9", "center 30%", "Acne", "Cicatrizes de acne", "Marcas deprimidas e irregulares que ficaram depois da acne."),
-                ("comp-10", "center 30%", "Textura", "Textura e poros", "Pele com relevo irregular e poros aparentes."),
-                ("comp-6", "center 25%", "Linhas", "Rugas finas", "Linhas finas e moderadas, como ao redor dos olhos e da boca."),
-                ("comp-3", "center 30%", "Cicatrizes", "Outras cicatrizes", "Algumas cicatrizes cirúrgicas ou de lesões antigas.")])}
+                ("comp-16", "center 30%", "Textura", "Textura e poros", "Pele com relevo irregular e poros aparentes."),
+                ("comp-15", "center 30%", "Linhas", "Rugas finas", "Linhas finas e moderadas, como ao redor dos olhos e da boca."),
+                ("comp-6", "center 25%", "Cicatrizes", "Outras cicatrizes", "Algumas cicatrizes cirúrgicas ou de lesões antigas.")])}
   </div>
 </section>
 
@@ -1181,7 +1181,7 @@ def fios_aptos():
   <div class="wrap">
     <div class="head reveal"><span class="eyebrow">Onde pode ser indicado</span><h2>Áreas tratadas com <em>fios</em></h2><p class="lead">A indicação depende do grau de flacidez e da avaliação do seu rosto.</p></div>
     {pcards(P, [("comp-3", "center 30%", "Rosto", "Terço médio", "Suporte às maçãs do rosto e ao sulco ao lado do nariz."),
-                ("comp-4", "center 45%", "Contorno", "Mandíbula", "Definição do contorno e da linha do maxilar."),
+                ("comp-14", "center 35%", "Contorno", "Mandíbula", "Definição do contorno e da linha do maxilar."),
                 ("comp-11", "center 40%", "Pescoço", "Pescoço", "Suporte à flacidez leve do pescoço."),
                 ("comp-10", "center 20%", "Olhar", "Sobrancelha", "Leve sustentação da cauda da sobrancelha.")])}
   </div>
@@ -1306,8 +1306,8 @@ def unyque():
 <section class="section" id="areas">
   <div class="wrap">
     <div class="head reveal"><span class="eyebrow">Onde pode ser indicado</span><h2>Áreas tratadas com o <em>Unyque Pro</em></h2><p class="lead">A indicação depende da avaliação da sua pele e do seu objetivo.</p></div>
-    {pcards(P, [("comp-8", "center 40%", "Corpo", "Corpo", "Abdômen, braços, coxas e glúteos: flacidez, gordura localizada e aspecto da celulite."),
-                ("comp-11", "center 40%", "Pescoço", "Pescoço e colo", "Firmeza da pele em áreas delicadas e muito expostas."),
+    {pcards(P, [("comp-13", "center 50%", "Corpo", "Corpo", "Abdômen, braços, coxas e glúteos: flacidez, gordura localizada e aspecto da celulite."),
+                ("comp-12", "center 45%", "Pescoço", "Pescoço e colo", "Firmeza da pele em áreas delicadas e muito expostas."),
                 ("comp-4", "center 40%", "Rosto", "Rosto e papada", "Firmeza e contorno com ponteiras próprias para o rosto.")])}
   </div>
 </section>
@@ -1626,7 +1626,7 @@ def pele_cabelo_lp():
 <section class="section" id="queixas">
   <div class="wrap">
     <div class="head reveal"><span class="eyebrow">O que tratamos</span><h2>Queixas mais comuns <em>no consultório</em></h2><p class="lead">Cada uma tem causas diferentes, e o tratamento depende do diagnóstico.</p></div>
-    {pcards(P, [("comp-7", "center 35%", "Pele", "Acne", "Na adolescência e na vida adulta, inclusive a acne hormonal."),
+    {pcards(P, [("comp-17", "center 30%", "Pele", "Acne", "Na adolescência e na vida adulta, inclusive a acne hormonal."),
                 ("comp-1", "center 25%", "Rosto", "Rosácea", "Vermelhidão, ardor e sensibilidade no rosto."),
                 ("comp-9", "center 30%", "Manchas", "Manchas", "Melasma, manchas de sol e manchas após a acne."),
                 ("comp-8", "center 40%", "Cabelo", "Queda de cabelo", "Investigação da causa da queda e do afinamento dos fios.")])}
