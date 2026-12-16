@@ -1574,9 +1574,143 @@ def pele_cabelo():
     h += footer(P, "../", [("../", "Início"), ("../#tecnologias", "Tecnologias"), ("#duvidas", "Dúvidas")], msg)
     write("pele-e-cabelo/index.html", h)
 
+def pele_cabelo_lp():
+    P = "../"
+    msg = "Olá! Gostaria de agendar uma consulta dermatológica de pele e cabelo com a Dra. Vanessa Barcellos."
+    links = [("#consulta-derm", "A consulta"), ("#queixas", "Queixas"), ("#como", "Como funciona"), ("#duvidas", "Dúvidas"), ("../", "Site principal")]
+    h = head(P, "Dermatologista em Campinas | Acne, queda de cabelo e doenças da pele — Dra. Vanessa Barcellos",
+             "Dermatologista em Campinas para acne, rosácea, manchas, dermatites e queda de cabelo. Consulta com diagnóstico cuidadoso e plano individual com a Dra. Vanessa Barcellos, no Cambuí.",
+             "dra-11-madeira", path="dermatologista-pele-e-cabelo/")
+    h += header(P, links, msg, "../")
+    h += f"""
+<main id="conteudo">
+
+<section class="hero hero--photo hero--lp">
+  <div class="hero-photo"><img src="{P}assets/img/dra-11-madeira.webp" srcset="{P}assets/img/dra-11-madeira-sm.webp 452w, {P}assets/img/dra-11-madeira.webp 1131w" sizes="(max-width: 1100px) 100vw, 56vw" width="1131" height="1600" alt="Retrato da Dra. Vanessa Barcellos" fetchpriority="high"></div>
+  <div class="wrap">
+    <div class="reveal">
+      <span class="eyebrow">Dermatologia clínica</span>
+      <h1>Dermatologista em Campinas <em>para pele e cabelo.</em></h1>
+      <p class="lead">Acne, manchas, irritações e queda de cabelo têm causa. A consulta começa por descobrir qual é a sua, para tratar com segurança.</p>
+      <div class="btn-row">{btn_wa(msg, 'Agendar consulta')}<a class="btn btn--ghost" href="#queixas">Ver queixas tratadas</a></div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+  <div class="pills">
+    {pill('target', 'Diagnóstico', 'a causa antes do tratamento')}
+    {pill('user', 'Escuta', 'tempo para entender a sua história')}
+    {pill('shield', 'Especialista SBD', 'dermatologista titulada')}
+    {pill('clock', 'Acompanhamento', 'retornos para ajustar o plano')}
+  </div>
+</div>
+
+<section class="section" id="consulta-derm">
+  <div class="wrap split">
+    <div class="reveal"><div class="frame" style="max-width:520px;margin-inline:auto"><div class="frame-in" style="aspect-ratio:1200/630"><img src="{P}assets/img/dra-10-mesa.webp" srcset="{P}assets/img/dra-10-mesa-sm.webp 640w, {P}assets/img/dra-10-mesa.webp 1200w" sizes="(max-width: 860px) 90vw, 520px" width="1200" height="630" loading="lazy" alt="Dra. Vanessa Barcellos no consultório"></div></div></div>
+    <div class="reveal">
+      <span class="eyebrow no-line">A consulta</span>
+      <h2>Uma consulta para <em>entender de verdade</em></h2>
+      <p class="lead">Mais de 25 anos de dermatologia clínica. Antes de indicar qualquer produto ou procedimento, a Dra. Vanessa investiga o que está por trás do sintoma.</p>
+      <ul class="ticks">
+        {tick('Exame da pele, do cabelo e do couro cabeludo')}
+        {tick('Pedido de exames quando a causa precisa ser investigada')}
+        {tick('Explicação clara do diagnóstico e do tratamento')}
+      </ul>
+      {btn_wa(msg, 'Quero agendar')}
+    </div>
+  </div>
+</section>
+{dores(P, "comp-10", 736, 919, "Imagem ilustrativa", "Você se reconhece?", "“Já tentei de tudo, e <em>nada resolve.</em>”",
+  ["A acne voltou depois de adulta e não melhora.", "Meu cabelo está caindo mais do que o normal.", "Minha pele vive irritada, vermelha ou coçando.", "Já usei vários produtos por indicação de internet."],
+  "Sintoma sem diagnóstico vira <em>tentativa e erro.</em>", msg)}
+{virada("Da dúvida a um <em>tratamento com direção</em>",
+  ["Produtos usados por conta própria", "Sintomas que vão e voltam", "Queda de cabelo sem explicação", "Insegurança com a aparência"],
+  ["Diagnóstico da causa", "Tratamento indicado para o seu caso", "Investigação da queda, quando necessário", "Acompanhamento até a pele se estabilizar"], deco="../img/comp-7.webp")}
+
+<section class="section" id="queixas">
+  <div class="wrap">
+    <div class="head reveal"><span class="eyebrow">O que tratamos</span><h2>Queixas mais comuns <em>no consultório</em></h2><p class="lead">Cada uma tem causas diferentes, e o tratamento depende do diagnóstico.</p></div>
+    <div class="grid grid--4">
+      {icard('sparkle', 'Acne', 'Na adolescência e na vida adulta, inclusive a acne hormonal.')}
+      {icard('heart', 'Rosácea', 'Vermelhidão, ardor e sensibilidade no rosto.')}
+      {icard('drop', 'Dermatites', 'Coceira, descamação e irritação da pele.')}
+      {icard('face', 'Manchas', 'Melasma, manchas de sol e manchas após a acne.')}
+    </div>
+    <div class="grid grid--4" style="margin-top:22px">
+      {icard('layers', 'Queda de cabelo', 'Investigação da causa da queda e do afinamento dos fios.')}
+      {icard('leaf', 'Couro cabeludo', 'Caspa, oleosidade, coceira e dermatite seborreica.')}
+      {icard('target', 'Pintas e lesões', 'Avaliação de pintas, especialmente as que mudaram.')}
+      {icard('shield', 'Outras doenças', 'Psoríase, vitiligo, urticária, micoses e verrugas.')}
+    </div>
+  </div>
+</section>
+
+<section class="section section--cream deco" id="como" style="--deco:url(../img/comp-9.webp)">
+  <div class="wrap">
+    <div class="head reveal"><span class="eyebrow">Como funciona</span><h2>Quatro etapas para <em>tratar a causa</em></h2><p class="lead">Um caminho claro, do primeiro sintoma ao acompanhamento.</p></div>
+    <div class="grid grid--4">
+      {icard('user', 'Escuta', 'Você conta o que sente, desde quando e o que já tentou.')}
+      {icard('target', 'Exame', 'Avaliação da pele, do cabelo e do couro cabeludo.')}
+      {icard('flask', 'Investigação', 'Exames complementares, quando a causa não é clara.')}
+      {icard('clock', 'Plano', 'Tratamento, cuidados em casa e retornos programados.')}
+    </div>
+  </div>
+</section>
+
+<section class="section section--dark" id="consulta">
+  <div class="wrap split split--rev">
+    <div class="reveal"><div class="frame" style="max-width:460px;margin-inline:auto"><div class="frame-in" style="aspect-ratio:1054/1492"><img src="{P}assets/img/dra-06-recepcao.webp" srcset="{P}assets/img/dra-06-recepcao-sm.webp 452w, {P}assets/img/dra-06-recepcao.webp 1054w" sizes="(max-width: 860px) 80vw, 460px" width="1054" height="1492" loading="lazy" alt="Dra. Vanessa Barcellos na clínica"></div></div></div>
+    <div class="reveal">
+      <span class="eyebrow no-line">Saúde antes da estética</span>
+      <h2>Pele saudável é a base de <em>todo cuidado.</em></h2>
+      <ul class="ticks">
+        {tick('Tratamento clínico das doenças da pele e do cabelo')}
+        {tick('Cuidados estéticos só quando a pele está pronta')}
+        {tick('Tecnologias da clínica indicadas quando fizerem sentido')}
+      </ul>
+      {btn_wa(msg, 'Agendar consulta', 'btn--light')}
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="head reveal"><span class="eyebrow">Passo a passo</span><h2>Agendar é <em>simples</em></h2></div>
+    {steps([("Agende", "Fale com a equipe pelo WhatsApp e escolha o horário."), ("Consulta", "A Dra. Vanessa avalia a pele, o cabelo e o histórico."), ("Tratamento", "Plano explicado, com cuidados e, se preciso, exames."), ("Retorno", "Reavaliação para ajustar o tratamento.")])}
+  </div>
+</section>
+
+<section class="section section--rose">
+  <div class="wrap">
+    <div class="head reveal"><span class="eyebrow">Onde acontece</span><h2>Consultório no <em>Cambuí, em Campinas</em></h2></div>
+    {strip(P, CLINIC_STRIP)}
+  </div>
+</section>
+
+{depoimentos(DEP_TODOS, "O que dizem sobre o <em>atendimento</em>")}
+<section class="section deco deco--left" id="duvidas" style="--deco:url(../img/comp-11.webp)">
+  <div class="wrap">
+    <div class="head reveal"><span class="eyebrow">Perguntas frequentes</span><h2>Dúvidas sobre a <em>consulta</em></h2></div>
+    {faq([("Preciso de encaminhamento?", "Não. Você pode agendar diretamente pelo WhatsApp."),
+          ("Acne em adulto tem tratamento?", "Sim. A acne adulta costuma ter causas hormonais, de rotina ou de produtos, e o tratamento é definido depois da avaliação."),
+          ("Queda de cabelo tem tratamento?", "Depende da causa. Por isso a investigação vem antes de qualquer indicação, às vezes com exames de sangue."),
+          ("A consulta inclui exame das pintas?", "A avaliação de pintas e lesões pode ser feita na consulta. Mudanças em uma pinta merecem atenção."),
+          ("Posso tratar pele e estética na mesma consulta?", "Sim. A Dra. Vanessa avalia a saúde da pele e, se for o caso, conversa sobre os cuidados estéticos.")])}
+  </div>
+</section>
+
+{cta(msg, 'Sua pele e seu cabelo <em>merecem um diagnóstico.</em>', 'Converse com a equipe pelo WhatsApp e agende a sua consulta com a Dra. Vanessa.')}
+"""
+    h += instagram(P)
+    h += footer(P, "../", [("../", "Site principal"), ("../melasma-e-manchas/", "Melasma e manchas"), ("#duvidas", "Dúvidas")], msg)
+    write("dermatologista-pele-e-cabelo/index.html", h)
+
+
 if __name__ == "__main__":
-    home(); linearz(); fotona(); melasma(); ultraformer(); laser_co2(); fios_aptos(); unyque(); pele_cabelo()
+    home(); linearz(); fotona(); melasma(); ultraformer(); laser_co2(); fios_aptos(); unyque(); pele_cabelo(); pele_cabelo_lp()
     for t in TECHS: tech_page(t)
-    urls = ["", "pele-e-cabelo/", "linear-z/", "fotona/", "melasma-e-manchas/", "ultraformer-mpt/", "laser-co2/", "fios-aptos/", "unyque-pro/"] + [f"tecnologias/{t['slug']}/" for t in TECHS]
+    urls = ["", "pele-e-cabelo/", "linear-z/", "fotona/", "melasma-e-manchas/", "ultraformer-mpt/", "laser-co2/", "fios-aptos/", "unyque-pro/", "dermatologista-pele-e-cabelo/"] + [f"tecnologias/{t['slug']}/" for t in TECHS]
     write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"  <url><loc>{SITE}{u}</loc></url>\n" for u in urls) + "</urlset>\n")
     write("robots.txt", f"User-agent: *\nAllow: /\nDisallow: /propostas/\n\nSitemap: {SITE}sitemap.xml\n")
