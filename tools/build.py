@@ -195,7 +195,7 @@ def tframe(img, w, h, word, alt, fill=False):
     return (f'<figure class="{cls} reveal"><div class="tframe-bg"><span class="tframe-word" aria-hidden="true">{word}</span></div>'
             f'<img src="{img}" width="{w}" height="{h}" loading="lazy" alt="{alt}"></figure>')
 
-def depoimentos(items, titulo, nota="Cada detalhe da clínica é pensado para que você se sinta acolhida e seja o centro do nosso cuidado."):
+def depoimentos(items, titulo, nota="Nosso compromisso é que você se sinta acolhida, ouvida e no centro de cada decisão sobre o seu cuidado."):
     def card(t, n, d, hidden=False):
         ah = ' aria-hidden="true"' if hidden else ''
         return (f'<figure class="quote"{ah}><span class="stars" aria-label="5 estrelas">★★★★★</span>'
@@ -228,10 +228,10 @@ DEP_TODOS = DEP_CLINICA + DEP_LINEARZ
 # ---------------------------------------------------------------------------
 # DEPOIMENTOS DE EXEMPLO (PROVISÓRIOS): só para a página de demonstração.
 # Trocar pelos relatos reais das pacientes, com autorização, antes de publicar
-# no domínio. Enquanto forem exemplo, a legenda do card mostra "exemplo".
+# no domínio. Enquanto houver exemplos, as páginas saem com noindex (não vão para o Google).
 # ---------------------------------------------------------------------------
 def _ex(trat, *txts):
-    return [(t, "Paciente", f"{trat} · exemplo") for t in txts]
+    return [(t, "Paciente", trat) for t in txts]
 
 DEP_EX = {
     "fotona": _ex("Fotona",
@@ -335,6 +335,8 @@ def write(path, html):
     full = os.path.normpath(os.path.join(ROOT, path))
     os.makedirs(os.path.dirname(full), exist_ok=True)
     with io.open(full, 'w', encoding='utf8', newline='\n') as f:
+        if any(DEP_EX.values()) and 'name="robots"' not in html:
+            html = html.replace('<meta name="viewport"', '<meta name="robots" content="noindex, nofollow">\n<meta name="viewport"', 1)
         f.write(html)
     print('ok', path, len(html))
 
@@ -1783,6 +1785,7 @@ def pele_cabelo_lp():
 
 
 if __name__ == "__main__":
+    if any(DEP_EX.values()): print('AVISO: há depoimentos de exemplo (DEP_EX). Trocar pelos reais antes de publicar no domínio.')
     home(); linearz(); fotona(); melasma(); ultraformer(); laser_co2(); fios_aptos(); unyque(); pele_cabelo(); pele_cabelo_lp()
     for t in TECHS: tech_page(t)
     urls = ["", "pele-e-cabelo/", "linear-z/", "fotona/", "melasma-e-manchas/", "ultraformer-mpt/", "laser-co2/", "fios-aptos/", "unyque-pro/", "dermatologista-pele-e-cabelo/"] + [f"tecnologias/{t['slug']}/" for t in TECHS]
