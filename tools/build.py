@@ -659,7 +659,7 @@ def fotona():
     </div>
   </div>
 </section>
-{dores(P, "comp-11", 404, 721, "Imagem ilustrativa", "Você se reconhece?", "“Não era pra estar <em>assim ainda.</em>”",
+{dores(P, "comp-10", 736, 919, "Imagem ilustrativa", "Você se reconhece?", "“Não era pra estar <em>assim ainda.</em>”",
   ["Algo mudou, e já não me sinto tão jovem quanto antes.", "Mesmo com cuidados diários, não vejo diferença.", "Minha pele perdeu viço, textura e firmeza.", "Me olho no espelho e não me reconheço."],
   "Existe um caminho, com a avaliação e o <em>protocolo certos.</em>", msg)}
 {virada("Uma pele que volta a <em>refletir como você se sente</em>",
@@ -722,7 +722,7 @@ def fotona():
 </section>
 
 {depoimentos(DEP_TODOS, "O que dizem sobre o <em>atendimento</em>")}
-<section class="section deco deco--left" id="duvidas" style="--deco:url(../img/comp-10.webp)">
+<section class="section deco deco--left" id="duvidas" style="--deco:url(../img/comp-6.webp)">
   <div class="wrap">
     <div class="head reveal"><span class="eyebrow">Perguntas frequentes</span><h2>Dúvidas sobre a <em>Fotona</em></h2></div>
     {faq([("O que é a Fotona?", "É uma plataforma de laser de alta performance usada em dermatologia e estética. Conforme o modo e o protocolo, pode ser aplicada para melhorar a qualidade da pele e estimular o colágeno."),
