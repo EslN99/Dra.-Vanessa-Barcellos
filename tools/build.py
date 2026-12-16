@@ -260,6 +260,15 @@ def virada(titulo, hoje, plano, deco=None, nota="Objetivos definidos em conjunto
 </section>
 """
 
+def pcards(P, items):
+    """Cards com foto (imagens de composição). items: (img, posição, etiqueta, título, texto)."""
+    W = {"comp-1": (736, 987), "comp-2": (736, 736), "comp-3": (975, 1300), "comp-4": (975, 1300), "comp-5": (735, 916), "comp-6": (736, 1104), "comp-7": (729, 1300), "comp-8": (736, 1104), "comp-9": (735, 753), "comp-10": (736, 919), "comp-11": (404, 721)}
+    out = []
+    for img, pos, tag, t, d in items:
+        w, h = W[img]
+        out.append(f'<div class="dev dev--static reveal"><div class="ph"><img src="{P}assets/img/{img}.webp" width="{w}" height="{h}" loading="lazy" alt="Imagem ilustrativa" style="object-position:{pos}"><span class="tag">{tag}</span></div><div class="tx"><h3>{t}</h3><p>{d}</p></div></div>')
+    return f'<div class="pgrid pgrid--{len(items)}">' + "".join(out) + '</div>'
+
 def tick(t):
     return f'<li>{ic("check")}<span>{t}</span></li>'
 
@@ -564,12 +573,10 @@ def linearz():
 <section class="section" id="para-quem">
   <div class="wrap">
     <div class="head reveal"><span class="eyebrow">Para quem pode ser indicado</span><h2>Um plano desenhado para <em>o seu rosto</em></h2></div>
-    <div class="grid grid--4">
-      {icard('face', 'Perda de firmeza', 'Para quem percebe o rosto menos sustentado.')}
-      {icard('layers', 'Rosto mais fino', 'Quando preservar o volume é prioridade.')}
-      {icard('clock', 'Rotina corrida', 'Protocolos ágeis, que cabem na agenda.')}
-      {icard('heart', 'Receio de desconforto', 'A sessão é pensada para ser confortável.')}
-    </div>
+    {pcards(P, [("comp-3", "center 30%", "Firmeza", "Perda de firmeza", "Para quem percebe o rosto menos sustentado."),
+                ("comp-1", "center 25%", "Volume", "Rosto mais fino", "Quando preservar o volume é prioridade."),
+                ("comp-10", "center 30%", "Agenda", "Rotina corrida", "Protocolos ágeis, que cabem na agenda."),
+                ("comp-5", "center 40%", "Conforto", "Receio de desconforto", "A sessão é pensada para ser confortável.")])}
     <p class="aviso reveal">Nem toda pessoa tem indicação para o procedimento. Contraindicações e alternativas são discutidas na avaliação.</p>
   </div>
 </section>
@@ -670,11 +677,9 @@ def fotona():
 <section class="section" id="frentes">
   <div class="wrap">
     <div class="head reveal"><span class="eyebrow">Frentes de tratamento</span><h2>Um laser, <em>protocolos diferentes</em></h2><p class="lead">O ideal depende do seu tipo de pele, da sua queixa e do seu momento.</p></div>
-    <div class="dev-grid">
-      <div class="dev dev--static reveal"><div class="ph"><img src="{P}assets/img/comp-3.webp" width="975" height="1300" loading="lazy" alt="Ilustração de firmeza e contorno do rosto" style="object-position:center 30%"><span class="tag">Rosto e pescoço</span></div><div class="tx"><h3>Firmeza e contorno</h3><p>Estímulo de colágeno para sustentação, com foco em preservar os traços.</p></div></div>
-      <div class="dev dev--static reveal"><div class="ph"><img src="{P}assets/img/comp-7.webp" width="729" height="1300" loading="lazy" alt="Ilustração de pele com textura uniforme" style="object-position:center 30%"><span class="tag">Pele</span></div><div class="tx"><h3>Qualidade da pele</h3><p>Abordagem para textura, poros e viço, ao longo do tempo.</p></div></div>
-      <div class="dev dev--static reveal"><div class="ph"><img src="{P}assets/img/comp-8.webp" width="736" height="1104" loading="lazy" alt="Ilustração de bem-estar e acolhimento" style="object-position:center 40%"><span class="tag">Sigilo e acolhimento</span></div><div class="tx"><h3>Fotona íntimo</h3><p>Tecnologia aplicada à saúde e à estética íntima, com indicação em consulta.</p></div></div>
-    </div>
+    {pcards(P, [("comp-3", "center 30%", "Rosto e pescoço", "Firmeza e contorno", "Estímulo de colágeno para sustentação, com foco em preservar os traços."),
+                ("comp-7", "center 30%", "Pele", "Qualidade da pele", "Abordagem para textura, poros e viço, ao longo do tempo."),
+                ("comp-8", "center 40%", "Sigilo e acolhimento", "Fotona íntimo", "Tecnologia aplicada à saúde e à estética íntima, com indicação em consulta.")])}
     <p class="aviso reveal">Cada frente tem indicações e contraindicações próprias. A Dra. Vanessa explica, na avaliação, o que é adequado ao seu caso.</p>
   </div>
 </section>
@@ -797,12 +802,10 @@ def melasma():
 <section class="section" id="manchas">
   <div class="wrap">
     <div class="head reveal"><span class="eyebrow">O que tratamos</span><h2>Cada mancha tem uma <em>origem diferente</em></h2><p class="lead">Por isso o tratamento certo começa pelo diagnóstico.</p></div>
-    <div class="grid grid--4">
-      {icard('face', 'Melasma', 'Manchas acastanhadas e simétricas no rosto, ligadas a hormônios, calor e sol.')}
-      {icard('sparkle', 'Manchas solares', 'Surgem do sol acumulado ao longo dos anos, no rosto, colo e mãos.')}
-      {icard('heart', 'Manchas hormonais', 'Aparecem com gravidez, anticoncepcional ou oscilações hormonais.')}
-      {icard('drop', 'Pós-inflamatória', 'Manchas que ficam depois de acne, feridas ou irritações da pele.')}
-    </div>
+    {pcards(P, [("comp-1", "center 25%", "Rosto", "Melasma", "Manchas acastanhadas e simétricas no rosto, ligadas a hormônios, calor e sol."),
+                ("comp-8", "center 40%", "Sol", "Manchas solares", "Surgem do sol acumulado ao longo dos anos, no rosto, colo e mãos."),
+                ("comp-10", "center 30%", "Hormônios", "Manchas hormonais", "Aparecem com gravidez, anticoncepcional ou oscilações hormonais."),
+                ("comp-7", "center 35%", "Pele", "Pós-inflamatória", "Manchas que ficam depois de acne, feridas ou irritações da pele.")])}
   </div>
 </section>
 
@@ -925,12 +928,10 @@ def ultraformer():
 <section class="section" id="areas">
   <div class="wrap">
     <div class="head reveal"><span class="eyebrow">Onde pode ser indicado</span><h2>Áreas que o <em>Ultraformer</em> trata</h2><p class="lead">A indicação depende da avaliação da sua pele e da sua queixa.</p></div>
-    <div class="grid grid--4">
-      {icard('face', 'Rosto', 'Flacidez, contorno da mandíbula e região dos olhos.')}
-      {icard('layers', 'Pescoço e papada', 'Firmeza da pele do pescoço e definição do contorno.')}
-      {icard('sparkle', 'Colo', 'Qualidade e firmeza de uma área muito exposta ao sol.')}
-      {icard('target', 'Corpo', 'Flacidez corporal e gordura localizada, com ponteiras próprias.')}
-    </div>
+    {pcards(P, [("comp-3", "center 30%", "Rosto", "Rosto", "Flacidez, contorno da mandíbula e região dos olhos."),
+                ("comp-11", "center 40%", "Pescoço", "Pescoço e papada", "Firmeza da pele do pescoço e definição do contorno."),
+                ("comp-1", "center 60%", "Colo", "Colo", "Qualidade e firmeza de uma área muito exposta ao sol."),
+                ("comp-8", "center 40%", "Corpo", "Corpo", "Flacidez corporal e gordura localizada, com ponteiras próprias.")])}
   </div>
 </section>
 
@@ -1053,12 +1054,10 @@ def laser_co2():
 <section class="section" id="indicacoes">
   <div class="wrap">
     <div class="head reveal"><span class="eyebrow">O que pode ser tratado</span><h2>Quando o <em>CO₂</em> pode ser indicado</h2><p class="lead">A indicação depende do tipo de pele, da queixa e do momento de vida.</p></div>
-    <div class="grid grid--4">
-      {icard('sparkle', 'Cicatrizes de acne', 'Marcas deprimidas e irregulares que ficaram depois da acne.')}
-      {icard('layers', 'Textura e poros', 'Pele com relevo irregular e poros aparentes.')}
-      {icard('face', 'Rugas finas', 'Linhas finas e moderadas, como ao redor dos olhos e da boca.')}
-      {icard('target', 'Outras cicatrizes', 'Algumas cicatrizes cirúrgicas ou de lesões antigas.')}
-    </div>
+    {pcards(P, [("comp-9", "center 30%", "Acne", "Cicatrizes de acne", "Marcas deprimidas e irregulares que ficaram depois da acne."),
+                ("comp-10", "center 30%", "Textura", "Textura e poros", "Pele com relevo irregular e poros aparentes."),
+                ("comp-6", "center 25%", "Linhas", "Rugas finas", "Linhas finas e moderadas, como ao redor dos olhos e da boca."),
+                ("comp-3", "center 30%", "Cicatrizes", "Outras cicatrizes", "Algumas cicatrizes cirúrgicas ou de lesões antigas.")])}
   </div>
 </section>
 
@@ -1181,12 +1180,10 @@ def fios_aptos():
 <section class="section" id="areas">
   <div class="wrap">
     <div class="head reveal"><span class="eyebrow">Onde pode ser indicado</span><h2>Áreas tratadas com <em>fios</em></h2><p class="lead">A indicação depende do grau de flacidez e da avaliação do seu rosto.</p></div>
-    <div class="grid grid--4">
-      {icard('face', 'Terço médio', 'Suporte às maçãs do rosto e ao sulco ao lado do nariz.')}
-      {icard('target', 'Mandíbula', 'Definição do contorno e da linha do maxilar.')}
-      {icard('layers', 'Pescoço', 'Suporte à flacidez leve do pescoço.')}
-      {icard('sparkle', 'Sobrancelha', 'Leve sustentação da cauda da sobrancelha.')}
-    </div>
+    {pcards(P, [("comp-3", "center 30%", "Rosto", "Terço médio", "Suporte às maçãs do rosto e ao sulco ao lado do nariz."),
+                ("comp-4", "center 45%", "Contorno", "Mandíbula", "Definição do contorno e da linha do maxilar."),
+                ("comp-11", "center 40%", "Pescoço", "Pescoço", "Suporte à flacidez leve do pescoço."),
+                ("comp-10", "center 20%", "Olhar", "Sobrancelha", "Leve sustentação da cauda da sobrancelha.")])}
   </div>
 </section>
 
@@ -1309,12 +1306,9 @@ def unyque():
 <section class="section" id="areas">
   <div class="wrap">
     <div class="head reveal"><span class="eyebrow">Onde pode ser indicado</span><h2>Áreas tratadas com o <em>Unyque Pro</em></h2><p class="lead">A indicação depende da avaliação da sua pele e do seu objetivo.</p></div>
-    <div class="grid grid--4">
-      {icard('layers', 'Abdômen', 'Flacidez e gordura localizada da região abdominal.')}
-      {icard('target', 'Braços e coxas', 'Firmeza da pele em áreas que tendem à flacidez.')}
-      {icard('sparkle', 'Glúteos', 'Contorno e aspecto da celulite, conforme a avaliação.')}
-      {icard('face', 'Rosto e papada', 'Firmeza e contorno com ponteiras próprias para o rosto.')}
-    </div>
+    {pcards(P, [("comp-8", "center 40%", "Corpo", "Corpo", "Abdômen, braços, coxas e glúteos: flacidez, gordura localizada e aspecto da celulite."),
+                ("comp-11", "center 40%", "Pescoço", "Pescoço e colo", "Firmeza da pele em áreas delicadas e muito expostas."),
+                ("comp-4", "center 40%", "Rosto", "Rosto e papada", "Firmeza e contorno com ponteiras próprias para o rosto.")])}
   </div>
 </section>
 
@@ -1632,14 +1626,12 @@ def pele_cabelo_lp():
 <section class="section" id="queixas">
   <div class="wrap">
     <div class="head reveal"><span class="eyebrow">O que tratamos</span><h2>Queixas mais comuns <em>no consultório</em></h2><p class="lead">Cada uma tem causas diferentes, e o tratamento depende do diagnóstico.</p></div>
-    <div class="grid grid--4">
-      {icard('sparkle', 'Acne', 'Na adolescência e na vida adulta, inclusive a acne hormonal.')}
-      {icard('heart', 'Rosácea', 'Vermelhidão, ardor e sensibilidade no rosto.')}
-      {icard('drop', 'Dermatites', 'Coceira, descamação e irritação da pele.')}
-      {icard('face', 'Manchas', 'Melasma, manchas de sol e manchas após a acne.')}
-    </div>
+    {pcards(P, [("comp-7", "center 35%", "Pele", "Acne", "Na adolescência e na vida adulta, inclusive a acne hormonal."),
+                ("comp-1", "center 25%", "Rosto", "Rosácea", "Vermelhidão, ardor e sensibilidade no rosto."),
+                ("comp-9", "center 30%", "Manchas", "Manchas", "Melasma, manchas de sol e manchas após a acne."),
+                ("comp-8", "center 40%", "Cabelo", "Queda de cabelo", "Investigação da causa da queda e do afinamento dos fios.")])}
     <div class="grid grid--4" style="margin-top:22px">
-      {icard('layers', 'Queda de cabelo', 'Investigação da causa da queda e do afinamento dos fios.')}
+      {icard('drop', 'Dermatites', 'Coceira, descamação e irritação da pele.')}
       {icard('leaf', 'Couro cabeludo', 'Caspa, oleosidade, coceira e dermatite seborreica.')}
       {icard('target', 'Pintas e lesões', 'Avaliação de pintas, especialmente as que mudaram.')}
       {icard('shield', 'Outras doenças', 'Psoríase, vitiligo, urticária, micoses e verrugas.')}

@@ -684,3 +684,36 @@ a.tcard:hover .go .ic { transform: translateX(5px); }
 .derm-band .go { display: inline-flex; align-items: center; gap: 10px; white-space: nowrap; }
 .derm-band .go svg { width: 18px; height: 18px; }
 .tframe--blend img[src*="tc-aptos"] { left: 6%; width: 68%; object-position: center 58%; -webkit-mask-image: none; mask-image: none; }
+
+/* Cards com foto das LPs: colunas que dividem os cards por igual, e no celular viram cards horizontais */
+.pgrid { display: grid; gap: clamp(14px, 2vw, 24px); grid-template-columns: repeat(3, 1fr); }
+.pgrid--4 { grid-template-columns: repeat(4, 1fr); }
+.pgrid--2 { grid-template-columns: repeat(2, 1fr); }
+.pgrid .dev .ph { aspect-ratio: 4/4.8; }
+.pgrid--4 .dev h3 { font-size: 1.45rem; }
+@media (max-width: 1100px) {
+  .pgrid--4 { grid-template-columns: repeat(2, 1fr); max-width: 760px; margin-inline: auto; }
+  .pgrid--4 .dev .ph { aspect-ratio: 4/3.6; }
+}
+@media (max-width: 900px) {
+  .pgrid--3 { grid-template-columns: 1fr; max-width: 620px; margin-inline: auto; }
+  .pgrid--3 .dev { flex-direction: row; }
+  .pgrid--3 .dev .ph { flex: 0 0 40%; aspect-ratio: auto; min-height: 180px; }
+}
+@media (max-width: 600px) {
+  .pgrid, .pgrid--4, .pgrid--2 { grid-template-columns: 1fr; gap: 12px; }
+  .pgrid .dev { flex-direction: row; }
+  .pgrid .dev .ph { flex: 0 0 38%; aspect-ratio: auto; min-height: 150px; }
+  .pgrid .dev .tx { padding: 16px 16px 18px; gap: 4px; justify-content: center; }
+  .pgrid .dev h3, .pgrid--4 .dev h3 { font-size: 1.25rem; }
+  .pgrid .dev p { font-size: .88rem; }
+  .pgrid .dev .tag { left: 8px; top: 8px; font-size: .56rem; letter-spacing: .14em; padding: 5px 8px; }
+}
+@media (max-width: 900px) {
+  .pgrid--3 .dev .ph img { position: absolute; inset: 0; }
+  .pgrid--3 .dev .ph { min-height: 220px; }
+}
+@media (max-width: 600px) {
+  .pgrid .dev .ph img { position: absolute; inset: 0; }
+  .pgrid .dev .ph { min-height: 168px; }
+}
