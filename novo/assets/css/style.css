@@ -717,3 +717,4 @@ a.tcard:hover .go .ic { transform: translateX(5px); }
   .pgrid .dev .ph img { position: absolute; inset: 0; }
   .pgrid .dev .ph { min-height: 168px; }
 }
+.cab-note { margin-top: 1.2rem; font-size: .95rem; color: var(--ink-soft); max-width: 52ch; }

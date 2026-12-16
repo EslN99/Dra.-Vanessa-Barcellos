@@ -262,7 +262,7 @@ def virada(titulo, hoje, plano, deco=None, nota="Objetivos definidos em conjunto
 
 def pcards(P, items):
     """Cards com foto (imagens de composição). items: (img, posição, etiqueta, título, texto)."""
-    W = {"comp-1": (736, 987), "comp-2": (736, 736), "comp-3": (975, 1300), "comp-4": (975, 1300), "comp-5": (735, 916), "comp-6": (736, 1104), "comp-7": (729, 1300), "comp-8": (736, 1104), "comp-9": (735, 753), "comp-10": (736, 919), "comp-11": (404, 721), "comp-12": (731, 1300), "comp-13": (736, 977), "comp-14": (736, 1103), "comp-15": (736, 1108), "comp-16": (736, 1030), "comp-17": (736, 1104), "comp-18": (650, 900)}
+    W = {"comp-1": (736, 987), "comp-2": (736, 736), "comp-3": (975, 1300), "comp-4": (975, 1300), "comp-5": (735, 916), "comp-6": (736, 1104), "comp-7": (729, 1300), "comp-8": (736, 1104), "comp-9": (735, 753), "comp-10": (736, 919), "comp-11": (404, 721), "comp-12": (731, 1300), "comp-13": (736, 977), "comp-14": (736, 1103), "comp-15": (736, 1108), "comp-16": (736, 1030), "comp-17": (736, 1104), "comp-18": (650, 900), "cabelo-1": (736, 1104), "cabelo-2": (675, 1200), "cabelo-3": (735, 1110)}
     out = []
     for img, pos, tag, t, d in items:
         w, h = W[img]
@@ -1538,10 +1538,33 @@ def pele_cabelo():
   </div>
 </section>
 
-<section class="section section--cream deco deco--left" id="cabelo" style="--deco:url(../img/comp-8.webp)">
-  <div class="wrap">
-    <div class="head reveal"><span class="eyebrow">Cabelo e couro cabeludo</span><h2>Quando o cabelo <em>dá sinais</em></h2><p class="lead">Queda e alterações do couro cabeludo têm causas diferentes, e a investigação orienta o tratamento.</p></div>
-    <div class="chips chips--center reveal">{chips_c}</div>
+<section class="section section--cream" id="cabelo">
+  <div class="wrap split">
+    {framed(P, ("cabelo-3", 735, 1110), "Imagem ilustrativa de cabelo saudável", maxh=560)}
+    <div class="reveal">
+      <span class="eyebrow no-line">Cabelo e couro cabeludo</span>
+      <h2>Quando o cabelo <em>dá sinais</em></h2>
+      <p class="lead">Queda e alterações do couro cabeludo têm causas diferentes, e a investigação orienta o tratamento.</p>
+      <div class="chips">{chips_c}</div>
+      <p class="cab-note">A queda pode estar ligada a hormônios, nutrição, estresse, genética ou doenças do couro cabeludo. Por isso a consulta pode incluir exames de sangue antes de definir o tratamento.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap split split--rev">
+    {framed(P, ("cabelo-2", 675, 1200), "Imagem ilustrativa de cabelo", maxh=540)}
+    <div class="reveal">
+      <span class="eyebrow no-line">Queda de cabelo</span>
+      <h2>Cair cabelo todo dia é normal. <em>Até certo ponto.</em></h2>
+      <p class="lead">Perder alguns fios por dia faz parte do ciclo do cabelo. Vale procurar a dermatologista quando:</p>
+      <ul class="ticks">
+        {tick('a queda aumenta de repente ou dura mais de alguns meses')}
+        {tick('o volume diminui ou aparecem falhas no couro cabeludo')}
+        {tick('há coceira, dor, descamação ou vermelhidão')}
+      </ul>
+      {btn_wa(msg, 'Agendar consulta')}
+    </div>
   </div>
 </section>
 
@@ -1629,13 +1652,11 @@ def pele_cabelo_lp():
     {pcards(P, [("comp-17", "center 30%", "Pele", "Acne", "Na adolescência e na vida adulta, inclusive a acne hormonal."),
                 ("comp-1", "center 25%", "Rosto", "Rosácea", "Vermelhidão, ardor e sensibilidade no rosto."),
                 ("comp-9", "center 30%", "Manchas", "Manchas", "Melasma, manchas de sol e manchas após a acne."),
-                ("comp-8", "center 40%", "Cabelo", "Queda de cabelo", "Investigação da causa da queda e do afinamento dos fios.")])}
-    <div class="grid grid--4" style="margin-top:22px">
-      {icard('drop', 'Dermatites', 'Coceira, descamação e irritação da pele.')}
-      {icard('leaf', 'Couro cabeludo', 'Caspa, oleosidade, coceira e dermatite seborreica.')}
-      {icard('target', 'Pintas e lesões', 'Avaliação de pintas, especialmente as que mudaram.')}
-      {icard('shield', 'Outras doenças', 'Psoríase, vitiligo, urticária, micoses e verrugas.')}
-    </div>
+                ("cabelo-1", "center 35%", "Cabelo", "Queda de cabelo", "Investigação da causa da queda e do afinamento dos fios.")])}
+    <div style="margin-top:22px">{pcards(P, [("cabelo-3", "center 30%", "Cabelo", "Couro cabeludo", "Caspa, oleosidade, coceira e dermatite seborreica."),
+                ("comp-6", "center 25%", "Pele", "Dermatites", "Coceira, descamação e irritação da pele."),
+                ("comp-12", "center 40%", "Prevenção", "Pintas e lesões", "Avaliação de pintas, especialmente as que mudaram."),
+                ("comp-13", "center 50%", "Pele", "Outras doenças", "Psoríase, vitiligo, urticária, micoses e verrugas.")])}</div>
   </div>
 </section>
 
