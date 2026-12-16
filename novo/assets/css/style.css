@@ -729,3 +729,13 @@ a.tcard:hover .go .ic { transform: translateX(5px); }
 .section--dark .quote figcaption { color: #6f5856; border-top-color: rgba(150,98,95,.28); }
 .section--dark .quote figcaption b { color: var(--ink); }
 .section--dark .micro { color: rgba(250,244,240,.82); }
+
+/* LPs no computador: corta o excesso acima da cabeça (teto, parede) na proporção certa de cada foto.
+   --t = fração da altura da foto escondida no alto. Sem ampliar a imagem. */
+@media (min-width: 1101px) {
+  .hero--lp .hero-photo { overflow: hidden; }
+  .hero--lp .hero-photo img { height: auto; min-height: calc(100% / (1 - var(--t, 0))); object-position: 50% 0%;
+    transform: translateY(calc(var(--t, 0) * -100%)); }
+}
+/* LPs no celular: ajuste fino do enquadramento por foto */
+@media (max-width: 1100px) { .hero--lp .hero-photo img { object-position: 50% var(--my, 18%); } }

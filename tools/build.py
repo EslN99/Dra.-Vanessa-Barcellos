@@ -1134,7 +1134,7 @@ def fios_aptos():
 <main id="conteudo">
 
 <section class="hero hero--photo hero--lp">
-  <div class="hero-photo"><img src="{P}assets/img/dra-12-cortina.webp" srcset="{P}assets/img/dra-12-cortina-sm.webp 452w, {P}assets/img/dra-12-cortina.webp 1131w" sizes="(max-width: 1100px) 100vw, 56vw" width="1131" height="1600" alt="Retrato da Dra. Vanessa Barcellos" fetchpriority="high"></div>
+  <div class="hero-photo"><img src="{P}assets/img/dra-12-cortina.webp" style="--t:.14" srcset="{P}assets/img/dra-12-cortina-sm.webp 452w, {P}assets/img/dra-12-cortina.webp 1131w" sizes="(max-width: 1100px) 100vw, 56vw" width="1131" height="1600" alt="Retrato da Dra. Vanessa Barcellos" fetchpriority="high"></div>
   <div class="wrap">
     <div class="reveal">
       <span class="eyebrow">Fios de sustentação</span>
@@ -1260,7 +1260,7 @@ def unyque():
 <main id="conteudo">
 
 <section class="hero hero--photo hero--lp">
-  <div class="hero-photo"><img src="{P}assets/img/dra-07-recepcao-corpo.webp" srcset="{P}assets/img/dra-07-recepcao-corpo-sm.webp 452w, {P}assets/img/dra-07-recepcao-corpo.webp 1054w" sizes="(max-width: 1100px) 100vw, 56vw" width="1054" height="1492" alt="Retrato da Dra. Vanessa Barcellos" fetchpriority="high"></div>
+  <div class="hero-photo"><img src="{P}assets/img/dra-07-recepcao-corpo.webp" style="--t:.22;--my:100%" srcset="{P}assets/img/dra-07-recepcao-corpo-sm.webp 452w, {P}assets/img/dra-07-recepcao-corpo.webp 1054w" sizes="(max-width: 1100px) 100vw, 56vw" width="1054" height="1492" alt="Retrato da Dra. Vanessa Barcellos" fetchpriority="high"></div>
   <div class="wrap">
     <div class="reveal">
       <span class="eyebrow">Contorno corporal</span>
@@ -1605,7 +1605,7 @@ def pele_cabelo_lp():
 <main id="conteudo">
 
 <section class="hero hero--photo hero--lp">
-  <div class="hero-photo"><img src="{P}assets/img/dra-11-madeira.webp" srcset="{P}assets/img/dra-11-madeira-sm.webp 452w, {P}assets/img/dra-11-madeira.webp 1131w" sizes="(max-width: 1100px) 100vw, 56vw" width="1131" height="1600" alt="Retrato da Dra. Vanessa Barcellos" fetchpriority="high"></div>
+  <div class="hero-photo"><img src="{P}assets/img/dra-11-madeira.webp" style="--t:.13" srcset="{P}assets/img/dra-11-madeira-sm.webp 452w, {P}assets/img/dra-11-madeira.webp 1131w" sizes="(max-width: 1100px) 100vw, 56vw" width="1131" height="1600" alt="Retrato da Dra. Vanessa Barcellos" fetchpriority="high"></div>
   <div class="wrap">
     <div class="reveal">
       <span class="eyebrow">Dermatologia clínica</span>
