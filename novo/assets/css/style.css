@@ -720,3 +720,12 @@ a.tcard:hover .go .ic { transform: translateX(5px); }
 .cab-note { margin-top: 1.2rem; font-size: .95rem; color: var(--ink-soft); max-width: 52ch; }
 /* Página de apoio Pele e cabelo: no celular, "Você se reconhece?" começa pelo texto (evita duas fotos seguidas) */
 @media (max-width: 860px) { .pain--txt-first .split > :first-child { order: 2; } }
+
+/* Depoimentos com mais contraste: card claro e sólido sobre o fundo cacau, texto escuro */
+.section--dark .quote { background: var(--cream); border-color: rgba(211,170,165,.55); box-shadow: 0 24px 40px -28px rgba(0,0,0,.55); }
+.section--dark .quote::before { color: var(--rose-300); }
+.section--dark .quote .stars { color: var(--rose-700); }
+.section--dark .quote blockquote { color: var(--ink); font-size: 1.16rem; }
+.section--dark .quote figcaption { color: #6f5856; border-top-color: rgba(150,98,95,.28); }
+.section--dark .quote figcaption b { color: var(--ink); }
+.section--dark .micro { color: rgba(250,244,240,.82); }
