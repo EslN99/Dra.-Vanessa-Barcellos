@@ -2032,9 +2032,9 @@ LP_NOVAS = [
 
 if __name__ == "__main__":
     if any(DEP_EX.values()): print('AVISO: há depoimentos de exemplo (DEP_EX). Trocar pelos reais antes de publicar no domínio.')
-    home(); linearz(); fotona(); melasma(); ultraformer(); laser_co2(); fios_aptos(); unyque(); pele_cabelo(); pele_cabelo_lp()
+    home(); linearz(); fotona(); melasma(); laser_co2(); fios_aptos(); unyque(); pele_cabelo(); pele_cabelo_lp()
     for c in LP_NOVAS: lp_tech(c)
     for t in TECHS: tech_page(t)
-    urls = ["", "pele-e-cabelo/", "linear-z/", "fotona/", "melasma-e-manchas/", "ultraformer-mpt/", "laser-co2/", "fios-aptos/", "unyque-pro/", "dermatologista-pele-e-cabelo/", "cmslim/", "perfection-mode/", "virtue-rf/"] + [f"tecnologias/{t['slug']}/" for t in TECHS]
+    urls = ["", "pele-e-cabelo/", "linear-z/", "fotona/", "melasma-e-manchas/", "laser-co2/", "fios-aptos/", "unyque-pro/", "dermatologista-pele-e-cabelo/", "cmslim/", "perfection-mode/", "virtue-rf/"] + [f"tecnologias/{t['slug']}/" for t in TECHS]
     write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"  <url><loc>{SITE}{u}</loc></url>\n" for u in urls) + "</urlset>\n")
     write("robots.txt", f"User-agent: *\nAllow: /\nDisallow: /propostas/\n\nSitemap: {SITE}sitemap.xml\n")
