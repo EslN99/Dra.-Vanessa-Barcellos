@@ -274,6 +274,18 @@ DEP_EX = {
         "Fui muito bem orientada sobre o número de sessões e o intervalo entre elas.",
         "A Dra. foi cuidadosa com a minha pele sensível e ajustou o tratamento para mim.",
         "Atendimento acolhedor do início ao fim, com retorno para acompanhar."),
+    "cmslim": _ex("CMSlim",
+        "Faço academia, mas sentia falta de firmeza no abdômen. As sessões foram tranquilas e couberam no meu horário de almoço.",
+        "A Dra. explicou que não era para emagrecer, e sim para o tônus. Gostei da sinceridade desde a avaliação.",
+        "A sensação das contrações é diferente no começo, mas a equipe ajustou tudo para mim."),
+    "perfection-mode": _ex("Perfection Mode",
+        "Queria algo sem agulhas para a flacidez do rosto. A sessão foi confortável e voltei ao trabalho no mesmo dia.",
+        "A Dra. avaliou o rosto e o abdômen e montou um plano por etapas. Me senti muito bem orientada.",
+        "O calor é bem controlado o tempo todo. A equipe perguntava como eu estava a cada etapa."),
+    "virtue-rf": _ex("Virtue RF",
+        "Tinha medo de manchar com laser, e a Dra. me explicou por que o Virtue RF fazia sentido para a minha pele.",
+        "Com o anestésico, a sessão foi tranquila. A vermelhidão durou poucos dias, como ela tinha explicado.",
+        "Gostei de receber todas as orientações por escrito para os dias seguintes."),
     "pele-cabelo": _ex("Pele e cabelo",
         "Estava preocupada com a queda de cabelo. A Dra. pediu exames e explicou a causa com calma.",
         "Tratei a minha acne com acompanhamento de perto. Ela sempre ajustou o plano nas consultas de retorno.",
@@ -328,6 +340,35 @@ def pcards(P, items):
         out.append(f'<div class="dev dev--static reveal"><div class="ph"><img src="{P}assets/img/{img}.webp" width="{w}" height="{h}" loading="lazy" alt="Imagem ilustrativa" style="object-position:{pos}"><span class="tag">{tag}</span></div><div class="tx"><h3>{t}</h3><p>{d}</p></div></div>')
     return f'<div class="pgrid pgrid--{len(items)}">' + "".join(out) + '</div>'
 
+# ---------------------------------------------------------------------------
+# ANTES E DEPOIS: imagens oficiais divulgadas pelos fabricantes (não são pacientes da clínica).
+# (arquivo, largura, altura, legenda). labels=False quando a imagem já traz "antes/depois" escrito.
+# ---------------------------------------------------------------------------
+BA = {
+    "cmslim": dict(cols=3, labels=True, items=[("ba-cmslim-1", 900, 900, "Abdômen"), ("ba-cmslim-2", 900, 900, "Abdômen"), ("ba-cmslim-3", 900, 900, "Glúteos")]),
+    "laser-co2-fracionado": dict(cols=2, labels=True, items=[("ba-co2-1", 800, 600, "Rosto"), ("ba-co2-2", 800, 600, "Rosto"), ("ba-co2-3", 800, 600, "Região dos olhos"), ("ba-co2-4", 800, 600, "Braço")]),
+    "perfection-mode": dict(cols=2, labels=True, items=[("ba-perfection-1", 1008, 500, "Abdômen"), ("ba-perfection-2", 1008, 500, "Região dos olhos"), ("ba-perfection-3", 1008, 500, "Rosto"), ("ba-perfection-4", 1008, 500, "Contorno do rosto"),
+                                                         ("ba-perfection-5", 1008, 500, "Abdômen"), ("ba-perfection-6", 1008, 500, "Abdômen"), ("ba-perfection-7", 1008, 500, "Cintura"), ("ba-perfection-8", 1008, 500, "Região dos olhos")]),
+    "virtue-rf": dict(cols=2, labels=False, items=[("ba-virtue-1", 988, 411, "Contorno do rosto"), ("ba-virtue-2", 988, 411, "Manchas"), ("ba-virtue-3", 988, 411, "Pálpebras"), ("ba-virtue-4", 988, 411, "Linhas ao redor dos olhos")]),
+}
+
+def antes_depois(P, chave, nome):
+    """Seção de antes e depois com as imagens do fabricante; a mesma na página institucional e na LP."""
+    b = BA.get(chave)
+    if not b: return ""
+    lab = '<span class="ba-tag ba-tag--a">Antes</span><span class="ba-tag ba-tag--d">Depois</span>' if b["labels"] else ""
+    cards = "".join(f'<figure class="ba reveal"><div class="ba-img"><img src="{P}assets/img/{f}.webp" width="{w}" height="{h}" loading="lazy" alt="Antes e depois com {nome}: {c.lower()} (imagem do fabricante)">{lab}</div><figcaption>{c}</figcaption></figure>'
+                    for f, w, h, c in b["items"])
+    return f"""
+<section class="section section--rose" id="antes-depois">
+  <div class="wrap">
+    <div class="head reveal"><span class="eyebrow">Antes e depois</span><h2>Imagens oficiais <em>do fabricante</em></h2><p class="lead">Exemplos divulgados pelo fabricante do {nome}, para você conhecer o tipo de resposta que a tecnologia pode trazer.</p></div>
+    <div class="ba-grid ba-grid--{b['cols']}">{cards}</div>
+    <p class="micro ba-note reveal">Imagens divulgadas pelo fabricante, de pacientes tratados fora desta clínica. Os resultados variam de pessoa para pessoa e dependem de avaliação médica.</p>
+  </div>
+</section>
+"""
+
 def tick(t):
     return f'<li>{ic("check")}<span>{t}</span></li>'
 
@@ -349,7 +390,7 @@ def home():
     links = [("#tecnologias", "Tecnologias"), ("#tratamentos", "Tratamentos"), ("#dra", "A Dra."), ("#clinica", "Clínica"), ("#duvidas", "Dúvidas")]
     services = json.dumps([{"@type": "MedicalProcedure", "name": t.get("full", t["name"]), "url": SITE + "tecnologias/" + t["slug"] + "/"} for t in TECHS], ensure_ascii=False)
     h = head(P, "Dermatologista em Campinas | Dra. Vanessa Barcellos — Dermatologia estética e longevidade",
-             "Dermatologista em Campinas, no Cambuí: dermatologia clínica, estética e regenerativa, com Linear Z, Fotona, Ultraformer MPT, laser de CO₂, luz intensa pulsada e mais. Avaliação individual com a Dra. Vanessa Barcellos.",
+             "Dermatologista em Campinas, no Cambuí: dermatologia clínica, estética e regenerativa, com Linear Z, Fotona, laser de CO₂ Neoxel, Virtue RF, CMSlim, luz intensa pulsada e mais. Avaliação individual com a Dra. Vanessa Barcellos.",
              "hero-dra", path="", extra=f"""<script type="application/ld+json">
 {{"@context": "https://schema.org", "@graph": [{{"@type": ["MedicalClinic", "MedicalBusiness"], "@id": "https://dravanessabarcellos.com.br/#clinica", "name": "Clínica Dra. Vanessa Barcellos — Dermatologia", "url": "https://dravanessabarcellos.com.br/", "image": "https://dravanessabarcellos.com.br/assets/img/hero-dra.webp", "medicalSpecialty": "Dermatology", "address": {{"@type": "PostalAddress", "streetAddress": "Rua Dr. Emílio Ribas, 1187", "addressLocality": "Campinas", "addressRegion": "SP", "addressCountry": "BR", "postalCode": ""}}, "areaServed": [{{"@type": "City", "name": "Campinas"}}, {{"@type": "AdministrativeArea", "name": "Região Metropolitana de Campinas"}}], "sameAs": ["https://www.instagram.com/dravanessabarcellos/"], "employee": {{"@id": "https://dravanessabarcellos.com.br/#dra"}}, "availableService": {services}}}, {{"@type": "Physician", "@id": "https://dravanessabarcellos.com.br/#dra", "name": "Dra. Vanessa Barcellos", "medicalSpecialty": "Dermatology", "identifier": "CRM-SP 89154", "worksFor": {{"@id": "https://dravanessabarcellos.com.br/#clinica"}}, "address": {{"@type": "PostalAddress", "addressLocality": "Campinas", "addressRegion": "SP", "addressCountry": "BR"}}}}]}}
 </script>
@@ -413,7 +454,7 @@ def home():
       <h2>Tecnologias em dermatologia estética <em>em Campinas</em></h2>
       <p class="lead">As tecnologias da clínica no Cambuí, em Campinas, escolhidas caso a caso na avaliação.</p>
     </div>
-    <div class="grid tech-grid tech-grid--5">{"".join(home_tcard(t) for t in TECHS)}</div>
+    <div class="grid tech-grid tech-grid--5 tech-grid--12">{"".join(home_tcard(t) for t in TECHS)}</div>
     <a class="derm-band reveal" href="pele-e-cabelo/">
       <div class="ph"><img src="assets/img/pele-cabelo.webp" width="1600" height="1200" loading="lazy" alt="Pele saudável e luminosa" style="object-position:center 35%"></div>
       <div class="tx"><span class="tg">Dermatologia clínica</span><h3>Pele e cabelo</h3><p>Acne, rosácea, melasma, queda de cabelo e outras condições da pele e do couro cabeludo, com diagnóstico cuidadoso.</p><span class="go">Conhecer {ic("arrow")}</span></div>
@@ -428,8 +469,8 @@ def home():
       <span class="eyebrow no-line">Tratamentos</span>
       <h2>Cuidado completo para a sua <em>pele e longevidade</em></h2>
       <div class="acc" style="margin-top:2rem">
-        <details open><summary>{ic('sparkle')} Rejuvenescimento e firmeza</summary><div class="body"><span>Linear Z</span><span>Fotona</span><span>Unyque Pro</span><span>Ultraformer</span><span>Radiofrequência</span><span>Fios Aptos</span><span>Bioestimuladores de colágeno</span></div></details>
-        <details><summary>{ic('drop')} Manchas e qualidade da pele</summary><div class="body"><span>Laser CO₂ fracionado</span><span>Luz Intensa Pulsada (LIP)</span><span>Laser Acroma</span><span>Peeling químico</span><span>Microagulhamento</span><span>Melasma</span><span>Cicatrizes de acne</span></div></details>
+        <details open><summary>{ic('sparkle')} Rejuvenescimento e firmeza</summary><div class="body"><span>Linear Z</span><span>Fotona</span><span>Unyque Pro</span><span>Perfection Mode</span><span>Virtue RF</span><span>Fios Aptos</span><span>Bioestimuladores de colágeno</span></div></details>
+        <details><summary>{ic('drop')} Manchas e qualidade da pele</summary><div class="body"><span>Laser CO₂ Neoxel</span><span>Luz Intensa Pulsada (LIP)</span><span>Laser Acroma</span><span>Peeling químico</span><span>Microagulhamento</span><span>Melasma</span><span>Cicatrizes de acne</span></div></details>
         <details><summary>{ic('face')} Injetáveis</summary><div class="body"><span>Botox (toxina botulínica)</span><span>Preenchimentos</span><span>Harmonização facial</span><span>Ácido poli-L-láctico</span></div></details>
         <details><summary>{ic('flask')} Longevidade</summary><div class="body"><span>Soroterapia</span><span>Dermatologia integrativa</span><span>Prevenção do envelhecimento</span></div></details>
         <details><summary>{ic('shield')} Dermatologia clínica</summary><div class="body"><span>Acne</span><span>Rosácea</span><span>Queda de cabelo</span><span>Dermatites</span><span>Prevenção do câncer de pele</span></div></details>
@@ -1091,11 +1132,11 @@ def laser_co2():
 
 <section class="section" id="aparelho">
   <div class="wrap split">
-    {tframe(P + "assets/img/tc-co2-photo.webp", 780, 1300, "CO₂", "Laser de CO₂ fracionado SmartXide Tetra, da DEKA")}
+    {tframe(P + "assets/img/tc-neoxel-photo.webp", 389, 1300, "CO₂", "Laser de CO₂ fracionado Neoxel")}
     <div class="reveal">
       <span class="eyebrow no-line">Na clínica</span>
       <h2>Conheça o <em>Laser de CO₂</em></h2>
-      <p class="lead">A clínica usa o SmartXide Tetra, da italiana DEKA. O laser cria microcolunas de renovação na pele e preserva áreas íntegras entre elas, o que ajuda a regeneração.</p>
+      <p class="lead">A clínica usa o CO₂ Neoxel, laser de CO₂ fracionado. Ele cria microcolunas de renovação na pele e preserva áreas íntegras entre elas, o que ajuda a regeneração.</p>
       <ul class="ticks">
         {tick('Profundidade e intensidade ajustadas a cada caso')}
         {tick('Estímulo de colágeno que continua após a sessão')}
@@ -1121,6 +1162,7 @@ def laser_co2():
                 ("comp-6", "center 25%", "Cicatrizes", "Outras cicatrizes", "Algumas cicatrizes cirúrgicas ou de lesões antigas.")])}
   </div>
 </section>
+{antes_depois(P, "laser-co2-fracionado", "CO₂ Neoxel")}
 
 <section class="section section--cream deco" id="recuperacao" style="--deco:url(../img/comp-1.webp)">
   <div class="wrap">
@@ -1305,7 +1347,7 @@ def fios_aptos():
 {cta(msg, 'Um rosto <em>sustentado</em>, com a sua expressão.', 'Converse com a equipe pelo WhatsApp e agende a sua avaliação com a Dra. Vanessa.')}
 """
     h += instagram(P)
-    h += footer(P, "../", [("../", "Site principal"), ("../ultraformer-mpt/", "Ultraformer MPT"), ("#duvidas", "Dúvidas")], msg)
+    h += footer(P, "../", [("../", "Site principal"), ("../perfection-mode/", "Perfection Mode"), ("#duvidas", "Dúvidas")], msg)
     write("fios-aptos/index.html", h)
 
 
@@ -1430,7 +1472,7 @@ def unyque():
 {cta(msg, 'Cuidar do corpo também é <em>cuidar da pele.</em>', 'Converse com a equipe pelo WhatsApp e agende a sua avaliação com a Dra. Vanessa.')}
 """
     h += instagram(P)
-    h += footer(P, "../", [("../", "Site principal"), ("../ultraformer-mpt/", "Ultraformer MPT"), ("#duvidas", "Dúvidas")], msg)
+    h += footer(P, "../", [("../", "Site principal"), ("../perfection-mode/", "Perfection Mode"), ("#duvidas", "Dúvidas")], msg)
     write("unyque-pro/index.html", h)
 
 
@@ -1534,6 +1576,7 @@ def tech_page(t):
     </div>
   </div>
 </section>
+{antes_depois(P, t["slug"], t.get("short_name", nm))}
 
 <section class="section section--cream deco" style="--deco:url(../img/{hi[0]}.webp)">
   <div class="wrap">
@@ -1542,7 +1585,7 @@ def tech_page(t):
   </div>
 </section>
 
-{depoimentos(DEP_LINEARZ + DEP_CLINICA if t["slug"] == "linear-z" else dep_pagina(t["slug"]), "Quem já fez " + {"preenchimentos": "preenchimento", "toxina-botulinica": "toxina botulínica", "fios-aptos": "os Fios Aptos", "luz-intensa-pulsada": "a Luz Intensa Pulsada", "laser-acroma": "o laser Acroma", "laser-co2-fracionado": "o laser de CO₂"}.get(t["slug"], "o " + nm) + " <em>conta como foi</em>")}
+{depoimentos(DEP_LINEARZ + DEP_CLINICA if t["slug"] == "linear-z" else dep_pagina(t["slug"]), "Quem já fez " + {"preenchimentos": "preenchimento", "toxina-botulinica": "toxina botulínica", "fios-aptos": "os Fios Aptos", "luz-intensa-pulsada": "a Luz Intensa Pulsada", "laser-acroma": "o laser Acroma", "laser-co2-fracionado": "o laser de CO₂", "perfection-mode": "o Perfection Mode", "virtue-rf": "o Virtue RF", "cmslim": "o CMSlim"}.get(t["slug"], "o " + nm) + " <em>conta como foi</em>")}
 <section class="section deco deco--left" id="duvidas" style="--deco:url(../img/{pi[0]}.webp)">
   <div class="wrap">
     <div class="head reveal"><span class="eyebrow">Perguntas frequentes</span><h2>Dúvidas sobre <em>{full}</em></h2></div>
@@ -1784,10 +1827,214 @@ def pele_cabelo_lp():
     write("dermatologista-pele-e-cabelo/index.html", h)
 
 
+# ---------------------------------------------------------------------------
+# LPs DE ANÚNCIO DAS NOVAS TECNOLOGIAS (mesmo modelo da LP do Laser de CO₂)
+# ---------------------------------------------------------------------------
+def lp_tech(c):
+    P = "../"
+    msg = f"Olá! Tenho interesse no {c['name']} e gostaria de agendar uma avaliação com a Dra. Vanessa Barcellos."
+    links = [("#aparelho", c["nav"]), ("#indicacoes", "Indicações"), ("#antes-depois", "Antes e depois"), ("#duvidas", "Dúvidas"), ("../", "Site principal")]
+    hi, hw, hh, hsw = c["hero"]
+    h = head(P, c["title"], c["desc"], hi, path=c["path"])
+    h += header(P, links, msg, "../")
+    dimg, dw, dh, dtit, dfr, dponte = c["dores"]
+    ci, cw, ch, csw = c["consulta_img"]
+    h += f"""
+<main id="conteudo">
+
+<section class="hero hero--photo hero--lp">
+  <div class="hero-photo"><img src="{P}assets/img/{hi}.webp" srcset="{P}assets/img/{hi}-sm.webp {hsw}w, {P}assets/img/{hi}.webp {hw}w" sizes="(max-width: 1100px) 100vw, 56vw" width="{hw}" height="{hh}" alt="Retrato da Dra. Vanessa Barcellos" fetchpriority="high"></div>
+  <div class="wrap">
+    <div class="reveal">
+      <span class="eyebrow">{c['eyebrow']}</span>
+      <h1>{c['h1']}</h1>
+      <p class="lead">{c['lead']}</p>
+      <div class="btn-row">{btn_wa(msg)}<a class="btn btn--ghost" href="#aparelho">{c['hero_btn']}</a></div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+  <div class="pills">{"".join(pill(*x) for x in c['pills'])}</div>
+</div>
+
+<section class="section" id="aparelho">
+  <div class="wrap split">
+    {framed(P, c['device'], c['device_alt'], maxh=560)}
+    <div class="reveal">
+      <span class="eyebrow no-line">Na clínica</span>
+      <h2>Conheça o <em>{c['name']}</em></h2>
+      <p class="lead">{c['device_lead']}</p>
+      <ul class="ticks">{"".join(tick(x) for x in c['device_ticks'])}</ul>
+      {btn_wa(msg, 'Quero uma avaliação')}
+    </div>
+  </div>
+</section>
+{dores(P, dimg, dw, dh, "Imagem ilustrativa", "Você se reconhece?", dtit, dfr, dponte, msg)}
+{virada(c['virada'][0], c['virada'][1], c['virada'][2], deco="../img/" + c['virada'][3] + ".webp")}
+
+<section class="section" id="indicacoes">
+  <div class="wrap">
+    <div class="head reveal"><span class="eyebrow">O que pode ser tratado</span><h2>{c['ind_h2']}</h2><p class="lead">A indicação depende da avaliação, da queixa e do momento de vida.</p></div>
+    {pcards(P, c['pcards'])}
+  </div>
+</section>
+{antes_depois(P, c['key'], c['name'])}
+<section class="section section--cream deco" id="como" style="--deco:url(../img/{c['how_deco']}.webp)">
+  <div class="wrap">
+    <div class="head reveal"><span class="eyebrow">{c['how_eyebrow']}</span><h2>{c['how_h2']}</h2><p class="lead">{c['how_lead']}</p></div>
+    <div class="grid grid--4">{"".join(icard(*x) for x in c['how_cards'])}</div>
+  </div>
+</section>
+
+<section class="section section--dark" id="consulta">
+  <div class="wrap split split--rev">
+    <div class="reveal"><div class="frame" style="max-width:460px;margin-inline:auto"><div class="frame-in" style="aspect-ratio:{cw}/{ch}"><img src="{P}assets/img/{ci}.webp" srcset="{P}assets/img/{ci}-sm.webp {csw}w, {P}assets/img/{ci}.webp {cw}w" sizes="(max-width: 860px) 80vw, 460px" width="{cw}" height="{ch}" loading="lazy" alt="Dra. Vanessa Barcellos"></div></div></div>
+    <div class="reveal">
+      <span class="eyebrow no-line">Tratamento personalizado</span>
+      <h2>{c['consulta_h2']}</h2>
+      <ul class="ticks">{"".join(tick(x) for x in c['consulta_ticks'])}</ul>
+      {btn_wa(msg, 'Agendar avaliação', 'btn--light')}
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="head reveal"><span class="eyebrow">Passo a passo</span><h2>Primeiro entender. <em>Depois indicar.</em></h2></div>
+    {steps(c['steps'])}
+  </div>
+</section>
+
+<section class="section section--rose">
+  <div class="wrap">
+    <div class="head reveal"><span class="eyebrow">Onde acontece</span><h2>Tecnologia em um espaço <em>acolhedor</em></h2></div>
+    {strip(P, CLINIC_STRIP)}
+  </div>
+</section>
+
+{depoimentos(dep_pagina(c['key']), "Quem já fez o " + c['name'] + " <em>conta como foi</em>")}
+<section class="section deco deco--left" id="duvidas" style="--deco:url(../img/{c['faq_deco']}.webp)">
+  <div class="wrap">
+    <div class="head reveal"><span class="eyebrow">Perguntas frequentes</span><h2>Dúvidas sobre o <em>{c['name']}</em></h2></div>
+    {faq(c['faq'])}
+  </div>
+</section>
+
+{cta(msg, c['cta'], 'Converse com a equipe pelo WhatsApp e agende a sua avaliação com a Dra. Vanessa.')}
+"""
+    h += instagram(P)
+    h += footer(P, "../", [("../", "Site principal")] + c["footer"] + [("#duvidas", "Dúvidas")], msg)
+    write(c["path"] + "index.html", h)
+
+LP_NOVAS = [
+  dict(key="cmslim", name="CMSlim", path="cmslim/", nav="O aparelho",
+    title="CMSlim em Campinas | Tônus muscular e contorno corporal — Dra. Vanessa Barcellos",
+    desc="CMSlim em Campinas: estímulo eletromagnético para tônus do abdômen, glúteos, braços e coxas, sem cortes e sem afastamento. Avaliação com a dermatologista Dra. Vanessa Barcellos, no Cambuí.",
+    hero=("dra-06-recepcao", 1054, 1492, 452), eyebrow="Contorno corporal", h1="CMSlim <em>em Campinas.</em>",
+    lead="Estímulo eletromagnético que contrai a musculatura em profundidade, para tônus e contorno do abdômen, dos glúteos, dos braços e das coxas, com plano definido pela dermatologista.",
+    hero_btn="Conhecer o aparelho",
+    pills=[('wave', 'Contração', 'estímulo muscular intenso'), ('layers', 'Tônus', 'abdômen, glúteos, braços e coxas'), ('clock', 'Rotina', 'sem afastamento das atividades'), ('shield', 'Critério médico', 'plano definido na avaliação')],
+    device=("tp-cmslim", 1120, 1400), device_alt="Aparelho CMSlim na clínica",
+    device_lead="Aparelho da coreana Daeyang Medical. O campo eletromagnético de alta intensidade provoca contrações musculares fortes e repetidas, sem esforço ativo da paciente.",
+    device_ticks=["Aplicadores posicionados conforme a área tratada", "Contrações mais intensas do que as de um treino voluntário", "Pode complementar a atividade física e os hábitos"],
+    dores=("comp-18", 650, 900, "“Eu treino, mas o abdômen <em>não muda.</em>”",
+           ["Faço exercício e mesmo assim sinto o corpo sem firmeza.", "A barriga ficou diferente depois da gestação.", "Não tenho tempo para mais horas de academia.", "Não quero nenhum procedimento com cortes."],
+           "O músculo também faz parte do contorno, <em>e pode ser estimulado.</em>"),
+    virada=("Mais <em>tônus e firmeza</em>, com orientação", ["Abdômen sem tônus", "Glúteos sem firmeza", "Pouco tempo para treinar", "Receio de cirurgia"],
+            ["Fortalecimento muscular com o aparelho", "Sessões que cabem na rotina", "Plano combinado com os hábitos", "Evolução acompanhada pela médica"], "comp-13"),
+    ind_h2="Áreas que o <em>CMSlim</em> trata",
+    pcards=[("comp-13", "center 40%", "Corpo", "Abdômen", "Tônus da musculatura abdominal e contorno da cintura."),
+            ("comp-18", "center 30%", "Corpo", "Glúteos", "Firmeza e contorno da região dos glúteos."),
+            ("comp-12", "center 40%", "Corpo", "Braços e coxas", "Estímulo muscular em áreas que pedem mais firmeza.")],
+    how_deco="comp-5", how_eyebrow="Como funciona", how_h2="O que acontece <em>no músculo</em>", how_lead="Uma sessão de cerca de 30 minutos por área, deitada e sem esforço.",
+    how_cards=[('wave', 'Estímulo', 'O campo eletromagnético ativa os nervos que comandam o músculo.'), ('layers', 'Contração', 'O músculo contrai de forma intensa e repetida.'), ('heart', 'Depois', 'A região pode ficar dolorida como após um treino.'), ('clock', 'Série', 'As sessões são feitas em série, com intervalo de alguns dias.')],
+    consulta_img=("dra-07-recepcao-corpo", 1054, 1492, 452), consulta_h2="Um plano para <em>o seu corpo.</em>",
+    consulta_ticks=["Avaliação das áreas, do histórico e dos objetivos", "Escolha entre CMSlim, outra tecnologia ou combinação", "Orientação sobre hábitos e atividade física"],
+    steps=[("Agende", "Fale com a equipe pelo WhatsApp e escolha o horário."), ("Avaliação", "A Dra. Vanessa avalia as áreas e define se o CMSlim é indicado."), ("Sessões", "Série de sessões conforme o plano."), ("Retorno", "Reavaliação para acompanhar a evolução.")],
+    faq_deco="comp-8",
+    faq=[("Dói?", "Em geral não. A sensação é de contrações musculares fortes, e a região pode ficar dolorida como depois de um treino."),
+         ("Emagrece?", "Não é um tratamento para perder peso. O foco é o tônus muscular e o contorno."),
+         ("Substitui a academia?", "Não. Pode complementar a atividade física e os hábitos, que continuam importantes."),
+         ("Quantas sessões são necessárias?", "Em geral uma série de sessões, com intervalo de alguns dias. O número depende da área e do objetivo."),
+         ("Quem não pode fazer?", "Não é indicado, por exemplo, na gestação, com marca-passo ou implantes metálicos na área, hérnias ou cirurgias recentes. A avaliação confirma cada caso.")],
+    cta="Um corpo com <em>mais firmeza</em> começa na avaliação.",
+    footer=[("../unyque-pro/", "Unyque Pro")]),
+
+  dict(key="perfection-mode", name="Perfection Mode", path="perfection-mode/", nav="O aparelho",
+    title="Perfection Mode em Campinas | Radiofrequência monopolar — Dra. Vanessa Barcellos",
+    desc="Perfection Mode em Campinas: radiofrequência monopolar para firmeza da pele do rosto e do corpo, sem agulhas e sem afastamento. Avaliação com a dermatologista Dra. Vanessa Barcellos, no Cambuí.",
+    hero=("dra-01-branco", 1080, 1350, 512), eyebrow="Radiofrequência monopolar", h1="Perfection Mode <em>em Campinas.</em>",
+    lead="Radiofrequência monopolar que aquece as camadas profundas da pele, para firmeza do rosto e do corpo, sem agulhas e com plano definido pela dermatologista.",
+    hero_btn="Conhecer o aparelho",
+    pills=[('sparkle', 'Firmeza', 'estímulo de colágeno'), ('layers', 'Profundidade', 'calor nas camadas profundas'), ('clock', 'Rotina', 'em geral, sem afastamento'), ('shield', 'Critério médico', 'temperatura ajustada a cada pele')],
+    device=("tp-perfection", 1120, 1400), device_alt="Aparelho Perfection Mode na clínica",
+    device_lead="Plataforma de radiofrequência monopolar. A energia passa entre o aplicador e uma placa de retorno e aquece de forma controlada as camadas profundas da pele.",
+    device_ticks=["Ponteiras para o rosto e para o corpo", "Temperatura acompanhada durante toda a sessão", "Sem agulhas e sem cortes"],
+    dores=("comp-12", 731, 1300, "“Sinto a minha pele <em>mais solta.</em>”",
+           ["O contorno do rosto já não é o mesmo.", "A barriga ficou flácida depois da gestação.", "Tenho receio de agulhas.", "Não posso parar a rotina para me recuperar."],
+           "A firmeza da pele depende do colágeno, <em>e ele pode ser estimulado.</em>"),
+    virada=("Uma pele com <em>mais firmeza</em>, sem agulhas", ["Pele com menos firmeza", "Flacidez no corpo", "Receio de agulhas", "Agenda sem espaço para recuperação"],
+            ["Calor controlado nas camadas profundas", "Estímulo de colágeno ao longo dos meses", "Voltar à rotina no mesmo dia", "Evolução acompanhada pela médica"], "comp-3"),
+    ind_h2="Áreas que o <em>Perfection Mode</em> trata",
+    pcards=[("comp-3", "center 30%", "Rosto", "Rosto e mandíbula", "Firmeza da pele e contorno do rosto."),
+            ("comp-11", "center 40%", "Pescoço", "Pescoço", "Pele do pescoço com menos firmeza."),
+            ("comp-13", "center 40%", "Corpo", "Abdômen", "Flacidez da pele do abdômen."),
+            ("comp-18", "center 30%", "Corpo", "Braços e coxas", "Pele com menos firmeza nos braços e nas coxas.")],
+    how_deco="comp-4", how_eyebrow="Como funciona", how_h2="O que acontece <em>na sua pele</em>", how_lead="Uma sessão confortável, com a temperatura controlada do início ao fim.",
+    how_cards=[('wave', 'Energia', 'A radiofrequência alcança as camadas profundas da pele.'), ('sparkle', 'Calor', 'O aquecimento contrai as fibras de colágeno existentes.'), ('leaf', 'Colágeno', 'O estímulo continua nas semanas seguintes.'), ('clock', 'Série', 'Sessões em série, com intervalo de algumas semanas.')],
+    consulta_img=("dra-12-cortina", 1131, 1600, 452), consulta_h2="Firmeza planejada para <em>a sua pele.</em>",
+    consulta_ticks=["Avaliação da pele, da flacidez e do histórico", "Escolha entre Perfection Mode, outra tecnologia ou combinação", "Número de sessões e cuidados definidos no plano"],
+    steps=[("Agende", "Fale com a equipe pelo WhatsApp e escolha o horário."), ("Avaliação", "A Dra. Vanessa avalia a pele e define se o Perfection Mode é indicado."), ("Sessões", "Aplicação conforme o plano, com orientações claras."), ("Retorno", "Reavaliação para acompanhar a evolução.")],
+    faq_deco="comp-6",
+    faq=[("Dói?", "A sensação é de calor intenso, controlado durante toda a sessão e ajustado à sensibilidade de cada pessoa."),
+         ("O que é radiofrequência monopolar?", "É uma forma de aplicar a radiofrequência em que a energia percorre o tecido entre o aplicador e uma placa, alcançando camadas mais profundas."),
+         ("Preciso me afastar das atividades?", "Em geral, não. Pode haver uma vermelhidão leve, que passa em poucas horas."),
+         ("Quando percebo mudanças?", "A produção de colágeno é gradual, ao longo de semanas a meses. A resposta varia de pessoa para pessoa."),
+         ("Quem não pode fazer?", "Não é indicado, por exemplo, na gestação, com marca-passo ou implantes metálicos na área, ou com alterações de sensibilidade da pele. A avaliação confirma cada caso.")],
+    cta="A firmeza da sua pele <em>começa na avaliação.</em>",
+    footer=[("../linear-z/", "Linear Z")]),
+
+  dict(key="virtue-rf", name="Virtue RF", path="virtue-rf/", nav="O aparelho",
+    title="Virtue RF em Campinas | Radiofrequência microagulhada — Dra. Vanessa Barcellos",
+    desc="Virtue RF em Campinas: radiofrequência microagulhada para textura, poros, cicatrizes de acne e firmeza da pele. Avaliação com a dermatologista Dra. Vanessa Barcellos, no Cambuí.",
+    hero=("dra-09-atendimento", 1080, 1350, 512), eyebrow="Radiofrequência microagulhada", h1="Virtue RF <em>em Campinas.</em>",
+    lead="Radiofrequência microagulhada para textura, poros, cicatrizes de acne e firmeza da pele, com profundidade ajustada pela dermatologista a cada caso.",
+    hero_btn="Conhecer o aparelho",
+    pills=[('drop', 'Textura', 'poros e relevo da pele'), ('sparkle', 'Cicatrizes', 'marcas de acne'), ('leaf', 'Colágeno', 'estímulo em profundidade'), ('shield', 'Critério médico', 'ajustado a cada tipo de pele')],
+    device=("tp-virtue", 1120, 1400), device_alt="Aparelho Virtue RF na clínica",
+    device_lead="Radiofrequência microagulhada da coreana ShenB. Microagulhas muito finas entram na pele e liberam a energia na profundidade escolhida pela médica.",
+    device_ticks=["Profundidade ajustada a cada região do rosto", "Ponteiras para áreas delicadas e para o corpo", "Recuperação curta, explicada antes da sessão"],
+    dores=("comp-16", 736, 1030, "“A textura da minha pele <em>me incomoda.</em>”",
+           ["Meus poros estão cada vez mais aparentes.", "As marcas de acne ainda aparecem na foto.", "Sinto a pele sem viço e sem firmeza.", "Tenho medo de manchar com laser."],
+           "A renovação da pele começa por dentro, <em>na profundidade certa.</em>"),
+    virada=("Uma pele com <em>textura mais uniforme</em>", ["Poros e textura irregular", "Cicatrizes de acne", "Pele sem firmeza", "Receio de manchar"],
+            ["Energia na profundidade escolhida", "Estímulo de colágeno ao longo dos meses", "Recuperação curta e planejada", "Plano pensado para o seu tipo de pele"], "comp-9"),
+    ind_h2="Quando o <em>Virtue RF</em> pode ser indicado",
+    pcards=[("comp-16", "center 30%", "Textura", "Poros e textura", "Pele com relevo irregular e poros aparentes."),
+            ("comp-9", "center 30%", "Acne", "Cicatrizes de acne", "Marcas que ficaram depois da acne."),
+            ("comp-17", "center 30%", "Firmeza", "Linhas e flacidez leve", "Linhas finas e pele com menos firmeza."),
+            ("comp-12", "center 40%", "Pescoço", "Pescoço e colo", "Textura e firmeza da pele do pescoço e do colo.")],
+    how_deco="comp-17", how_eyebrow="Antes, durante e depois", how_h2="Uma recuperação <em>planejada</em>", how_lead="Cada etapa é explicada antes, para você organizar a sua rotina.",
+    how_cards=[('shield', 'Preparo', 'Cuidados com a pele e com o sol antes da sessão.'), ('drop', 'Sessão', 'Com anestésico tópico; pode haver ardor.'), ('heart', 'Primeiros dias', 'Vermelhidão por cerca de 1 a 3 dias, em geral.'), ('clock', 'Evolução', 'O colágeno se forma ao longo de semanas a meses.')],
+    consulta_img=("dra-11-madeira", 1131, 1600, 452), consulta_h2="A profundidade certa para <em>a sua pele.</em>",
+    consulta_ticks=["Avaliação do tipo de pele, das marcas e do risco de manchas", "Escolha entre Virtue RF, laser ou combinação", "Escolha do melhor momento para a sessão"],
+    steps=[("Agende", "Fale com a equipe pelo WhatsApp e escolha o horário."), ("Avaliação", "A Dra. Vanessa analisa a pele e define se o Virtue RF é indicado."), ("Sessão", "Aplicação com anestésico tópico e orientações por escrito."), ("Retorno", "Acompanhamento da recuperação e da evolução.")],
+    faq_deco="comp-10",
+    faq=[("Dói?", "É usado anestésico tópico. Pode haver ardor durante a sessão, que diminui nas horas seguintes."),
+         ("Preciso me afastar das atividades?", "Em geral, a vermelhidão dura de 1 a 3 dias, e muitas pessoas voltam à rotina rapidamente."),
+         ("Quantas sessões são necessárias?", "Em geral de 2 a 4 sessões, com intervalo de 4 a 6 semanas. O número é definido no plano."),
+         ("Pode ser feito em pele morena?", "Pode ser uma opção para vários tipos de pele, sempre após avaliação, porque o risco de manchas é discutido caso a caso."),
+         ("Quem não pode fazer?", "Não é indicado, por exemplo, na gestação, com acne inflamada, infecção ou herpes ativo, tendência a queloide ou uso recente de isotretinoína. A avaliação confirma cada caso.")],
+    cta="Uma pele com <em>nova textura</em> começa na avaliação.",
+    footer=[("../laser-co2/", "Laser de CO₂")]),
+]
+
 if __name__ == "__main__":
     if any(DEP_EX.values()): print('AVISO: há depoimentos de exemplo (DEP_EX). Trocar pelos reais antes de publicar no domínio.')
     home(); linearz(); fotona(); melasma(); ultraformer(); laser_co2(); fios_aptos(); unyque(); pele_cabelo(); pele_cabelo_lp()
+    for c in LP_NOVAS: lp_tech(c)
     for t in TECHS: tech_page(t)
-    urls = ["", "pele-e-cabelo/", "linear-z/", "fotona/", "melasma-e-manchas/", "ultraformer-mpt/", "laser-co2/", "fios-aptos/", "unyque-pro/", "dermatologista-pele-e-cabelo/"] + [f"tecnologias/{t['slug']}/" for t in TECHS]
+    urls = ["", "pele-e-cabelo/", "linear-z/", "fotona/", "melasma-e-manchas/", "ultraformer-mpt/", "laser-co2/", "fios-aptos/", "unyque-pro/", "dermatologista-pele-e-cabelo/", "cmslim/", "perfection-mode/", "virtue-rf/"] + [f"tecnologias/{t['slug']}/" for t in TECHS]
     write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"  <url><loc>{SITE}{u}</loc></url>\n" for u in urls) + "</urlset>\n")
     write("robots.txt", f"User-agent: *\nAllow: /\nDisallow: /propostas/\n\nSitemap: {SITE}sitemap.xml\n")
