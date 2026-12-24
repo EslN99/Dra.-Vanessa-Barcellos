@@ -520,7 +520,7 @@ def home():
   </div>
 </section>
 
-<section class="section">
+<section class="section" id="equipe">
   <div class="wrap">
     <div class="head reveal"><span class="eyebrow">Equipe</span><h2>Cuidado <em>multidisciplinar</em></h2></div>
     <div class="team reveal">
