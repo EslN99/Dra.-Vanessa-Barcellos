@@ -350,6 +350,10 @@ BA = {
     "perfection-mode": dict(cols=2, labels=True, items=[("ba-perfection-1", 1008, 500, "Abdômen"), ("ba-perfection-2", 1008, 500, "Região dos olhos"), ("ba-perfection-3", 1008, 500, "Rosto"), ("ba-perfection-4", 1008, 500, "Contorno do rosto"),
                                                          ("ba-perfection-5", 1008, 500, "Abdômen"), ("ba-perfection-6", 1008, 500, "Abdômen"), ("ba-perfection-7", 1008, 500, "Cintura"), ("ba-perfection-8", 1008, 500, "Região dos olhos")]),
     "virtue-rf": dict(cols=2, labels=False, items=[("ba-virtue-1", 988, 411, "Contorno do rosto"), ("ba-virtue-2", 988, 411, "Manchas"), ("ba-virtue-3", 988, 411, "Pálpebras"), ("ba-virtue-4", 988, 411, "Linhas ao redor dos olhos")]),
+    "fotona": dict(cols=2, labels=True, items=[("ba-fotona-1", 1008, 760, "Rosto"), ("ba-fotona-2", 1008, 760, "Rosto"), ("ba-fotona-3", 1008, 760, "Perfil do rosto"), ("ba-fotona-4", 1008, 760, "Perfil do rosto")]),
+    "fios-aptos": dict(cols=2, labels=True, items=[("ba-aptos-1", 1008, 500, "Rosto"), ("ba-aptos-2", 1008, 500, "Rosto"), ("ba-aptos-3", 1008, 500, "Rosto"), ("ba-aptos-4", 1008, 500, "Rosto")]),
+    "unyque-pro": dict(cols=2, labels=True, items=[("ba-unyque-1", 1008, 500, "Costas"), ("ba-unyque-2", 1008, 500, "Abdômen"), ("ba-unyque-3", 1008, 500, "Abdômen"), ("ba-unyque-4", 1008, 500, "Coxa e glúteo")]),
+    "laser-acroma": dict(cols=2, labels=True, items=[("ba-acroma-1", 1008, 500, "Manchas no rosto"), ("ba-acroma-2", 1008, 500, "Manchas nas mãos")]),
 }
 
 def antes_depois(P, chave, nome):
@@ -722,7 +726,7 @@ def linearz():
 def fotona():
     P = "../"
     msg = "Olá! Tenho interesse no laser Fotona e gostaria de agendar uma avaliação com a Dra. Vanessa Barcellos."
-    links = [("#equipamento", "O laser"), ("#frentes", "Tratamentos"), ("#consulta", "A consulta"), ("#duvidas", "Dúvidas"), ("../", "Site principal")]
+    links = [("#equipamento", "O laser"), ("#frentes", "Tratamentos"), ("#antes-depois", "Antes e depois"), ("#duvidas", "Dúvidas"), ("../", "Site principal")]
     h = head(P, "Laser Fotona em Campinas | Firmeza e qualidade da pele — Dra. Vanessa Barcellos",
              "Laser Fotona em Campinas: protocolos personalizados para firmeza, qualidade da pele e Fotona íntimo. Avaliação com a Dra. Vanessa Barcellos, dermatologista no Cambuí.",
              "dra-02-vinho", path="fotona/")
@@ -785,6 +789,7 @@ def fotona():
     <p class="aviso reveal">Cada frente tem indicações e contraindicações próprias. A Dra. Vanessa explica, na avaliação, o que é adequado ao seu caso.</p>
   </div>
 </section>
+{antes_depois(P, "fotona", "Fotona")}
 
 <section class="section deco" style="--deco:url(../img/comp-2.webp)">
   <div class="wrap">
@@ -849,7 +854,7 @@ def fotona():
 def melasma():
     P = "../"
     msg = "Olá! Tenho interesse no tratamento de melasma e manchas e gostaria de agendar uma avaliação com a Dra. Vanessa Barcellos."
-    links = [("#tecnologia", "Tecnologia"), ("#manchas", "Tipos de mancha"), ("#consulta", "A consulta"), ("#duvidas", "Dúvidas"), ("../", "Site principal")]
+    links = [("#tecnologia", "Tecnologia"), ("#manchas", "Tipos de mancha"), ("#antes-depois", "Antes e depois"), ("#duvidas", "Dúvidas"), ("../", "Site principal")]
     h = head(P, "Tratamento de melasma e manchas em Campinas | Dermatologista Dra. Vanessa Barcellos",
              "Tratamento de melasma e manchas na pele em Campinas: diagnóstico dermatológico, Laser Acroma, Luz Intensa Pulsada e plano individual. Avaliação com a Dra. Vanessa Barcellos, no Cambuí.",
              "dra-03-creme", path="melasma-e-manchas/")
@@ -910,6 +915,7 @@ def melasma():
                 ("comp-17", "center 30%", "Pele", "Pós-inflamatória", "Manchas que ficam depois de acne, feridas ou irritações da pele.")])}
   </div>
 </section>
+{antes_depois(P, "laser-acroma", "Laser Acroma")}
 
 <section class="section deco" style="--deco:url(../img/comp-6.webp)">
   <div class="wrap">
@@ -1228,7 +1234,7 @@ def laser_co2():
 def fios_aptos():
     P = "../"
     msg = "Olá! Tenho interesse nos fios de sustentação Aptos e gostaria de agendar uma avaliação com a Dra. Vanessa Barcellos."
-    links = [("#fios", "Os fios"), ("#areas", "Áreas"), ("#consulta", "A consulta"), ("#duvidas", "Dúvidas"), ("../", "Site principal")]
+    links = [("#fios", "Os fios"), ("#areas", "Áreas"), ("#antes-depois", "Antes e depois"), ("#duvidas", "Dúvidas"), ("../", "Site principal")]
     h = head(P, "Fios de sustentação Aptos em Campinas | Dermatologista Dra. Vanessa Barcellos",
              "Fios de sustentação Aptos em Campinas: fios absorvíveis para suporte do contorno do rosto e estímulo de colágeno, sem cirurgia. Avaliação com a dermatologista Dra. Vanessa Barcellos, no Cambuí.",
              "dra-12-cortina", path="fios-aptos/")
@@ -1289,6 +1295,7 @@ def fios_aptos():
                 ("comp-10", "center 20%", "Olhar", "Sobrancelha", "Leve sustentação da cauda da sobrancelha.")])}
   </div>
 </section>
+{antes_depois(P, "fios-aptos", "Aptos")}
 
 <section class="section section--cream deco" style="--deco:url(../img/comp-2.webp)">
   <div class="wrap">
@@ -1354,7 +1361,7 @@ def fios_aptos():
 def unyque():
     P = "../"
     msg = "Olá! Tenho interesse no Unyque Pro e gostaria de agendar uma avaliação com a Dra. Vanessa Barcellos."
-    links = [("#aparelho", "O aparelho"), ("#areas", "Áreas"), ("#consulta", "A consulta"), ("#duvidas", "Dúvidas"), ("../", "Site principal")]
+    links = [("#aparelho", "O aparelho"), ("#areas", "Áreas"), ("#antes-depois", "Antes e depois"), ("#duvidas", "Dúvidas"), ("../", "Site principal")]
     h = head(P, "Unyque Pro em Campinas | Flacidez e contorno corporal — Dra. Vanessa Barcellos",
              "Unyque Pro em Campinas: criofrequência e ultrassom focado para flacidez, gordura localizada e contorno do corpo e do rosto, sem cortes. Avaliação com a dermatologista Dra. Vanessa Barcellos, no Cambuí.",
              "dra-07-recepcao-corpo", path="unyque-pro/")
@@ -1414,6 +1421,7 @@ def unyque():
                 ("comp-4", "center 40%", "Rosto", "Rosto e papada", "Firmeza e contorno com ponteiras próprias para o rosto.")])}
   </div>
 </section>
+{antes_depois(P, "unyque-pro", "Unyque Pro")}
 
 <section class="section section--cream deco" style="--deco:url(../img/comp-10.webp)">
   <div class="wrap">
