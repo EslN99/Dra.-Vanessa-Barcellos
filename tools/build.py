@@ -1832,8 +1832,10 @@ def pele_cabelo_lp():
 # ---------------------------------------------------------------------------
 def lp_tech(c):
     P = "../"
-    msg = f"Olá! Tenho interesse no {c['name']} e gostaria de agendar uma avaliação com a Dra. Vanessa Barcellos."
-    links = [("#aparelho", c["nav"]), ("#indicacoes", "Indicações"), ("#antes-depois", "Antes e depois"), ("#duvidas", "Dúvidas"), ("../", "Site principal")]
+    msg = f"Olá! Tenho interesse {c.get('msg_name', 'no ' + c['name'])} e gostaria de agendar uma avaliação com a Dra. Vanessa Barcellos."
+    links = [("#aparelho", c["nav"]), ("#indicacoes", "Indicações")] + ([("#antes-depois", "Antes e depois")] if c["key"] in BA else [("#como", c.get("how_nav", "Como funciona"))]) + [("#duvidas", "Dúvidas"), ("../", "Site principal")]
+    dv = c.get("device_tframe")
+    visual = tframe(P + f"assets/img/{dv[0]}.webp", dv[1], dv[2], dv[3], c["device_alt"]) if dv else framed(P, c["device"], c["device_alt"], maxh=560)
     hi, hw, hh, hsw = c["hero"]
     h = head(P, c["title"], c["desc"], hi, path=c["path"])
     h += header(P, links, msg, "../")
@@ -1860,10 +1862,10 @@ def lp_tech(c):
 
 <section class="section" id="aparelho">
   <div class="wrap split">
-    {framed(P, c['device'], c['device_alt'], maxh=560)}
+    {visual}
     <div class="reveal">
-      <span class="eyebrow no-line">Na clínica</span>
-      <h2>Conheça o <em>{c['name']}</em></h2>
+      <span class="eyebrow no-line">{c.get('device_eyebrow', 'Na clínica')}</span>
+      <h2>{c.get('device_h2', 'Conheça o <em>' + c['name'] + '</em>')}</h2>
       <p class="lead">{c['device_lead']}</p>
       <ul class="ticks">{"".join(tick(x) for x in c['device_ticks'])}</ul>
       {btn_wa(msg, 'Quero uma avaliação')}
@@ -1913,10 +1915,10 @@ def lp_tech(c):
   </div>
 </section>
 
-{depoimentos(dep_pagina(c['key']), "Quem já fez o " + c['name'] + " <em>conta como foi</em>")}
+{depoimentos(dep_pagina(c.get('dep_key', c['key'])), c.get('dep_title', "Quem já fez o " + c['name'] + " <em>conta como foi</em>"))}
 <section class="section deco deco--left" id="duvidas" style="--deco:url(../img/{c['faq_deco']}.webp)">
   <div class="wrap">
-    <div class="head reveal"><span class="eyebrow">Perguntas frequentes</span><h2>Dúvidas sobre o <em>{c['name']}</em></h2></div>
+    <div class="head reveal"><span class="eyebrow">Perguntas frequentes</span><h2>{c.get('faq_title', 'Dúvidas sobre o <em>' + c['name'] + '</em>')}</h2></div>
     {faq(c['faq'])}
   </div>
 </section>
@@ -2030,11 +2032,155 @@ LP_NOVAS = [
     footer=[("../laser-co2/", "Laser de CO₂")]),
 ]
 
+LP_NOVAS += [
+  dict(key="luz-intensa-pulsada", name="Luz Intensa Pulsada", path="luz-intensa-pulsada/", nav="A tecnologia", msg_name="na Luz Intensa Pulsada",
+    title="Luz Intensa Pulsada em Campinas | Manchas de sol e vermelhidão — Dra. Vanessa Barcellos",
+    desc="Luz Intensa Pulsada (LIP) em Campinas para manchas de sol, sardas, vermelhidão e vasinhos. Avaliação com a dermatologista Dra. Vanessa Barcellos, no Cambuí.",
+    hero=("dra-02-vinho", 1080, 1350, 640), eyebrow="Manchas e vermelhidão", h1="Luz Intensa Pulsada <em>em Campinas.</em>",
+    lead="Luz de amplo espectro para manchas de sol, sardas, vermelhidão e vasinhos, com filtros e intensidade escolhidos pela dermatologista para cada pele.",
+    hero_btn="Conhecer a tecnologia",
+    pills=[('star', 'Manchas', 'manchas de sol e sardas'), ('drop', 'Vermelhidão', 'rosácea e vasinhos'), ('clock', 'Rotina', 'sessões rápidas'), ('shield', 'Critério médico', 'filtros ajustados a cada pele')],
+    device_tframe=("tc-lip", 501, 1033, "LIP"), device_alt="Aparelho de Luz Intensa Pulsada",
+    device_h2="Conheça a <em>Luz Intensa Pulsada</em>",
+    device_lead="Não é um laser: é uma luz de amplo espectro. Filtros escolhem os comprimentos de onda para atingir o pigmento das manchas ou os vasinhos.",
+    device_ticks=["Filtros escolhidos para cada alvo e tipo de pele", "Resfriamento durante a aplicação", "Sessões rápidas, em geral sem afastamento"],
+    dores=("comp-7", 729, 1300, "“As manchas de sol <em>tomaram o meu rosto.</em>”",
+           ["As manchas aparecem mais a cada verão.", "Meu rosto vive vermelho.", "Já tentei cremes e não resolveu.", "Tenho medo de manchar mais."],
+           "Mancha e vermelhidão têm causa, <em>e a luz certa pode ajudar.</em>"),
+    virada=("Um tom de pele <em>mais uniforme</em>", ["Manchas de sol", "Vermelhidão constante", "Cremes sem resposta", "Medo de piorar"],
+            ["Luz filtrada para cada alvo", "Sessões rápidas e planejadas", "Orientação de fotoproteção", "Acompanhamento da evolução"], "comp-10"),
+    ind_h2="Quando a <em>LIP</em> pode ser indicada",
+    pcards=[("comp-17", "center 30%", "Manchas", "Manchas de sol", "Manchas e melanoses do rosto, do colo e das mãos."),
+            ("comp-16", "center 30%", "Sardas", "Sardas", "Sardas e pequenas manchas acastanhadas."),
+            ("comp-1", "center 30%", "Vermelhidão", "Rosácea e vasinhos", "Vermelhidão persistente e vasinhos do rosto."),
+            ("comp-12", "center 40%", "Colo", "Pescoço e colo", "Manchas e vermelhidão do pescoço e do colo.")],
+    how_deco="comp-1", how_eyebrow="Como funciona", how_h2="O que acontece <em>na sua pele</em>", how_lead="Sessões de cerca de 20 a 40 minutos, com resfriamento.",
+    how_cards=[('star', 'Luz', 'A luz é absorvida pelo pigmento ou pelo sangue dos vasinhos.'), ('drop', 'Manchas', 'O pigmento escurece e descama em 5 a 10 dias.'), ('heart', 'Vasinhos', 'O calor leva à reabsorção dos vasinhos.'), ('clock', 'Série', 'Em geral 3 a 5 sessões, a cada 3 ou 4 semanas.')],
+    consulta_img=("dra-12-cortina", 1131, 1600, 452), consulta_h2="A luz certa para <em>a sua pele.</em>",
+    consulta_ticks=["Avaliação das manchas e do tipo de pele", "Escolha entre LIP, laser ou combinação", "Orientação de fotoproteção antes e depois"],
+    steps=[("Agende", "Fale com a equipe pelo WhatsApp e escolha o horário."), ("Avaliação", "A Dra. Vanessa analisa as manchas e define se a LIP é indicada."), ("Sessões", "Aplicação conforme o plano, com resfriamento."), ("Retorno", "Acompanhamento da evolução entre as sessões.")],
+    faq_deco="comp-9", faq_title="Dúvidas sobre a <em>Luz Intensa Pulsada</em>",
+    dep_title="Quem já fez a Luz Intensa Pulsada <em>conta como foi</em>",
+    faq=[("LIP é laser?", "Não. É uma luz de amplo espectro, filtrada para cada alvo."),
+         ("Dói?", "A sensação é de um estalo de elástico na pele, com resfriamento durante a aplicação."),
+         ("As manchas escurecem?", "É comum escurecerem antes de descamar, nos dias seguintes à sessão."),
+         ("Serve para melasma?", "Exige cautela, porque pode piorar alguns casos. A indicação é individual."),
+         ("Preciso evitar o sol?", "Sim, antes e depois das sessões, com fotoproteção diária. Pele bronzeada não deve ser tratada.")],
+    cta="Uma pele com <em>tom mais uniforme</em> começa na avaliação.",
+    footer=[("../melasma-e-manchas/", "Melasma e manchas")]),
+
+  dict(key="laser-acroma", name="Laser Acroma", path="laser-acroma/", nav="O laser",
+    title="Laser Acroma em Campinas | Manchas e melasma — Dra. Vanessa Barcellos",
+    desc="Laser Acroma em Campinas para manchas, sardas e controle do melasma, com sessões e acompanhamento da dermatologista Dra. Vanessa Barcellos, no Cambuí.",
+    hero=("dra-03-creme", 1080, 1350, 512), eyebrow="Manchas e melasma", h1="Laser Acroma <em>em Campinas.</em>",
+    lead="Laser de pulsos ultracurtos voltado ao pigmento, usado no controle de manchas e do melasma, com sessões e acompanhamento da dermatologista.",
+    hero_btn="Conhecer o laser",
+    pills=[('leaf', 'Pigmento', 'manchas e melasma'), ('sparkle', 'Precisão', 'pulsos ultracurtos'), ('clock', 'Rotina', 'vermelhidão leve por horas'), ('shield', 'Critério médico', 'energia baixa e repetida')],
+    device_tframe=("tc-acroma", 495, 1200, "Acroma"), device_alt="Laser Acroma da plataforma Etherea MX",
+    device_lead="O Acroma faz parte da plataforma brasileira Etherea MX, da Vydence. Seus pulsos muito rápidos fragmentam o pigmento com pouco aquecimento ao redor.",
+    device_ticks=["Dois comprimentos de onda para pigmentos mais profundos ou superficiais", "No melasma, energias baixas em várias sessões", "Combinado com cuidados em casa e fotoproteção"],
+    dores=("comp-10", 736, 919, "“As manchas <em>sempre voltam.</em>”",
+           ["O melasma não me deixa sair sem maquiagem.", "Já tentei de tudo e as manchas voltam.", "Tenho medo de o laser piorar.", "Cansei de esconder a minha pele."],
+           "O melasma é crônico, <em>mas pode ser controlado com método.</em>"),
+    virada=("Mais <em>controle sobre as manchas</em>", ["Manchas que voltam", "Maquiagem para esconder", "Medo de piorar", "Tratamentos sem direção"],
+            ["Laser em energia segura para o pigmento", "Plano combinado e realista", "Rotina de cuidados em casa", "Acompanhamento contínuo"], "comp-17"),
+    ind_h2="Quando o <em>Acroma</em> pode ser indicado",
+    pcards=[("comp-10", "center 30%", "Melasma", "Melasma", "Controle do melasma, em tratamento combinado."),
+            ("comp-17", "center 30%", "Manchas", "Manchas de sol", "Manchas acastanhadas causadas pelo sol."),
+            ("comp-16", "center 30%", "Sardas", "Sardas", "Sardas e pequenas manchas do rosto."),
+            ("comp-9", "center 30%", "Inflamação", "Manchas pós-inflamatórias", "Manchas que ficaram depois de espinhas ou lesões.")],
+    how_deco="comp-16", how_eyebrow="Como funciona", how_h2="O que acontece <em>na sua pele</em>", how_lead="Sessões curtas, de cerca de 15 a 30 minutos, em geral sem anestesia.",
+    how_cards=[('sparkle', 'Pulsos', 'Pulsos muito rápidos fragmentam o pigmento.'), ('leaf', 'Pigmento', 'O organismo remove os fragmentos ao longo do tempo.'), ('heart', 'Depois', 'Vermelhidão leve por algumas horas.'), ('clock', 'Série', 'No melasma, muitas vezes de 5 a 10 sessões, com manutenção.')],
+    consulta_img=("dra-11-madeira", 1131, 1600, 452), consulta_h2="Um plano para <em>as suas manchas.</em>",
+    consulta_ticks=["Avaliação do tipo de mancha e do tipo de pele", "Combinação de laser, cremes e fotoproteção", "Manutenção planejada ao longo do ano"],
+    steps=[("Agende", "Fale com a equipe pelo WhatsApp e escolha o horário."), ("Avaliação", "A Dra. Vanessa avalia as manchas e define o plano."), ("Sessões", "Aplicações em série, com orientações de cuidado."), ("Manutenção", "Acompanhamento para manter o controle.")],
+    faq_deco="comp-7",
+    faq=[("O laser cura o melasma?", "Não há cura definitiva. O laser pode ajudar no controle, junto com outros cuidados."),
+         ("Dói?", "Em geral é bem tolerado, com estalos leves, sem necessidade de anestesia."),
+         ("Por que tantas sessões?", "No melasma, usam-se energias baixas e repetidas para reduzir o risco de piora."),
+         ("Posso fazer no verão?", "Depende do caso, mas a fotoproteção rigorosa é essencial."),
+         ("Quem não pode fazer?", "Pele bronzeada, uso de medicamentos fotossensibilizantes e gestação pedem cuidado. A avaliação confirma cada caso.")],
+    cta="O controle das manchas <em>começa na avaliação.</em>",
+    footer=[("../melasma-e-manchas/", "Melasma e manchas")]),
+
+  dict(key="preenchimentos", name="Preenchimento", path="preenchimento/", nav="O tratamento", msg_name="em preenchimento facial",
+    title="Preenchimento facial em Campinas | Ácido hialurônico — Dra. Vanessa Barcellos",
+    desc="Preenchimento facial com ácido hialurônico em Campinas, com foco em naturalidade: volume, contorno e sulcos. Avaliação com a dermatologista Dra. Vanessa Barcellos, no Cambuí.",
+    hero=("dra-04-rosa", 1080, 1350, 640), eyebrow="Injetáveis", h1="Preenchimento facial <em>em Campinas.</em>",
+    lead="Ácido hialurônico para repor volume, definir contornos e suavizar sulcos, com aplicação planejada pela dermatologista para preservar a naturalidade do rosto.",
+    hero_btn="Conhecer o tratamento",
+    pills=[('drop', 'Volume', 'reposição com ácido hialurônico'), ('face', 'Contorno', 'queixo, mandíbula e lábios'), ('heart', 'Naturalidade', 'coerente com o seu rosto'), ('shield', 'Critério médico', 'anatomia avaliada antes')],
+    device=("tp-preench", 675, 1200), device_alt="Preparação do ácido hialurônico na clínica", device_eyebrow="O tratamento",
+    device_h2="Ácido hialurônico, <em>com naturalidade</em>",
+    device_lead="O ácido hialurônico já existe na pele. Em forma de gel, ele é aplicado na camada indicada para cada região, repõe volume e dá sustentação. É absorvível e pode ser dissolvido se houver indicação.",
+    device_ticks=["Gel de densidade escolhida para cada área", "Aplicação com agulha ou cânula, conforme a região", "Retorno para avaliar e ajustar"],
+    dores=("comp-6", 736, 1104, "“Pareço <em>mais cansada</em> do que estou.”",
+           ["O rosto perdeu volume com o tempo.", "Os sulcos me deixam com ar de cansaço.", "Tenho medo de ficar com o rosto inchado.", "Não sei se preenchimento é para mim."],
+           "Repor volume não é mudar o rosto, <em>é devolver o que o tempo levou.</em>"),
+    virada=("Um rosto <em>descansado e natural</em>", ["Volume que o tempo levou", "Aspecto de cansaço", "Medo de exagero", "Dúvida sobre a indicação"],
+            ["Reposição discreta e planejada", "Doses pensadas para o seu rosto", "Entender cada etapa antes", "Acompanhamento depois da aplicação"], "comp-14"),
+    ind_h2="Onde o <em>preenchimento</em> pode ser indicado",
+    pcards=[("comp-6", "center 25%", "Volume", "Maçãs do rosto", "Reposição do volume que diminuiu com o tempo."),
+            ("comp-16", "center 30%", "Sulcos", "Sulcos", "Suavização de sulcos ao redor do nariz e da boca."),
+            ("comp-7", "center 30%", "Lábios", "Lábios", "Contorno e hidratação, com proporção."),
+            ("comp-14", "center 30%", "Contorno", "Queixo e mandíbula", "Definição do contorno e harmonia do perfil.")],
+    how_deco="comp-5", how_eyebrow="Antes, durante e depois", how_h2="Cada etapa <em>planejada</em>", how_lead="A aplicação leva de 30 a 60 minutos, com conforto.",
+    how_cards=[('face', 'Avaliação', 'Análise da anatomia, das proporções e do histórico.'), ('drop', 'Aplicação', 'Com anestésico tópico; muitos géis já contêm anestésico.'), ('heart', 'Primeiros dias', 'Inchaço ou roxos podem durar alguns dias.'), ('clock', 'Retorno', 'Reavaliação para conferir e ajustar.')],
+    consulta_img=("dra-07-recepcao-corpo", 1054, 1492, 452), consulta_h2="Naturalidade em <em>primeiro lugar.</em>",
+    consulta_ticks=["Avaliação do rosto como um todo, não só de uma área", "Indicação de preenchimento, bioestimulador ou outra opção", "Explicação de riscos, cuidados e alternativas"],
+    steps=[("Agende", "Fale com a equipe pelo WhatsApp e escolha o horário."), ("Avaliação", "A Dra. Vanessa avalia o rosto e define se o preenchimento é indicado."), ("Aplicação", "Procedimento planejado, com orientações claras."), ("Retorno", "Reavaliação para conferir e ajustar.")],
+    faq_deco="comp-15", faq_title="Dúvidas sobre o <em>preenchimento</em>",
+    dep_title="Quem já fez preenchimento <em>conta como foi</em>",
+    faq=[("É reversível?", "O ácido hialurônico pode ser dissolvido com uma enzima, se houver indicação médica."),
+         ("Quanto tempo dura?", "Geralmente meses, com variação por região, produto e organismo."),
+         ("Dói?", "O desconforto costuma ser tolerável, com anestésico tópico ou no próprio gel."),
+         ("Vou ficar com o rosto artificial?", "O plano é feito para manter as proporções do seu rosto. A quantidade e as áreas são combinadas na avaliação."),
+         ("Quem não pode fazer?", "Não é indicado, por exemplo, na gestação e na amamentação, com infecção ou herpes ativo no local ou alergia aos componentes. A avaliação confirma cada caso.")],
+    cta="Um rosto descansado <em>começa na avaliação.</em>",
+    footer=[("../fios-aptos/", "Fios Aptos")]),
+
+  dict(key="toxina-botulinica", name="Toxina botulínica", path="toxina-botulinica/", nav="O tratamento", msg_name="na aplicação de toxina botulínica",
+    title="Toxina botulínica em Campinas | Linhas de expressão — Dra. Vanessa Barcellos",
+    desc="Aplicação de toxina botulínica em Campinas para suavizar linhas de expressão com naturalidade, com dose individualizada pela dermatologista Dra. Vanessa Barcellos, no Cambuí.",
+    hero=("dra-05-bege", 1122, 1402, 512), eyebrow="Linhas de expressão", h1="Toxina botulínica <em>em Campinas.</em>",
+    lead="Aplicação médica para suavizar as linhas de expressão e ajudar a preveni-las, com dose individualizada para manter os movimentos naturais do rosto.",
+    hero_btn="Conhecer o tratamento",
+    pills=[('face', 'Expressão', 'linhas suavizadas'), ('heart', 'Naturalidade', 'movimento preservado'), ('clock', 'Rotina', 'volta às atividades no mesmo dia'), ('shield', 'Critério médico', 'dose individualizada')],
+    device=("tp-botox", 736, 1104), device_alt="Preparo da aplicação de toxina botulínica", device_eyebrow="O tratamento",
+    device_h2="Como a <em>toxina botulínica</em> age",
+    device_lead="É um medicamento de prescrição e aplicação médica. Ele relaxa por um tempo músculos específicos, e a pele sobre eles vinca menos. O efeito é gradual e reversível.",
+    device_ticks=["Pontos e doses definidos para cada rosto", "Efeito completo em cerca de duas semanas", "Retorno para avaliar e ajustar"],
+    dores=("comp-8", 736, 1104, "“Pareço <em>brava ou preocupada</em> sem estar.”",
+           ["As linhas da testa ficam marcadas nas fotos.", "Tenho rugas entre as sobrancelhas.", "Tenho medo de ficar com a cara congelada.", "Tenho receio de a sobrancelha cair."],
+           "Suavizar não é apagar a expressão, <em>é deixá-la mais leve.</em>"),
+    virada=("Uma expressão <em>mais leve</em>, com movimento", ["Linhas marcadas", "Expressão de cansaço", "Medo de congelar", "Dúvida sobre a dose"],
+            ["Linhas suavizadas com naturalidade", "Dose individualizada", "Entender o que é indicado", "Retorno para ajustes"], "comp-9"),
+    ind_h2="Onde a <em>toxina botulínica</em> pode ser indicada",
+    pcards=[("comp-9", "center 30%", "Testa", "Testa", "Linhas horizontais da testa."),
+            ("comp-10", "center 30%", "Olhar", "Entre as sobrancelhas e pés de galinha", "Linhas da região dos olhos e da glabela."),
+            ("comp-11", "center 40%", "Pescoço", "Pescoço", "Bandas do pescoço, em casos selecionados."),
+            ("comp-15", "center 30%", "Terapêutico", "Suor excessivo", "Hiperidrose das axilas, das mãos ou dos pés.")],
+    how_deco="comp-3", how_eyebrow="Antes, durante e depois", how_h2="Simples, <em>com critério</em>", how_lead="A aplicação leva de 15 a 30 minutos, com agulha muito fina.",
+    how_cards=[('face', 'Avaliação', 'Análise da mímica e das linhas de cada pessoa.'), ('drop', 'Aplicação', 'Agulha muito fina; em geral sem anestesia.'), ('clock', 'Efeito', 'Começa em alguns dias e se completa em duas semanas.'), ('heart', 'Retorno', 'Reavaliação em cerca de 15 dias.')],
+    consulta_img=("dra-06-recepcao", 1054, 1492, 452), consulta_h2="Movimento preservado, <em>linhas suavizadas.</em>",
+    consulta_ticks=["Avaliação da mímica e do que incomoda você", "Dose e pontos definidos para o seu rosto", "Retorno incluído no acompanhamento"],
+    steps=[("Agende", "Fale com a equipe pelo WhatsApp e escolha o horário."), ("Avaliação", "A Dra. Vanessa avalia a mímica e define a indicação."), ("Aplicação", "Procedimento rápido, com orientações claras."), ("Retorno", "Reavaliação em cerca de 15 dias.")],
+    faq_deco="comp-14", faq_title="Dúvidas sobre a <em>toxina botulínica</em>",
+    dep_title="Quem já fez toxina botulínica <em>conta como foi</em>",
+    faq=[("Vou perder a expressão?", "A dose e os pontos são planejados para suavizar, preservando a mímica, conforme o objetivo combinado."),
+         ("Quando aparece o efeito?", "Começa em alguns dias e se estabiliza em cerca de duas semanas."),
+         ("Quanto tempo dura?", "Em geral de 3 a 6 meses, com variação de pessoa para pessoa."),
+         ("É seguro?", "É um medicamento aprovado pela Anvisa para uso médico. Riscos e cuidados são discutidos na consulta."),
+         ("Quem não pode fazer?", "Não é indicado, por exemplo, na gestação e na amamentação, em doenças neuromusculares ou com infecção no local. A avaliação confirma cada caso.")],
+    cta="Uma expressão mais leve <em>começa na avaliação.</em>",
+    footer=[("../preenchimento/", "Preenchimento")]),
+]
+
 if __name__ == "__main__":
     if any(DEP_EX.values()): print('AVISO: há depoimentos de exemplo (DEP_EX). Trocar pelos reais antes de publicar no domínio.')
     home(); linearz(); fotona(); melasma(); laser_co2(); fios_aptos(); unyque(); pele_cabelo(); pele_cabelo_lp()
     for c in LP_NOVAS: lp_tech(c)
     for t in TECHS: tech_page(t)
-    urls = ["", "pele-e-cabelo/", "linear-z/", "fotona/", "melasma-e-manchas/", "laser-co2/", "fios-aptos/", "unyque-pro/", "dermatologista-pele-e-cabelo/", "cmslim/", "perfection-mode/", "virtue-rf/"] + [f"tecnologias/{t['slug']}/" for t in TECHS]
+    urls = ["", "pele-e-cabelo/", "linear-z/", "fotona/", "melasma-e-manchas/", "laser-co2/", "fios-aptos/", "unyque-pro/", "dermatologista-pele-e-cabelo/", "cmslim/", "perfection-mode/", "virtue-rf/", "luz-intensa-pulsada/", "laser-acroma/", "preenchimento/", "toxina-botulinica/"] + [f"tecnologias/{t['slug']}/" for t in TECHS]
     write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"  <url><loc>{SITE}{u}</loc></url>\n" for u in urls) + "</urlset>\n")
     write("robots.txt", f"User-agent: *\nAllow: /\nDisallow: /propostas/\n\nSitemap: {SITE}sitemap.xml\n")
