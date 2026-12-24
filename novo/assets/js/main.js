@@ -10,8 +10,9 @@
   // Links de agendamento: usam a mensagem definida em data-msg (ou uma padrão)
   document.querySelectorAll('[data-wa]').forEach(function (a) {
     var msg = a.getAttribute('data-msg') || 'Olá! Gostaria de agendar uma avaliação com a Dra. Vanessa Barcellos.';
-    // Origem do contato: toda mensagem diz que a pessoa veio do site
-    msg = /^Olá!\s*/.test(msg) ? msg.replace(/^Olá!\s*/, 'Olá! Eu vim do site. ') : 'Eu vim do site. ' + msg;
+    // Origem do contato: LPs de anúncio dizem "do Google"; o resto do site, "do site"
+    var origem = document.querySelector('.hero--lp') ? 'Eu vim do Google. ' : 'Eu vim do site. ';
+    msg = /^Olá!\s*/.test(msg) ? msg.replace(/^Olá!\s*/, 'Olá! ' + origem) : origem + msg;
     a.href = 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(msg);
     a.target = '_blank';
     a.rel = 'noopener';
