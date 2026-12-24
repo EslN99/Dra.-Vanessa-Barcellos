@@ -353,21 +353,25 @@ BA = {
     "fotona": dict(cols=2, labels=True, items=[("ba-fotona-1", 1008, 760, "Rosto"), ("ba-fotona-2", 1008, 760, "Rosto"), ("ba-fotona-3", 1008, 760, "Perfil do rosto"), ("ba-fotona-4", 1008, 760, "Perfil do rosto")]),
     "fios-aptos": dict(cols=2, labels=True, items=[("ba-aptos-1", 1008, 500, "Rosto"), ("ba-aptos-2", 1008, 500, "Rosto"), ("ba-aptos-3", 1008, 500, "Rosto"), ("ba-aptos-4", 1008, 500, "Rosto")]),
     "unyque-pro": dict(cols=2, labels=True, items=[("ba-unyque-1", 1008, 500, "Costas"), ("ba-unyque-2", 1008, 500, "Abdômen"), ("ba-unyque-3", 1008, 500, "Abdômen"), ("ba-unyque-4", 1008, 500, "Coxa e glúteo")]),
+    "linear-z": dict(cols=1, labels=True, items=[("ba-linearz-1", 1172, 500, "Contorno do rosto e mandíbula")]),
     "laser-acroma": dict(cols=2, labels=True, items=[("ba-acroma-1", 1008, 500, "Manchas no rosto"), ("ba-acroma-2", 1008, 500, "Manchas nas mãos")]),
 }
+
+BA_CARROSSEL = 5  # a partir de quantos pares a seção vira carrossel lateral
 
 def antes_depois(P, chave, nome):
     """Seção de antes e depois com as imagens do fabricante; a mesma na página institucional e na LP."""
     b = BA.get(chave)
     if not b: return ""
     lab = '<span class="ba-tag ba-tag--a">Antes</span><span class="ba-tag ba-tag--d">Depois</span>' if b["labels"] else ""
-    cards = "".join(f'<figure class="ba reveal"><div class="ba-img"><img src="{P}assets/img/{f}.webp" width="{w}" height="{h}" loading="lazy" alt="Antes e depois com {nome}: {c.lower()} (imagem do fabricante)">{lab}</div><figcaption>{c}</figcaption></figure>'
+    car = len(b["items"]) >= BA_CARROSSEL
+    cards = "".join(f'<figure class="ba{"" if car else " reveal"}"><div class="ba-img"><img src="{P}assets/img/{f}.webp" width="{w}" height="{h}" loading="lazy" alt="Antes e depois com {nome}: {c.lower()} (imagem do fabricante)">{lab}</div><figcaption>{c}</figcaption></figure>'
                     for f, w, h, c in b["items"])
     return f"""
 <section class="section section--rose" id="antes-depois">
   <div class="wrap">
     <div class="head reveal"><span class="eyebrow">Antes e depois</span><h2>Imagens oficiais <em>do fabricante</em></h2><p class="lead">Exemplos divulgados pelo fabricante do {nome}, para você conhecer o tipo de resposta que a tecnologia pode trazer.</p></div>
-    <div class="ba-grid ba-grid--{b['cols']}">{cards}</div>
+    {f'<div class="ba-car reveal" data-ba-car><button class="ba-arrow ba-arrow--prev" type="button" aria-label="Imagem anterior">&#8249;</button><div class="ba-track" tabindex="0" aria-label="Imagens de antes e depois, role para os lados">{cards}</div><button class="ba-arrow ba-arrow--next" type="button" aria-label="Próxima imagem">&#8250;</button></div><p class="ba-hint micro">Arraste para o lado para ver mais</p>' if car else f'<div class="ba-grid ba-grid--{b["cols"]}">{cards}</div>'}
     <p class="micro ba-note reveal">Imagens divulgadas pelo fabricante, de pacientes tratados fora desta clínica. Os resultados variam de pessoa para pessoa e dependem de avaliação médica.</p>
   </div>
 </section>
@@ -588,7 +592,7 @@ DIAGRAM = """<svg viewBox="0 0 520 400" role="img" aria-label="Ilustração esqu
 def linearz():
     P = "../"
     msg = "Olá! Tenho interesse no Linear Z e gostaria de agendar uma avaliação com a Dra. Vanessa Barcellos."
-    links = [("#como-atua", "Como atua"), ("#para-quem", "Para quem"), ("#consulta", "A consulta"), ("#duvidas", "Dúvidas"), ("../", "Site principal")]
+    links = [("#como-atua", "Como atua"), ("#para-quem", "Para quem"), ("#antes-depois", "Antes e depois"), ("#duvidas", "Dúvidas"), ("../", "Site principal")]
     h = head(P, "Linear Z em Campinas | Nova geração do ultrassom microfocado — Dra. Vanessa Barcellos",
              "Linear Z em Campinas: ultrassom microfocado para flacidez facial, com precisão, rapidez e preservação do volume natural do rosto. Avaliação com a Dra. Vanessa Barcellos, dermatologista em Campinas.",
              "dra-04-rosa", path="linear-z/")
@@ -686,6 +690,7 @@ def linearz():
     <p class="aviso reveal">Nem toda pessoa tem indicação para o procedimento. Contraindicações e alternativas são discutidas na avaliação.</p>
   </div>
 </section>
+{antes_depois(P, "linear-z", "Linear Z")}
 
 <section class="section section--cream deco" id="consulta" style="--deco:url(../img/comp-11.webp)">
   <div class="wrap">

@@ -130,3 +130,21 @@
     requestAnimationFrame(tick);
   });
 })();
+
+/* Antes e depois em carrossel: setas, arrastar com o mouse; no toque, rolagem nativa */
+(function () {
+  document.querySelectorAll('[data-ba-car]').forEach(function (car) {
+    var t = car.querySelector('.ba-track'), prev = car.querySelector('.ba-arrow--prev'), next = car.querySelector('.ba-arrow--next');
+    function step() { var c = t.querySelector('.ba'); return c ? c.getBoundingClientRect().width + 22 : t.clientWidth; }
+    function upd() { prev.disabled = t.scrollLeft < 4; next.disabled = t.scrollLeft + t.clientWidth > t.scrollWidth - 4; }
+    prev.addEventListener('click', function () { t.scrollBy({ left: -step(), behavior: 'smooth' }); });
+    next.addEventListener('click', function () { t.scrollBy({ left: step(), behavior: 'smooth' }); });
+    t.addEventListener('scroll', upd, { passive: true }); window.addEventListener('resize', upd); upd();
+    var down = false, x0 = 0, s0 = 0, moved = false;
+    t.addEventListener('pointerdown', function (e) { if (e.pointerType !== 'mouse') return; down = true; moved = false; x0 = e.clientX; s0 = t.scrollLeft; t.setPointerCapture(e.pointerId); });
+    t.addEventListener('pointermove', function (e) { if (!down) return; var dx = e.clientX - x0; if (Math.abs(dx) > 3) { moved = true; t.classList.add('is-drag'); } t.scrollLeft = s0 - dx; });
+    function end() { if (!down) return; down = false; if (!moved) return; var w = step(), i = Math.round(t.scrollLeft / w); t.classList.remove('is-drag'); t.scrollTo({ left: i * w, behavior: 'smooth' }); }
+    t.addEventListener('pointerup', end); t.addEventListener('pointercancel', end);
+    t.addEventListener('keydown', function (e) { if (e.key === 'ArrowRight') { e.preventDefault(); next.click(); } if (e.key === 'ArrowLeft') { e.preventDefault(); prev.click(); } });
+  });
+})();
