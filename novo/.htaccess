@@ -3,6 +3,9 @@ Options -Indexes
 DirectoryIndex index.html
 RewriteEngine On
 
+# Nao redireciona a validacao do certificado (AutoSSL / Let's Encrypt)
+RewriteRule ^\.well-known/ - [L]
+
 # Forca https e tira o www
 RewriteCond %{HTTPS} off [OR]
 RewriteCond %{HTTP_HOST} ^www\. [NC]
